@@ -25,7 +25,7 @@ rec:retention-category
     owl:versionInfo "0.1.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
-        rc:books-and-statements , rc:booking-receipt , rc:business-letter , rc:other-tax-document ,
+        rc:books-and-statements , rc:booking-receipt , rc:business-letter , rc:other-tax-document , rc:contract-document ,
         rc:property-service-invoice , rc:surplus-income-records , rc:donation-receipt ,
         rc:warranty , rc:warranty-construction , rc:permanent .
 
@@ -63,8 +63,8 @@ rc:business-letter
         "Received business letters and copies of letters sent."@en ,
         "Empfangene Handels- und Geschäftsbriefe und Wiedergaben abgesandter Briefe."@de ;
     skos:scopeNote
-        "E.g. offer, order confirmation, a reminder without booked fee. Statutory period of six years from the end of the calendar year of receipt or dispatch (E29)."@en ,
-        "Z. B. Angebot, Auftragsbestätigung, eine Mahnung ohne gebuchte Gebühr. Gesetzliche Frist sechs Jahre ab Ende des Kalenderjahres des Empfangs bzw. Absendens (E29)."@de ;
+        "E.g. offer, order confirmation, a reminder without booked fee, a contract of the business (fee agreement with a client, supply contract). Statutory period of six years from the end of the calendar year of receipt or dispatch (E29). A contract additionally is a contract document (three years from the end of the year in which it ends); the later end applies (E6)."@en ,
+        "Z. B. Angebot, Auftragsbestätigung, eine Mahnung ohne gebuchte Gebühr, ein Vertrag des Betriebs (Honorarvertrag mit einem Kunden, Liefervertrag). Gesetzliche Frist sechs Jahre ab Ende des Kalenderjahres des Empfangs bzw. Absendens (E29). Ein Vertrag ist zusätzlich Vertragsunterlage (drei Jahre ab Ende des Jahres, in dem er endet); das spätere Ende gilt (E6)."@de ;
     ont:duration "P6Y"^^xsd:duration ; ont:startEvent se:calendar-year-end ;
     ont:legalBasis "§ 147 Abs. 1 Nr. 2, 3, Abs. 3, 4 AO; § 257 Abs. 1 Nr. 2, 3, Abs. 4, 5 HGB" .
 
@@ -80,6 +80,19 @@ rc:other-tax-document
         "Z. B. Steuererklärungen, Umsatzsteuer-Voranmeldungen, Steuerbescheide und Unterlagen, die eine Außenprüfung anfordern würde, eines Selbstständigen. Gesetzliche Frist sechs Jahre ab Ende des Kalenderjahres der Entstehung. Für diese und die übrigen Kategorien nach § 147 und § 147a AO läuft die Frist nicht ab, solange die Festsetzungsfrist einer Steuer, für die die Unterlage von Bedeutung ist, noch nicht abgelaufen ist (§ 147 Abs. 3 Satz 5 AO); das ist eine weitere Bindung nach E6, E29, keine Kategorie. Die Festsetzungsfrist (vier Jahre) beginnt mit Ablauf des Kalenderjahres, in dem die Steuer entstanden ist, bei Erklärungspflicht spätestens mit Ablauf des dritten Kalenderjahres nach der Entstehung (Anlaufhemmung, § 170 Abs. 1, 2 AO); bei Erbschaft beginnt sie erst mit Ablauf des Jahres, in dem der Erwerber vom Erwerb erfährt, bei Schenkung erst mit Ablauf des Jahres, in dem der Schenker stirbt oder das Finanzamt von ihr erfährt (§ 170 Abs. 5 AO), und läuft nicht ab, solange etwa ein Einspruch, eine Außenprüfung oder eine vorläufige Festsetzung offen ist (Ablaufhemmung, § 171 AO)."@de ;
     ont:duration "P6Y"^^xsd:duration ; ont:startEvent se:calendar-year-end ;
     ont:legalBasis "§ 147 Abs. 1 Nr. 5, Abs. 3, 4 AO" .
+
+rc:contract-document
+    a skos:Concept , ont:RetentionCategory ;
+    skos:inScheme rec:retention-category ; skos:topConceptOf rec:retention-category ;
+    skos:prefLabel "Contract document"@en , "Vertragsunterlage"@de ;
+    skos:definition
+        "A contract, policy or other document that proves the content of a contractual relationship and is kept as long as claims from it can usually be made."@en ,
+        "Ein Vertrag, Versicherungsschein oder anderes Dokument, das den Inhalt eines vertraglichen Verhältnisses belegt und so lange aufbewahrt wird, wie Ansprüche daraus regelmäßig geltend gemacht werden können."@de ;
+    skos:scopeNote
+        "E.g. rental, employment or insurance contract with amendments, insurance policy, general terms that became part of the contract, termination and its confirmation. Regular limitation period of three years from the end of the year in which the claim arises (§ 195, § 199 Abs. 1 BGB), counted from the end of the year in which the relationship ends, because claims can arise until then. A claim the creditor does not know of can last up to ten years (§ 199 Abs. 4 BGB); that is not covered, the record can be given a later end. No statutory retention duty, but the proof for claims; the end only means “may be deleted” (E6, E29). A contract of the business additionally is a business letter (six years)."@en ,
+        "Z. B. Miet-, Arbeits- oder Versicherungsvertrag mit Nachträgen, Versicherungsschein, AGB, die Vertragsbestandteil wurden, Kündigung samt Bestätigung. Regelmäßige Verjährung drei Jahre ab Schluss des Jahres, in dem der Anspruch entsteht (§ 195, § 199 Abs. 1 BGB), gezählt ab Ende des Jahres, in dem das Verhältnis endet, weil Ansprüche bis dahin entstehen können. Ein Anspruch, den der Gläubiger nicht kennt, kann bis zu zehn Jahre bestehen (§ 199 Abs. 4 BGB); das deckt die Kategorie nicht ab, am Beleg ist ein späteres Ende möglich. Keine gesetzliche Aufbewahrungspflicht, sondern der Nachweis für Ansprüche; das Ende heißt nur „darf gelöscht werden“ (E6, E29). Ein Vertrag des Betriebs ist zusätzlich Geschäftsbrief (sechs Jahre)."@de ;
+    ont:duration "P3Y"^^xsd:duration ; ont:startEvent se:relationship-end-year ;
+    ont:legalBasis "§ 195, § 199 Abs. 1 BGB" .
 
 rc:property-service-invoice
     a skos:Concept , ont:RetentionCategory ;
@@ -154,5 +167,5 @@ rc:permanent
         "Records that are kept without an end."@en ,
         "Belege, die ohne Ende aufbewahrt werden."@de ;
     skos:scopeNote
-        "E.g. certificates of civil status, school and degree certificates, proof of pension entitlements (insurance record, pension notice). Mostly a recommendation, not a statutory duty: no statute obliges an insured person to keep pension or payroll papers (except with high surplus income, § 147a AO). Has neither duration nor start event; there is never a date from which deletion would be allowed (E6, E29)."@en ,
-        "Z. B. Urkunden, Zeugnisse, Rentennachweise (Versicherungsverlauf, Rentenbescheid). Meist Empfehlung, keine gesetzliche Pflicht: Kein Gesetz verpflichtet Versicherte, Renten- oder Lohnunterlagen aufzubewahren (außer bei hohen Überschusseinkünften, § 147a AO). Hat weder Dauer noch Startereignis; es gibt nie ein Datum, ab dem Löschen erlaubt wäre (E6, E29)."@de .
+        "E.g. certificates of civil status, school and degree certificates, proof of pension entitlements (insurance record, pension notice). Mostly a recommendation, not a statutory duty: no statute obliges an insured person to keep pension papers. Not: payslips. They are only needed until the pension insurance has clarified the insurance record (account clarification); after that the insurance record proves the periods and is kept permanently. Because that point has neither duration nor start event, payslips get no category, and a human decides on deletion (except with high surplus income, § 147a AO). Has neither duration nor start event; there is never a date from which deletion would be allowed (E6, E29)."@en ,
+        "Z. B. Urkunden, Zeugnisse, Rentennachweise (Versicherungsverlauf, Rentenbescheid). Meist Empfehlung, keine gesetzliche Pflicht: Kein Gesetz verpflichtet Versicherte, Rentenunterlagen aufzubewahren. Nicht: Gehaltsabrechnungen. Sie werden nur gebraucht, bis die Rentenversicherung den Versicherungsverlauf geklärt hat (Kontenklärung); danach belegt der Versicherungsverlauf die Zeiten und wird dauerhaft aufbewahrt. Weil dieser Zeitpunkt weder Dauer noch Startereignis hat, bekommen Gehaltsabrechnungen keine Kategorie, und über das Löschen entscheidet ein Mensch (außer bei hohen Überschusseinkünften, § 147a AO). Hat weder Dauer noch Startereignis; es gibt nie ein Datum, ab dem Löschen erlaubt wäre (E6, E29)."@de .

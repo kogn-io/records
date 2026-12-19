@@ -22,7 +22,7 @@ rec:start-event
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
         se:document-date , se:calendar-year-end , se:period-end , se:notification , se:acceptance , se:acquisition ,
-        se:relationship-end , se:last-performance .
+        se:relationship-end , se:relationship-end-year , se:last-performance .
 
 se:document-date
     a skos:Concept ;
@@ -100,6 +100,17 @@ se:relationship-end
     skos:scopeNote
         "E.g. end of a contract or of ownership (E6, E25)."@en ,
         "Z. B. Vertragsende oder Ende des Eigentums (E6, E25)."@de .
+
+se:relationship-end-year
+    a skos:Concept ;
+    skos:inScheme rec:start-event ; skos:topConceptOf rec:start-event ;
+    skos:prefLabel "End of the calendar year in which the relationship ends"@en , "Ende des Kalenderjahres, in dem das Verhältnis endet"@de ;
+    skos:definition
+        "The end of the calendar year in which the relationship to which the record belongs ends."@en ,
+        "Das Ende des Kalenderjahres, in dem das Verhältnis endet, zu dem der Beleg gehört."@de ;
+    skos:scopeNote
+        "E.g. a car insurance ending on 31 March 2026 starts the three-year period of its contract documents on 31 December 2026, so they may be deleted from 1 January 2030. Follows the regular limitation period, which starts at the end of the year in which a claim arises (§ 199 Abs. 1 BGB); claims from a contract can arise until its end. Not: the end of the relationship itself (relationship end)."@en ,
+        "Z. B. beginnt für eine Kfz-Versicherung, die am 31.03.2026 endet, die dreijährige Frist ihrer Vertragsunterlagen mit Ablauf des 31.12.2026; ab 01.01.2030 dürfen sie gelöscht werden. Folgt der regelmäßigen Verjährung, die mit dem Schluss des Jahres beginnt, in dem ein Anspruch entsteht (§ 199 Abs. 1 BGB); Ansprüche aus einem Vertrag können bis zu seinem Ende entstehen. Nicht: das Ende des Verhältnisses selbst (Ende des Verhältnisses)."@de .
 
 se:last-performance
     a skos:Concept ;

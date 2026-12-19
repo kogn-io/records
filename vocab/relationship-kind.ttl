@@ -199,8 +199,8 @@ rk:employment
     skos:prefLabel "Employment"@en , "Arbeitsverhältnis"@de ;
     skos:definition "An employment contract, including apprenticeship and marginal employment."@en ,
         "Ein Arbeitsvertrag, auch Ausbildung und Minijob."@de ;
-    skos:scopeNote "E.g. employment contract, payslips, reference, notice of termination. References are kept permanently via their document type."@en ,
-        "Z. B. Arbeitsvertrag, Gehaltsabrechnungen, Zeugnis, Kündigung. Zeugnisse werden über ihren Dokumenttyp dauerhaft aufbewahrt."@de ;
+    skos:scopeNote "E.g. employment contract, payslips, reference, notice of termination. The relationship kind suggests no retention category: references are kept permanently and the contract as a contract document via their document type; payslips get no category, they are needed until the insurance record is clarified (keep permanently)."@en ,
+        "Z. B. Arbeitsvertrag, Gehaltsabrechnungen, Zeugnis, Kündigung. Die Verhältnisart schlägt keine Aufbewahrungskategorie vor: Zeugnisse werden über ihren Dokumenttyp dauerhaft aufbewahrt, der Vertrag als Vertragsunterlage; Gehaltsabrechnungen bekommen keine Kategorie, sie werden bis zur Klärung des Versicherungsverlaufs gebraucht (Dauerhaft aufbewahren)."@de ;
     ont:ground lg:contract ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
     ont:folderNameFeature "Arbeitgeber"@de , "employer"@en .
 

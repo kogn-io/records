@@ -464,6 +464,37 @@ offen: Gesellschaften und Abfärbung (#15), Buchführungspflicht und Gewinnermit
 einzelner Umsätze, die Verknüpfung von Merkmal und Pflicht. Die Rechtsgrundlagen sind am Gesetzestext geprüft;
 die Grenzbeträge des § 19 UStG stehen bewusst nicht im Vokabular, weil sie sich ändern.
 
+## E37 Vertragsunterlagen, Vorschläge der Dokumenttypen und Verwendung
+
+Der Feldversuch (Stufe 1) zeigte drei Lücken bei der Aufbewahrung (#35, #36, #38).
+
+- **Vertragsunterlage.** Verträge, Versicherungsscheine, Vertrags-AGB und Kündigungen sind der Nachweis für
+  Ansprüche aus einem Verhältnis. Die Kategorie `rc:contract-document` läuft drei Jahre ab Ende des
+  Kalenderjahres, in dem das Verhältnis endet (neues Startereignis `se:relationship-end-year`). Grund: Die
+  regelmäßige Verjährung beträgt drei Jahre ab Schluss des Jahres, in dem der Anspruch entsteht (§ 195, § 199
+  Abs. 1 BGB), und Ansprüche aus einem Vertrag entstehen bis zu seinem Ende. Beispiel: Eine Kfz-Versicherung
+  endet am 31.03.2026, ihre Police darf ab 01.01.2030 gelöscht werden. Verworfen: zehn Jahre nach der
+  Höchstfrist für unbekannte Ansprüche (§ 199 Abs. 4 BGB), weil sie jeden Vertrag ein Jahrzehnt im Archiv
+  hielte; im Einzelfall trägt der Beleg ein späteres Ende. Ein Vertrag des Betriebs ist zusätzlich
+  Geschäftsbrief (sechs Jahre, § 257 HGB, § 147 AO); das spätere Ende gilt (E6).
+- **Gehaltsabrechnungen** sind nicht dauerhaft und bekommen keine Kategorie. Kein Gesetz verpflichtet
+  Angestellte, sie aufzubewahren (außer bei hohen Überschusseinkünften, § 147a AO). Gebraucht werden sie, bis
+  die Rentenversicherung den Versicherungsverlauf geklärt hat (Kontenklärung); danach belegt der
+  Versicherungsverlauf die Zeiten und ist dauerhaft. Für diesen Zeitpunkt gibt es weder Dauer noch
+  Startereignis, also entscheidet ein Mensch über das Löschen. `rk:employment` schlägt nichts vor.
+  Verworfen: dauerhaft, weil monatliche Abrechnungen dann ohne Nutzen für immer blieben.
+- **Dokumenttypen schlagen vor** (`ont:suggestedRetentionCategory`): Rechnung und Zahlungsbeleg den
+  Buchungsbeleg, Mahnung den Geschäftsbrief, Vertrag, Versicherungsschein, AGB und Kündigung die
+  Vertragsunterlage, Bescheinigung und Urkunde „dauerhaft“. Ein engerer Typ trägt seinen Vorschlag selbst, er
+  erbt ihn nicht, weil er abweichen kann (Mahnung unter Rechnung). Typen, deren Frist von Verhältnis oder
+  Inhalt abhängt (Abrechnung, Bescheid, Antrag, Korrespondenz), schlagen nichts vor.
+- **Verwendung.** Der Vorschlag des Dokumenttyps gilt unabhängig von der Verwendung; die gesetzliche Pflicht
+  greift nur bei betrieblicher Verwendung (E13). Ist die Verwendung bekannt privat, entfallen die Kategorien
+  der Buchführung (Buchungsbeleg, Geschäftsbrief, Bücher, sonstige steuerlich bedeutsame Unterlage); ist sie
+  unbekannt, bleiben sie als Vorschlag mit Hinweis. Im Zweifel bleibt ein Beleg also länger. Verworfen: bei
+  unbekannter Verwendung nichts Gesetzliches vorschlagen und fragen, weil das jede Tankquittung zur Rückfrage
+  machte.
+
 ## Offene Fragen
 
 Offene Fragen und geplante Arbeit stehen als
