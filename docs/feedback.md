@@ -32,9 +32,9 @@ Werte von `kind`:
 | Wert | Wann | Bedeutung für die Triage |
 |---|---|---|
 | `human-corrected` | Die Anwendung hat ein Konzept vorgeschlagen und ein Mensch hat es geändert. | stärkstes Signal; `concept` = das gewählte Konzept, `other` = der abgelehnte Vorschlag; hat der Mensch nur die Entscheidung geändert, ob etwas ein Record ist, ist `concept` `null` und `other` fehlt |
-| `missing` | Kein passender Dokumenttyp, keine Art, kein Bereich. | `concept` ist `null` oder das nächstliegende Konzept |
+| `missing` | Kein passender Dokumenttyp, keine Art, kein Bereich, keine Akteurskategorie einer Organisation. | `concept` ist `null` oder das nächstliegende Konzept |
 | `ambiguous` | Zwei Konzepte passen gleich gut. | `concept` und `other` sind die beiden |
-| `rule-fails` | Eine Regel greift nicht: Frist ohne Startereignis, Ordner nicht ableitbar, Aufbewahrungskategorie ohne Dauer. | `concept` = das Konzept, dessen Regel fehlt |
+| `rule-fails` | Eine Regel greift nicht: Frist ohne Startereignis, Ordner nicht ableitbar, Aufbewahrungskategorie ohne Dauer, Zeitgliederung eines Belegstapels nicht festgelegt. | `concept` = das Konzept, dessen Regel fehlt |
 
 ### Der Fall als anonymer Satz
 
@@ -50,9 +50,9 @@ Der Satz sagt, was für ein Ding oder Dokument es war, nie wessen.
 ### Beispiele
 
 ```jsonl
-{"kind":"human-corrected","concept":"https://w3id.org/kognio/records/doctype/invoice","other":"https://w3id.org/kognio/records/doctype/reminder","version":"0.1.0","date":"2026-12-20","case":"Rechnung mit Hinweis auf einen offenen Vorbetrag, die Anwendung hielt sie für eine Mahnung.","suggestion":"Scope note der Mahnung gegen die Rechnung mit Vorbetrag abgrenzen."}
-{"kind":"missing","concept":null,"version":"0.1.0","date":"2026-12-20","case":"Bescheid über die Befreiung vom Rundfunkbeitrag; kein Dokumenttyp passt.","suggestion":"Neuer Dokumenttyp unter Verwaltung, Beleg einer Befreiung."}
-{"kind":"rule-fails","concept":"https://w3id.org/kognio/records/retention-category/warranty","version":"0.1.0","case":"Kaufbeleg für ein Gerät ohne Lieferdatum; das Startereignis der Gewährleistung ist nicht ableitbar.","suggestion":null}
+{"kind":"human-corrected","concept":"https://w3id.org/kognio/records/doctype/invoice","other":"https://w3id.org/kognio/records/doctype/reminder","version":"0.2.0","date":"2026-12-20","case":"Rechnung mit Hinweis auf einen offenen Vorbetrag, die Anwendung hielt sie für eine Mahnung.","suggestion":"Scope note der Mahnung gegen die Rechnung mit Vorbetrag abgrenzen."}
+{"kind":"missing","concept":null,"version":"0.2.0","date":"2026-12-20","case":"Bescheid über die Befreiung vom Rundfunkbeitrag; kein Dokumenttyp passt.","suggestion":"Neuer Dokumenttyp unter Verwaltung, Beleg einer Befreiung."}
+{"kind":"rule-fails","concept":"https://w3id.org/kognio/records/retention-category/warranty","version":"0.2.0","case":"Kaufbeleg für ein Gerät ohne Lieferdatum; das Startereignis der Gewährleistung ist nicht ableitbar.","suggestion":null}
 ```
 
 (Die Fälle sind erfunden; die IRIs stehen im Viewer.)

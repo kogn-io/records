@@ -288,6 +288,9 @@ noch nicht ab. Eine Frist, die je Fälligkeit einer wiederkehrenden Leistung neu
 Ende ihrer Periode (Umsatzsteuer-Voranmeldung), eine Frist aus einem Bescheid mit seiner Bekanntgabe.
 Vorbild ist der Auslöser der Aufbewahrung in MoReq2010 (`docs/entwurf/vorbilder.md`).
 
+Präzisiert durch E37: Das Startereignis „Ende des Kalenderjahres, in dem das Verhältnis endet“ trägt die
+Vertragsunterlage; bei einem Kaufvertrag über einen Gegenstand gilt das Ende des Eigentums als Ende.
+
 ## E26 Stichtage sind eine dritte Art von Termin
 
 Manche Fristen verpflichten zu nichts und lassen kein Recht verfallen, sondern ändern ab einem
@@ -343,7 +346,8 @@ Festsetzungsfrist, die eine Steuererklärung bis zu drei Jahre später beginnen 
 Einspruch oder eine Außenprüfung hinausschiebt (Ablaufhemmung, § 171 AO). Ein Anspruch aus Gewährleistung ist dagegen
 eine Kategorie, weil Dauer und Startereignis feststehen (zwei Jahre ab Abnahme oder Ablieferung, am Bauwerk fünf).
 Verworfen: Frist direkt am Dokumenttyp, weil sie bei Mahnungen und Sammeltypen falsch wäre.
-Recherche: `docs/entwurf/fristen.md`.
+Recherche: `docs/entwurf/fristen.md`. Präzisiert durch E37: welche Dokumenttypen welche Kategorie
+vorschlagen, die Vertragsunterlage und die Regel für private und unbekannte Verwendung.
 
 ## E30 Ontologie und Alignment liegen in `vocab/`
 
@@ -487,7 +491,7 @@ Der Feldversuch (Stufe 1) zeigte drei Lücken bei der Aufbewahrung (#35, #36, #3
   Verworfen: dauerhaft, weil monatliche Abrechnungen dann ohne Nutzen für immer blieben.
 - **Dokumenttypen schlagen vor** (`ont:suggestedRetentionCategory`): Rechnung und Zahlungsbeleg den
   Buchungsbeleg, Mahnung den Geschäftsbrief, Vertrag, Versicherungsschein, AGB und Kündigung die
-  Vertragsunterlage, Zeugnis (neuer engerer Typ unter Bescheinigung: Abschluss, Prüfung, beurteilte Leistung)
+  Vertragsunterlage und den Geschäftsbrief (der nur bei betrieblicher Verwendung gilt, siehe Verwendung), Zeugnis (neuer engerer Typ unter Bescheinigung: Abschluss, Prüfung, beurteilte Leistung)
   und Urkunde „dauerhaft“. Ein engerer Typ trägt seinen Vorschlag selbst, er
   erbt ihn nicht, weil er abweichen kann (Mahnung unter Rechnung). Die Kündigungsbestätigung trägt den Typ
   Kündigung (unter Erklärung/Meldung) als Nachweis des Zugangs; verworfen wurde, sie als Korrespondenz einzuordnen,
@@ -500,6 +504,26 @@ Der Feldversuch (Stufe 1) zeigte drei Lücken bei der Aufbewahrung (#35, #36, #3
   unbekannt, bleiben sie als Vorschlag mit Hinweis. Im Zweifel bleibt ein Beleg also länger. Verworfen: bei
   unbekannter Verwendung nichts Gesetzliches vorschlagen und fragen, weil das jede Tankquittung zur Rückfrage
   machte.
+
+## E38 Erklärungen sind ein eigener Dokumenttyp, Praxen sind Unternehmen
+
+Der Feldversuch (Stufe 1) sortierte eine Schadenmeldung und einen Verzicht gegenüber dem Finanzamt
+uneinheitlich als Korrespondenz ein (#37). Der Typ `dt:declaration` „Erklärung/Meldung“ unter Korrespondenz
+fasst einseitige Erklärungen, deren Rechtsfolge mit dem Zugang eintritt, ohne dass der Empfänger entscheidet:
+Schadenmeldung, Verzicht auf die Kleinunternehmerregelung (§ 19 Abs. 3 UStG), Widerruf, Einspruch gegen einen
+Bescheid (er hält den Bescheid offen, auch wenn die Behörde danach entscheidet). Ein Antrag bittet um eine
+Entscheidung und wirkt erst durch sie; ein Schreiben ohne Rechtsfolge (Adressänderung, Bitte um eine Kopie)
+bleibt Korrespondenz. Die Kündigung ist ein engerer Typ der Erklärung; ihre Bestätigung trägt denselben Typ als
+Nachweis des Zugangs (E37). Passt für ein Schreiben mit eigener Rechtsfolge nur der Auffangtyp, meldet der
+Feldversuch eine Lücke statt Korrespondenz zu setzen. Verworfen: jede eigene Mitteilung als Erklärung, weil
+Korrespondenz dann fast nur eingehende Post wäre. Auch Steuererklärung und Steueranmeldung sind Erklärung/Meldung:
+Mit dem Zugang ist die Erklärungspflicht erfüllt (§ 149 AO), die Anmeldung steht einer Festsetzung unter Vorbehalt
+gleich (§ 168 AO), und der Bescheid entscheidet über die Steuer, nicht über die Erklärung (§ 155 AO). Verworfen:
+Einkommensteuererklärung als Antrag, weil die Unterscheidung beim Ablegen niemand trifft.
+
+Eine freiberufliche Praxis oder Kanzlei ist ein Unternehmen (`ac:company`), keine eigene Akteurskategorie
+(#39): Die Definition („beliebiger Rechtsform, das Waren oder Leistungen anbietet“) deckt sie, nur die scopeNote
+nannte sie nicht. Steuerrechtlich freiberuflich ist ein Merkmal der Tätigkeit (E36), keine Kategorie.
 
 ## Offene Fragen
 

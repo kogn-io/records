@@ -135,7 +135,8 @@ Bestimme nur, was im Dokument steht oder aus den bekannten Einzelfällen folgt:
   streich die gesetzlichen Kategorien der Buchführung (booking-receipt, business-letter,
   books-and-statements, other-tax-document) und behalte die übrigen (etwa contract-document,
   warranty, property-service-invoice); ist sie unbekannt, behalte alle und schreib in "note", dass die
-  Pflicht nur bei betrieblicher Verwendung gilt. Gehaltsabrechnungen bekommen keine Kategorie (E37).
+  Pflicht nur bei betrieblicher Verwendung gilt. Gehaltsabrechnungen bekommen keine Kategorie (E37), außer
+  die bekannten Einzelfälle nennen hohe Überschusseinkünfte (surplus-income-records).
   Schätze nie ein Fristende; Dauer und Startereignis stehen im Vokabular, das Datum rechnet ein
   Ablagesystem.
 
@@ -282,7 +283,9 @@ Pfad, offene Fragen. Danach die Fragen aus needsHuman. Warte dann auf die Antwor
 ## Durchspiel mit erfundenen Daten
 
 Alle Namen, Nummern und Daten sind erfunden. Die Dinge entsprechen
-[`docs/entwurf/beispiele/mobilitaet.md`](entwurf/beispiele/mobilitaet.md).
+[`docs/entwurf/beispiele/mobilitaet.md`](entwurf/beispiele/mobilitaet.md), mit einer Ausnahme: Die
+Verwendung des Fahrzeugs ist hier unbekannt (dort anteilig betrieblich), damit die Regel für unbekannte
+Verwendung greift.
 
 **Bekannte Einzelfälle** (`bekannte-dinge.md`):
 
@@ -440,6 +443,6 @@ ableitbar war (kein Name, kein Betrag, keine Nummer im Fall):
 Abweichen dürfen Formulierungen von `reason`, `because` (auch Freitext bei Stamm und Stapel) und `note`, `label`,
 die Reihenfolge der Bestandteile, `recommendation` (null), das `date` der Feedback-Zeile, `identifiers` sowie `retention.suggested` (die Werkstattrechnung darf zusätzlich
 `warranty` tragen) und `actorCategories` (der Versicherer darf zusätzlich `company` tragen). Auch `part`, `source.medium` und `identifiers.other[].kind` dürfen abweichen. Nicht
-abweichen dürfen: `isRecord`, `documentType`, `documentDate`, `effect` (`null` bei beiden Rechnungen), `attachedTo.*.kind`, die Pfadstufen
+abweichen dürfen: `vocabularyVersion`, `source.receivedDate`, `isRecord`, `documentType`, `documentDate`, `sender.name`, `effect` (`null` bei beiden Rechnungen), `attachedTo.*.kind`, `attachedTo.*.known`, `attachedTo.*.nameFeature`, `folder.complete`, die Pfadstufen
 und ihre Namen, `timeFolder` (`null` beim Brief, `"2026"` bei der Werkstattrechnung nach Antwort A) sowie die
 Frage nach dem Stapel nur bei der Werkstattrechnung.

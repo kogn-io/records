@@ -84,7 +84,7 @@ ex:dok-fragebogen
 # Kleinunternehmerstatus; sie liegt bei der Umsatzsteuer, die es nur einmal gibt.
 ex:dok-wechsel
     a ont:Record ;
-    ont:documentType dt:correspondence ; ont:documentDate "2026-11-20"^^xsd:date ;
+    ont:documentType dt:declaration ; ont:documentDate "2026-11-20"^^xsd:date ;
     ont:sender ex:erika ;
     ont:establishes ex:status-regelbesteuerung ;
     ont:terminates ex:status-kleinunternehmer ;
