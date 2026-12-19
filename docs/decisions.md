@@ -490,8 +490,8 @@ Der Feldversuch (Stufe 1) zeigte drei Lücken bei der Aufbewahrung (#35, #36, #3
   Vertragsunterlage, Zeugnis (neuer engerer Typ unter Bescheinigung: Abschluss, Prüfung, beurteilte Leistung)
   und Urkunde „dauerhaft“. Ein engerer Typ trägt seinen Vorschlag selbst, er
   erbt ihn nicht, weil er abweichen kann (Mahnung unter Rechnung). Die Kündigungsbestätigung trägt den Typ
-  Kündigung (unter Erklärung/Meldung) als Nachweis des Zugangs; verworfen wurde ein eigener Typ, weil sie sonst
-  den Vorschlag Vertragsunterlage verlöre. Typen, deren Frist von Verhältnis oder
+  Kündigung (unter Erklärung/Meldung) als Nachweis des Zugangs; verworfen wurde, sie als Korrespondenz einzuordnen,
+  weil sie dann den Vorschlag Vertragsunterlage verlöre. Typen, deren Frist von Verhältnis oder
   Inhalt abhängt (Abrechnung, Bescheid, Antrag, Korrespondenz, Erklärung/Meldung, Bescheinigung: Spendenquittung ein Jahr,
   Immatrikulationsbescheinigung kurzlebig), schlagen nichts vor.
 - **Verwendung.** Der Vorschlag des Dokumenttyps gilt unabhängig von der Verwendung; die gesetzliche Pflicht
