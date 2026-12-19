@@ -37,7 +37,7 @@ dt:contract
     skos:definition "A binding agreement between parties, including its amendments."@en ,
         "Eine verbindliche Vereinbarung zwischen Parteien, einschließlich ihrer Änderungen."@de ;
     skos:scopeNote "E.g. rental, employment, purchase or insurance contract with its amendments. Not: the insurance policy (policy), general terms (general terms and conditions), a termination (termination notice)."@en ,
-        "Z. B. Miet-, Arbeits-, Kauf- oder Versicherungsvertrag mit Nachträgen. Nicht: der Versicherungsschein (Police), die AGB (Allgemeine Geschäftsbedingungen), eine Kündigung."@de  ;
+        "Z. B. Miet-, Arbeits-, Kauf- oder Versicherungsvertrag mit Nachträgen. Nicht: der Versicherungsschein (Police), die AGB (Allgemeine Geschäftsbedingungen), eine Kündigung."@de ;
     ont:suggestedRetentionCategory rc:contract-document .
 
 dt:policy
@@ -47,7 +47,7 @@ dt:policy
     skos:definition "The document confirming an insurance contract and its terms."@en ,
         "Das Dokument, das einen Versicherungsvertrag und seine Bedingungen bestätigt."@de ;
     skos:scopeNote "E.g. policy of a car, liability or household contents insurance. Not: premium invoices (invoice)."@en ,
-        "Z. B. Police einer Kfz-, Haftpflicht- oder Hausratversicherung. Nicht: Beitragsrechnungen (Rechnung)."@de  ;
+        "Z. B. Police einer Kfz-, Haftpflicht- oder Hausratversicherung. Nicht: Beitragsrechnungen (Rechnung)."@de ;
     ont:suggestedRetentionCategory rc:contract-document .
 
 dt:general-terms
@@ -57,7 +57,7 @@ dt:general-terms
     skos:definition "Standard terms that form part of a contract."@en ,
         "Vorformulierte Bedingungen, die Teil eines Vertrags werden."@de ;
     skos:scopeNote "E.g. general terms of a bank, mobile-phone provider or online shop. Not: the contract itself."@en ,
-        "Z. B. AGB einer Bank, eines Mobilfunkanbieters oder eines Onlineshops. Nicht: der Vertrag selbst."@de  ;
+        "Z. B. AGB einer Bank, eines Mobilfunkanbieters oder eines Onlineshops. Nicht: der Vertrag selbst."@de ;
     ont:suggestedRetentionCategory rc:contract-document .
 
 dt:invoice
@@ -66,7 +66,7 @@ dt:invoice
     skos:definition "A demand for payment for goods or services."@en ,
         "Eine Zahlungsaufforderung für Waren oder Leistungen."@de ;
     skos:scopeNote "E.g. craftsman's invoice, premium invoice, online order invoice. Not: the proof of payment (receipt)."@en ,
-        "Z. B. Handwerkerrechnung, Beitragsrechnung, Rechnung einer Onlinebestellung. Nicht: der Zahlungsnachweis (Zahlungsbeleg)."@de  ;
+        "Z. B. Handwerkerrechnung, Beitragsrechnung, Rechnung einer Onlinebestellung. Nicht: der Zahlungsnachweis (Zahlungsbeleg)."@de ;
     ont:suggestedRetentionCategory rc:booking-receipt .
 
 dt:reminder
@@ -75,7 +75,7 @@ dt:reminder
     skos:definition "A request to pay an overdue invoice."@en ,
         "Eine Aufforderung, eine fällige Rechnung zu bezahlen."@de ;
     skos:scopeNote "E.g. first reminder, final reminder, debt collection letter. Not: a court order for payment (official notice). For retention it counts as a business letter, unless its fee is booked (E29)."@en ,
-        "Z. B. Zahlungserinnerung, letzte Mahnung, Inkassoschreiben. Nicht: ein gerichtlicher Mahnbescheid (Bescheid). Für die Aufbewahrung ein Geschäftsbrief, außer die Gebühr wird gebucht (E29)."@de  ;
+        "Z. B. Zahlungserinnerung, letzte Mahnung, Inkassoschreiben. Nicht: ein gerichtlicher Mahnbescheid (Bescheid). Für die Aufbewahrung ein Geschäftsbrief, außer die Gebühr wird gebucht (E29)."@de ;
     ont:suggestedRetentionCategory rc:business-letter .
 
 dt:receipt
@@ -85,7 +85,7 @@ dt:receipt
     skos:definition "Proof that a payment was made."@en ,
         "Ein Nachweis, dass eine Zahlung geleistet wurde."@de ;
     skos:scopeNote "E.g. bank transfer confirmation, till receipt, card payment slip. Not: the invoice that is paid."@en ,
-        "Z. B. Überweisungsbestätigung, Kassenbon, Kartenzahlungsbeleg. Nicht: die bezahlte Rechnung."@de  ;
+        "Z. B. Überweisungsbestätigung, Kassenbon, Kartenzahlungsbeleg. Nicht: die bezahlte Rechnung."@de ;
     ont:suggestedRetentionCategory rc:booking-receipt .
 
 dt:statement
@@ -115,11 +115,20 @@ dt:application
 dt:certificate
     a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Certificate"@en , "Bescheinigung"@de ;
-    skos:altLabel "Nachweis"@de , "Zeugnis"@de ;
+    skos:altLabel "Nachweis"@de ;
     skos:definition "A document confirming a fact, qualification or status."@en ,
         "Ein Dokument, das eine Tatsache, Qualifikation oder einen Status bestätigt."@de ;
-    skos:scopeNote "E.g. inspection report, employer's certificate, certificate of enrolment, employment reference, certificate of inheritance. Not: certificates of civil status (civil status record)."@en ,
-        "Z. B. Prüfbericht, Arbeitgeberbescheinigung, Immatrikulationsbescheinigung, Arbeitszeugnis, Erbschein. Nicht: Personenstandsurkunden (Urkunde)."@de  ;
+    skos:scopeNote "E.g. inspection report, employer's certificate, certificate of enrolment, certificate of attendance, certificate of good conduct, certificate of inheritance. Not: certificates of a qualification, examination or performance (certificate of qualification); certificates of civil status (civil status record). Suggests no retention category, because the period depends on the content (a donation receipt one year, a certificate of enrolment short-lived)."@en ,
+        "Z. B. Prüfbericht, Arbeitgeberbescheinigung, Immatrikulationsbescheinigung, Teilnahmebescheinigung, Führungszeugnis, Erbschein. Nicht: Zeugnisse über Abschluss, Prüfung oder Leistung (Zeugnis); Personenstandsurkunden (Urkunde). Schlägt keine Aufbewahrungskategorie vor, weil die Frist vom Inhalt abhängt (Spendenquittung ein Jahr, Immatrikulationsbescheinigung kurzlebig)."@de .
+
+dt:qualification-certificate
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:broader dt:certificate ;
+    skos:prefLabel "Certificate of Qualification"@en , "Zeugnis"@de ;
+    skos:altLabel "Abschlusszeugnis"@de , "Qualifikationsnachweis"@de , "Diploma"@en ;
+    skos:definition "A document proving a person's educational or vocational qualification, a passed examination or an assessed performance."@en ,
+        "Ein Dokument, das einen Bildungs- oder Berufsabschluss, eine bestandene Prüfung oder die beurteilte Leistung einer Person nachweist."@de ;
+    skos:scopeNote "E.g. school report, degree certificate, diploma or doctoral certificate, journeyman's or master craftsman's certificate, employment reference, certificate of a passed examination. Not: certificates of a current status or of mere attendance, such as a certificate of enrolment, employer's certificate or certificate of attendance (certificate); certificate of good conduct and health certificate, which only confirm a state at a given date (certificate); certificates of civil status such as a birth certificate (civil status record); driving licence and other permits (identity document)."@en ,
+        "Z. B. Schulzeugnis, Abschlusszeugnis, Diplom- oder Promotionsurkunde, Gesellen- oder Meisterbrief, Arbeitszeugnis, Zertifikat über eine bestandene Prüfung. Nicht: Bescheinigungen über einen laufenden Status oder eine bloße Teilnahme, etwa Immatrikulations-, Arbeitgeber- oder Teilnahmebescheinigung (Bescheinigung); Führungszeugnis und Gesundheitszeugnis, die trotz des Namens nur einen Stand zu einem Stichtag bestätigen (Bescheinigung); Personenstandsurkunden wie die Geburtsurkunde (Urkunde); Führerschein und andere Berechtigungen (Ausweisdokument)."@de ;
     ont:suggestedRetentionCategory rc:permanent .
 
 dt:civil-record
@@ -128,7 +137,7 @@ dt:civil-record
     skos:definition "An official record of a civil status event such as birth, marriage or death."@en ,
         "Eine amtliche Beurkundung eines Personenstandsfalls wie Geburt, Eheschließung oder Tod."@de ;
     skos:scopeNote "E.g. birth, marriage or death certificate. Not: a mere certificate (certificate)."@en ,
-        "Z. B. Geburts-, Heirats- oder Sterbeurkunde. Nicht: eine bloße Bescheinigung (Bescheinigung), auch nicht der Erbschein."@de  ;
+        "Z. B. Geburts-, Heirats- oder Sterbeurkunde. Nicht: eine bloße Bescheinigung (Bescheinigung), auch nicht der Erbschein."@de ;
     ont:suggestedRetentionCategory rc:permanent .
 
 dt:identity-document

@@ -109,8 +109,8 @@ se:relationship-end-year
         "The end of the calendar year in which the relationship to which the record belongs ends."@en ,
         "Das Ende des Kalenderjahres, in dem das Verhältnis endet, zu dem der Beleg gehört."@de ;
     skos:scopeNote
-        "E.g. a car insurance ending on 31 March 2026 starts the three-year period of its contract documents on 31 December 2026, so they may be deleted from 1 January 2030. Follows the regular limitation period, which starts at the end of the year in which a claim arises (§ 199 Abs. 1 BGB); claims from a contract can arise until its end. Not: the end of the relationship itself (relationship end)."@en ,
-        "Z. B. beginnt für eine Kfz-Versicherung, die am 31.03.2026 endet, die dreijährige Frist ihrer Vertragsunterlagen mit Ablauf des 31.12.2026; ab 01.01.2030 dürfen sie gelöscht werden. Folgt der regelmäßigen Verjährung, die mit dem Schluss des Jahres beginnt, in dem ein Anspruch entsteht (§ 199 Abs. 1 BGB); Ansprüche aus einem Vertrag können bis zu seinem Ende entstehen. Nicht: das Ende des Verhältnisses selbst (Ende des Verhältnisses)."@de .
+        "E.g. a car insurance ending on 31 March 2026 starts the three-year period of its contract documents on 31 December 2026, so they may be deleted from 1 January 2030. Follows the regular limitation period, which starts at the end of the year in which a claim arises (§ 199 Abs. 1 BGB); most claims from a contract arise until its end. Not: the end of the relationship itself (relationship end)."@en ,
+        "Z. B. beginnt für eine Kfz-Versicherung, die am 31.03.2026 endet, die dreijährige Frist ihrer Vertragsunterlagen mit Ablauf des 31.12.2026; ab 01.01.2030 dürfen sie gelöscht werden. Folgt der regelmäßigen Verjährung, die mit dem Schluss des Jahres beginnt, in dem ein Anspruch entsteht (§ 199 Abs. 1 BGB); die meisten Ansprüche aus einem Vertrag entstehen bis zu seinem Ende. Nicht: das Ende des Verhältnisses selbst (Ende des Verhältnisses)."@de .
 
 se:last-performance
     a skos:Concept ;

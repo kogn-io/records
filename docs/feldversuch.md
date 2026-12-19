@@ -23,6 +23,7 @@ Repository; **Lauf, Unterlagen und Protokolle bleiben privat beim Anwender.**
    haushalt: Haushalt Mustermann/Muster (Erika Mustermann, Max Muster)
    fiesta: Gegenstand, Fahrzeug, Ford Fiesta, Kennzeichen AB-CD 123, Eigentümerin Erika, Stamm haushalt
    police-vertrag: Verhältnis, Kfz-Versicherung, Beispiel-Versicherung AG, Police VS-0000-000, am Gegenstand fiesta
+   notebook: Gegenstand, Gerät, Notebook Seriennummer X1, Eigentümerin Erika, Stamm haushalt, Verwendung betrieblich
    stapel: Jahr
    ```
    (Die Zeile `stapel:` ist optional und beantwortet die Frage nach der Gliederung der Belegstapel.)

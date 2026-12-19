@@ -472,10 +472,11 @@ Der Feldversuch (Stufe 1) zeigte drei Lücken bei der Aufbewahrung (#35, #36, #3
   Ansprüche aus einem Verhältnis. Die Kategorie `rc:contract-document` läuft drei Jahre ab Ende des
   Kalenderjahres, in dem das Verhältnis endet (neues Startereignis `se:relationship-end-year`). Grund: Die
   regelmäßige Verjährung beträgt drei Jahre ab Schluss des Jahres, in dem der Anspruch entsteht (§ 195, § 199
-  Abs. 1 BGB), und Ansprüche aus einem Vertrag entstehen bis zu seinem Ende. Beispiel: Eine Kfz-Versicherung
+  Abs. 1 BGB), und die meisten Ansprüche aus einem Vertrag entstehen bis zu seinem Ende; Ansprüche aus der
+  Abwicklung (Kaution, Nachforderung aus der Nebenkostenabrechnung) können später entstehen. Beispiel: Eine Kfz-Versicherung
   endet am 31.03.2026, ihre Police darf ab 01.01.2030 gelöscht werden. Verworfen: zehn Jahre nach der
-  Höchstfrist für unbekannte Ansprüche (§ 199 Abs. 4 BGB), weil sie jeden Vertrag ein Jahrzehnt im Archiv
-  hielte; im Einzelfall trägt der Beleg ein späteres Ende. Ein Vertrag des Betriebs ist zusätzlich
+  Höchstfrist für unbekannte Ansprüche (§ 199 Abs. 4 BGB; bei Schadensersatz bis zu dreißig Jahre, Abs. 2,
+  3), weil sie jeden Vertrag ein Jahrzehnt im Archiv hielte; im Einzelfall trägt der Beleg ein späteres Ende. Ein Vertrag des Betriebs ist zusätzlich
   Geschäftsbrief (sechs Jahre, § 257 HGB, § 147 AO); das spätere Ende gilt (E6).
 - **Gehaltsabrechnungen** sind nicht dauerhaft und bekommen keine Kategorie. Kein Gesetz verpflichtet
   Angestellte, sie aufzubewahren (außer bei hohen Überschusseinkünften, § 147a AO). Gebraucht werden sie, bis
@@ -485,9 +486,11 @@ Der Feldversuch (Stufe 1) zeigte drei Lücken bei der Aufbewahrung (#35, #36, #3
   Verworfen: dauerhaft, weil monatliche Abrechnungen dann ohne Nutzen für immer blieben.
 - **Dokumenttypen schlagen vor** (`ont:suggestedRetentionCategory`): Rechnung und Zahlungsbeleg den
   Buchungsbeleg, Mahnung den Geschäftsbrief, Vertrag, Versicherungsschein, AGB und Kündigung die
-  Vertragsunterlage, Bescheinigung und Urkunde „dauerhaft“. Ein engerer Typ trägt seinen Vorschlag selbst, er
+  Vertragsunterlage, Zeugnis (neuer engerer Typ unter Bescheinigung: Abschluss, Prüfung, beurteilte Leistung)
+  und Urkunde „dauerhaft“. Ein engerer Typ trägt seinen Vorschlag selbst, er
   erbt ihn nicht, weil er abweichen kann (Mahnung unter Rechnung). Typen, deren Frist von Verhältnis oder
-  Inhalt abhängt (Abrechnung, Bescheid, Antrag, Korrespondenz), schlagen nichts vor.
+  Inhalt abhängt (Abrechnung, Bescheid, Antrag, Korrespondenz, Bescheinigung: Spendenquittung ein Jahr,
+  Immatrikulationsbescheinigung kurzlebig), schlagen nichts vor.
 - **Verwendung.** Der Vorschlag des Dokumenttyps gilt unabhängig von der Verwendung; die gesetzliche Pflicht
   greift nur bei betrieblicher Verwendung (E13). Ist die Verwendung bekannt privat, entfallen die Kategorien
   der Buchführung (Buchungsbeleg, Geschäftsbrief, Bücher, sonstige steuerlich bedeutsame Unterlage); ist sie
