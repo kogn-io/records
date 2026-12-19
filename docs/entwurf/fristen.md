@@ -65,7 +65,7 @@ Fristende immer: **späteres von** Fristablauf und Ablaufhemmung (§ 147 Abs. 3 
 | P | keine Pflicht | – | – | Ausnahme Verwendung: wird der Vertrag steuerlich bedeutsam (Vermietung, Kapitalanlage, Haltefrist § 23 EStG) → Nr. 5/Bindung (E6, E13). |
 | E | solange Vertrag läuft + 3 Jahre (Verjährungsorientierung) | Ende des Vertragsverhältnisses | – | Verjährung § 195, 199 BGB wäre Anspruchsfrist, gehört zu den Arten. Als Empfehlung hier nur Hinweis. Verträge mit Dauerwirkung (Lebens-/Rentenversicherung, Kauf Immobilie, Darlehen, Erbschaft): unbefristet/bis Ende der Bindung. |
 
-**Unscharf:** Wann beginnt die Frist bei Dauerverträgen? Gesetz: Kalenderjahr „des Empfangs/der Entstehung“ → Vertragsabschluss. Praxis/Literatur: Ende des Kalenderjahres, in dem der Vertrag endet (Sekundärquelle, nicht geprüft). Taxonomie muss festlegen, welches Startereignis „Vertragsende“ vs. „Vertragsschluss“ gilt.
+**Unscharf:** Wann beginnt die Frist bei Dauerverträgen? Gesetz: Kalenderjahr „des Empfangs/der Entstehung“ → Vertragsabschluss. Praxis/Literatur: Ende des Kalenderjahres, in dem der Vertrag endet (Sekundärquelle, nicht geprüft). Festgelegt in E37: Vertragsunterlage drei Jahre ab Ende des Kalenderjahres, in dem das Verhältnis endet; ein Vertrag des Betriebs ist zusätzlich Geschäftsbrief (sechs Jahre ab Empfang bzw. Absendung).
 
 ### 3.2 `dt:policy` Versicherungsschein (broader contract)
 | Fall | Dauer | Startereignis | Grundlage |
@@ -177,8 +177,8 @@ Keine Aufbewahrungspflicht in den hier gefragten Gesetzen. E: bis Ablauf der Gü
 
 **Unscharf:** Nur Briefe, die ein Handelsgeschäft betreffen (§ 257 Abs. 2 HGB), unterliegen der Pflicht. E-Mails zählen, wenn geschäftsrelevant. Abgrenzung geschäftlich/privat → Verwendung (E13), nicht Typ.
 
-### 3.14 `dt:termination` Kündigung (broader correspondence)
-Wie Korrespondenz: U/S 6 Jahre ab Ende des Kalenderjahres des Zugangs/Absendens; P keine Pflicht. E: Nachweis des Zugangs bis Vertragsende + mehrere Jahre (Verjährung). Das Datum des Zugangs ist das Startereignis (nicht Kündigungsdatum). Zusatz: Kündigung kann Beleg einer Änderung der Buchung sein (z. B. Mietvertrag) → Nr. 4/Nr. 5 selten.
+### 3.14 `dt:termination` Kündigung (broader declaration), `dt:declaration` Erklärung/Meldung (broader correspondence)
+Seit E37 schlägt die Kündigung Vertragsunterlage und Geschäftsbrief vor; die Erklärung/Meldung schlägt nichts vor, weil die Frist vom Inhalt abhängt (Schadenmeldung am Vertrag, Verzicht auf die Kleinunternehmerregelung steuerlich). Ursprüngliche Recherche zur Kündigung: wie Korrespondenz: U/S 6 Jahre ab Ende des Kalenderjahres des Zugangs/Absendens; P keine Pflicht. E: Nachweis des Zugangs bis Vertragsende + mehrere Jahre (Verjährung). Das Datum des Zugangs ist das Startereignis (nicht Kündigungsdatum). Zusatz: Kündigung kann Beleg einer Änderung der Buchung sein (z. B. Mietvertrag) → Nr. 4/Nr. 5 selten.
 
 ### 3.15 `dt:manual` Anleitung / Garantieschein
 Keine Pflicht in AO/HGB/UStG. Für den Nachweis eines Mängelanspruchs gelten die Kategorien „Nachweis für Gewährleistung“ (zwei Jahre) bzw. „am Bauwerk“ (fünf Jahre), Abschnitt 8. Für Anlagevermögen im Betrieb: Anschaffungsrechnung ist Beleg (3.4); Anleitung selbst keine Pflicht. E: Nutzungsdauer des Geräts.

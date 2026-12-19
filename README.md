@@ -22,7 +22,7 @@ ordnet nur nach Lebensbereich bzw. Funktion; alles andere ist eine eigene Achse.
 | Gegenpartei | Mit wem besteht das Verhältnis? | Rolle am Verhältnis, Akteure sind Instanzdaten (E27) |
 | Steuerbezug | Für welche Anlage bzw. welches Konto relevant? | geplant |
 | Verwendung | Privat, betrieblich, Vermietung, mit Anteil? | `vocab/usage.ttl` (E13, E19) |
-| Aufbewahrung | Welche gesetzliche Frist gilt, ab welchem Ereignis? | `vocab/retention-category.ttl` (E6, E25, E29), Startereignisse in `vocab/start-event.ttl` |
+| Aufbewahrung | Welche Frist gilt, ab welchem Ereignis? Dokumenttyp, Verhältnis- oder Leistungsart schlagen eine Kategorie vor (E37) | `vocab/retention-category.ttl` (E6, E25, E29), Startereignisse in `vocab/start-event.ttl` |
 | Status | Aktiv, abgeschlossen? | Sicht aus Ende des Verhältnisses und Fristende, nicht gepflegt (E6) |
 
 Wem ein Dokument gehört (Person, Haushalt, Unternehmen), ist keine Kategorie der Taxonomie. Im
