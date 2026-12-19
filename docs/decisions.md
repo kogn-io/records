@@ -470,7 +470,8 @@ Der Feldversuch (Stufe 1) zeigte drei Lücken bei der Aufbewahrung (#35, #36, #3
 
 - **Vertragsunterlage.** Verträge, Versicherungsscheine, Vertrags-AGB und Kündigungen sind der Nachweis für
   Ansprüche aus einem Verhältnis. Die Kategorie `rc:contract-document` läuft drei Jahre ab Ende des
-  Kalenderjahres, in dem das Verhältnis endet (neues Startereignis `se:relationship-end-year`). Grund: Die
+  Kalenderjahres, in dem das Verhältnis endet (neues Startereignis `se:relationship-end-year`); bei einem
+  Kaufvertrag über einen Gegenstand gilt das Ende des Eigentums als Ende, wie bei `se:relationship-end`. Grund: Die
   regelmäßige Verjährung beträgt drei Jahre ab Schluss des Jahres, in dem der Anspruch entsteht (§ 195, § 199
   Abs. 1 BGB), und die meisten Ansprüche aus einem Vertrag entstehen bis zu seinem Ende; Ansprüche aus der
   Abwicklung (Kaution, Nachforderung aus der Nebenkostenabrechnung) können später entstehen. Beispiel: Eine Kfz-Versicherung
