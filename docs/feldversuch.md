@@ -98,7 +98,9 @@ Entscheide je Bestandteil, ob er ein Record ist.
 SCHRITT 2: FAKTEN JE RECORD
 Bestimme nur, was im Dokument steht oder aus den bekannten Einzelfällen folgt:
 - documentType: IRI aus vocab/doctype.ttl. Zwei Typen passen gleich gut: null, beide dem
-  Menschen vorlegen, Feedback "ambiguous".
+  Menschen vorlegen, Feedback "ambiguous". Hat ein Schreiben eine eigene Rechtsfolge (es wirkt mit
+  dem Zugang oder bittet um eine Entscheidung) und passt dafür nur der Auffangtyp dt:correspondence:
+  null, Feedback "missing".
 - documentDate: Ausstellungsdatum auf dem Dokument, YYYY-MM-DD (E12). Nie Eingangs-, Mail-,
   Scan- oder Dateidatum, nie ein Datum aus dem Text, das etwas anderes meint (Leistungs-, Fristdatum).
   Steht keines da: null.
