@@ -716,10 +716,11 @@ rk:vat
     skos:prefLabel "VAT"@en , "Umsatzsteuer"@de ;
     skos:definition "The VAT liability of an entrepreneur; one per person, covering all their activities."@en ,
         "Die Umsatzsteuerpflicht eines Unternehmers; eine je Person für alle ihre Tätigkeiten."@de ;
-    skos:scopeNote "E.g. advance VAT returns, permanent extension, annual return, small business status. Annual assessments are proceedings below it (E16)."@en ,
-        "Z. B. Umsatzsteuer-Voranmeldungen, Dauerfristverlängerung, Jahreserklärung, Kleinunternehmerstatus. Jahresveranlagungen sind Vorgänge darunter (E16)."@de ;
+    skos:scopeNote "E.g. advance VAT returns, permanent extension, annual return, small business status. Annual assessments are proceedings below it (E16). The records are suggested as other tax-relevant documents (six years), because every entrepreneur must keep records (§ 22 UStG) and so falls under § 147 AO, also as a small business; the VAT records themselves are books and financial statements (ten years)."@en ,
+        "Z. B. Umsatzsteuer-Voranmeldungen, Dauerfristverlängerung, Jahreserklärung, Kleinunternehmerstatus. Jahresveranlagungen sind Vorgänge darunter (E16). Die Belege werden als sonstige steuerlich bedeutsame Unterlage vorgeschlagen (sechs Jahre), weil jeder Unternehmer Aufzeichnungen führen muss (§ 22 UStG) und damit unter § 147 AO fällt, auch als Kleinunternehmer; die Umsatzsteuer-Aufzeichnungen selbst sind Bücher und Abschlüsse (zehn Jahre)."@de ;
     ont:ground lg:statute ; ont:folderArea prv:taxes ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Steuerart"@de , "tax"@en .
+    ont:folderNameFeature "Steuerart"@de , "tax"@en ;
+    ont:suggestedRetentionCategory rc:other-tax-document .
 
 rk:trade-tax
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;

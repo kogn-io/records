@@ -518,8 +518,9 @@ Nachweis des Zugangs (E37). Passt für ein Schreiben mit eigener Rechtsfolge nur
 Feldversuch eine Lücke statt Korrespondenz zu setzen. Verworfen: jede eigene Mitteilung als Erklärung, weil
 Korrespondenz dann fast nur eingehende Post wäre. Auch Steuererklärung und Steueranmeldung sind Erklärung/Meldung:
 Mit dem Zugang ist die Erklärungspflicht erfüllt (§ 149 AO), die Anmeldung steht einer Festsetzung unter Vorbehalt
-gleich (§ 168 AO), und der Bescheid entscheidet über die Steuer, nicht über die Erklärung (§ 155 AO). Verworfen:
-Einkommensteuererklärung als Antrag, weil die Unterscheidung beim Ablegen niemand trifft.
+gleich (§ 168 AO; bei Erstattung erst mit Zustimmung des Finanzamts), und der Bescheid entscheidet über die Steuer, nicht über die Erklärung (§ 155 AO). Verworfen:
+Einkommensteuererklärung als Antrag, weil die Unterscheidung beim Ablegen niemand trifft; das gilt auch für die
+freiwillige Erklärung, obwohl sie rechtlich der Antrag auf Veranlagung ist (§ 46 Abs. 2 Nr. 8 EStG).
 
 Eine freiberufliche Praxis oder Kanzlei ist ein Unternehmen (`ac:company`), keine eigene Akteurskategorie
 (#39): Die Definition („beliebiger Rechtsform, das Waren oder Leistungen anbietet“) deckt sie, nur die scopeNote
