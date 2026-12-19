@@ -40,15 +40,17 @@ und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
   Merkmale hängen dort, wo das Recht sie festmacht (E36): Kleinunternehmer und Regelbesteuerung am Rechtsträger,
   Gewerbe und freiberuflich am Verhältnis „Selbstständige Tätigkeit“. Das Vokabular hält nur fest, welcher
   Status ab wann gilt; Pflichten und Termine leitet es nicht daraus ab.
-- **Ablageort:** Der Bereich folgt aus der Art des Dings, nie aus Eigentum oder Verwendung (E24).
-  Jede Art von Ding trägt als eigene Eigenschaften, ob sie einen eigenen Ordner bildet, in welchem
-  Bereich er liegt und welches Merkmal ihn benennt (E23).
+- **Klassifikation statt Aufstellung (E39):** records beschreibt, was ein Beleg ist (Stamm, Bereich, Ding,
+  Verhältnis, Vorgang, Facetten), nicht wo er liegt. Ordner, Pfad, Ordnernamen, Belegstapel und
+  Zeitordner gehören in die Platzierungsregeln (`plcm:`), nicht hierher. Der Bereich (`ont:area`) folgt
+  aus der Art des Dings, nie aus Eigentum oder Verwendung (E24). Ein Beleg je Exemplar in der
+  Wirklichkeit; jeder weitere Fundort ist ein Verweis (`ont:refersTo`).
 - **Zweite Schicht:** `vocab/ontology.ttl` hält nur Klassen und Eigenschaften, nie Instanzen.
   Arten (Gegenstands-, Verhältnis-, Termin-, Vorgangsarten, Aufbewahrungskategorien) sind
   SKOS-Konzepte mit einer Klasse der Ontologie als zweitem Typ, in einem Schema je Artklasse
   (`item-kind`, `relationship-kind`, `proceeding-kind`, `term-kind`; E31); ihre Eigenschaften
-  (Ordnerregel, Dauer, Startereignis) stehen als Eigenschaften, nicht im Text der `skos:scopeNote`.
-  Dazu gehören Platz (`ont:appliesToRelationship`, `ont:appliesTo`) und Modul (`ont:module`) einer Art (E35).
+  (Bereich, Dauer, Startereignis) stehen als Eigenschaften, nicht im Text der `skos:scopeNote`.
+  Dazu gehören Zugehörigkeit (`ont:appliesToRelationship`, `ont:appliesTo`) und Modul (`ont:module`) einer Art (E35).
 - **Aufbewahrung** reicht bis zum Ende der Frist der Aufbewahrungskategorie des Belegs oder der
   Pflichten und Ansprüche, an denen er hängt, je nachdem, was später kommt; nie am Bereich (E6).
   Dokumenttyp, Verhältnis- und Leistungsart schlagen die Kategorie nur vor; sie hängt am Beleg und

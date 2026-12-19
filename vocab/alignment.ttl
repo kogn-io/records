@@ -15,7 +15,9 @@
 # Stichtag, Verwendungszuordnung (Eigenbau). „begründet“ ist bewusst nicht prov:wasGeneratedBy:
 # PROV beschreibt Herkunft, nicht Rechtswirkung.
 # Anlage zu ist bewusst nicht dcterms:isPartOf: die Anlage bleibt an ihrem eigenen Ort (E15).
-# Der eine Ablageort (E11) hat in RiC-O keine Entsprechung, daher keine Gleichsetzung.
+# Vorgang nur rico:Activity, nicht prov:Activity: Er ist ein Verfahren mit Bezugszeitraum (Veranlagung 2025),
+# kein Arbeitsschritt eines Systems, und würde sonst mit den Aktivitäten verwechselt, mit denen ein System
+# Werte erzeugt oder ändert (E41).
 # Stand: Entwurf.
 
 rec:alignment
@@ -27,7 +29,7 @@ rec:alignment
     dcterms:title "Alignment of the Records Ontology"@en , "Alignment der Ontologie der Ablage"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionInfo "0.3.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     owl:imports rec:ontology .
 
@@ -38,7 +40,7 @@ ont:LegalEntity     rdfs:subClassOf rico:Agent .
 # Haushalt nicht rico:Group: die verlangt zwei oder mehr Akteure, ein Einpersonenhaushalt ist keiner.
 ont:Household       rdfs:subClassOf rico:Agent .
 ont:Record          rdfs:subClassOf rico:Record .
-ont:Proceeding      rdfs:subClassOf rico:Activity , prov:Activity .
+ont:Proceeding      rdfs:subClassOf rico:Activity .
 
 # --- Eigenschaften ---
 # Nicht rico:isOrWasMemberOf, weil dessen Wertebereich rico:Group ist (siehe Haushalt).

@@ -10,18 +10,19 @@ Die Arten stehen in `vocab/item-kind.ttl`, `vocab/relationship-kind.ttl` und
 
 | Art | Klasse | Eigenschaften der Art |
 |---|---|---|
-| Fahrzeug | Gegenstandsart | eigener Ordner: ja · Bereich: Mobilität · benennt: Marke und Modell |
-| Kfz-Versicherung | Verhältnisart | Rechtsgrund: Vertrag · gilt für Fahrzeug · eigener Ordner: ja · benennt: Versicherer |
-| Kfz-Steuer | Verhältnisart | Rechtsgrund: Gesetz · gilt für Fahrzeug · eigener Ordner: ja · benennt: Kennzeichen |
+| Fahrzeug | Gegenstandsart | Bereich: Mobilität |
+| Kfz-Versicherung | Verhältnisart | Rechtsgrund: Vertrag · gilt für Fahrzeug |
+| Kfz-Steuer | Verhältnisart | Rechtsgrund: Gesetz · gilt für Fahrzeug |
 | Hauptuntersuchung | Leistungsart | gilt für Fahrzeug · Zyklus: alle 2 Jahre ab der letzten Erfüllung |
 
 Kfz-Versicherung und Kfz-Steuer stehen beide beim Fahrzeug und unterscheiden sich nur im
 Rechtsgrund (E21).
 
-## Abgeleitete Ordner (Dokument → Ort)
+## Einordnung der Dokumente
 
-Der Ort entsteht aus dem Ding, an dem das Dokument liegt (`ont:attachedTo`), in der Reihenfolge
-Stamm › Bereich › Ding › Verhältnis (E14, E23). Der Stamm ist der Haushalt der Person, die den
+Die Einordnung folgt aus dem Ding, an dem das Dokument hängt (`ont:attachedTo`), in der Reihenfolge
+Stamm › Bereich › Ding › Verhältnis (E14). Wie daraus ein Ablageort wird, regelt künftig das Vokabular
+placement, nicht records. Der Stamm ist der Haushalt der Person, die den
 Kauf-, Leasing- oder Mietvertrag geschlossen hat; das Beispiel führt keinen Kaufvertrag, deshalb
 entscheidet die Eigentümerin Erika (E24). Ihr Haushalt (`ont:memberOfHousehold`, E32) umfasst
 Erika Mustermann und Max Muster.
@@ -31,14 +32,14 @@ Haushalt Mustermann/Muster (Erika, Max)
 ├── Arbeit & Einkommen / Keramikshop  (Verhältnis „Selbstständige Tätigkeit“, auf das die betriebliche Verwendung verweist)
 └── Mobilität                         (Bereich der Art „Fahrzeug“)
     └── Ford Fiesta                   (Marke und Modell)
-        ├── Prüfbericht Hauptuntersuchung 2025-03-14      (liegt am Fahrzeug, kein Vertrag)
+        ├── Prüfbericht Hauptuntersuchung 2025-03-14      (hängt am Fahrzeug, kein Vertrag)
         ├── Kfz-Versicherung: Beispiel-Versicherung AG    (Police, Makler-Brief, Beitragsrechnung)
         └── Kfz-Steuer: AB-CD 123                          (Steuerbescheid)
 ```
 
-- Der Makler-Brief liegt bei der Versicherung; Absender ist der Makler, Gegenpartei bleibt der
+- Der Makler-Brief hängt an der Versicherung; Absender ist der Makler, Gegenpartei bleibt der
   Versicherer (E27).
-- Die Hauptuntersuchung hängt an keinem Vertrag, deshalb liegt ihr Bericht am Fahrzeug (E9, E15).
+- Die Hauptuntersuchung hängt an keinem Vertrag, deshalb hängt ihr Bericht am Fahrzeug (E9, E15).
 
 ## Abgeleitete Werte (werden nicht gespeichert)
 
@@ -49,4 +50,4 @@ Haushalt Mustermann/Muster (Erika, Max)
   Buchungsbeleg und die Frist gilt für das ganze Dokument (E13, E29); bei rein privater Verwendung
   griffe sie meist nicht. Das Fristende heißt nur „darf gelöscht werden“, nie automatisches Löschen.
 - **Prüferzugriff:** Alle Dokumente, deren Gegenstand oder Verhältnis eine Verwendung „betrieblich“
-  trägt (hier das Fahrzeug), bilden die Sicht für die Prüferin; der Ordner bleibt unverändert (E14, A3, E24).
+  trägt (hier das Fahrzeug), bilden die Sicht für die Prüferin; die Einordnung bleibt unverändert (E14, A3, E24).

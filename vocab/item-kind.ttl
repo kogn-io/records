@@ -10,8 +10,8 @@
 @prefix ik:      <https://w3id.org/kognio/records/item-kind/> .
 
 # Vokabular "Gegenstandsart" (E9, E31): Arten von Gegenständen, an denen Belege, Verhältnisse und
-# Termine hängen. Jede Art sagt, ob sie einen eigenen Ordner bildet, in welchem Bereich und welches
-# Merkmal ihn benennt (E23). Nur Arten, keine konkreten Dinge (E10).
+# Termine hängen. Jede Art sagt, zu welchem Bereich sie gehört (ont:area).
+# Nur Arten, keine konkreten Dinge (E10).
 # Stand: Entwurf für den Feldversuch (Privathaushalt und Einzeltätigkeit).
 
 rec:item-kind
@@ -23,7 +23,7 @@ rec:item-kind
     dcterms:title "Item Kind"@en , "Gegenstandsart"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-18"^^xsd:date ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionInfo "0.3.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
         ik:identity-document , ik:property , ik:vehicle , ik:appliance , ik:valuable , ik:pet , ik:business-machine .
@@ -36,10 +36,9 @@ ik:identity-document
         "An official document that proves the identity of a person."@en ,
         "Ein amtliches Dokument, das die Identität einer Person nachweist."@de ;
     skos:scopeNote
-        "E.g. ID card, passport, residence permit (copies, applications). No folder of its own: the records lie directly in Identity & Civil Status. The expiry date is printed on the document and is not derived (no term kind). Not: birth or marriage certificates (document type), driving licence (Mobility)."@en ,
-        "Z. B. Personalausweis, Reisepass, Aufenthaltstitel (Kopien, Anträge). Kein eigener Ordner: Die Belege liegen direkt unter Identität & Personenstand. Das Ablaufdatum steht auf dem Dokument und wird nicht abgeleitet (keine Terminart). Nicht: Geburts- oder Heiratsurkunde (Dokumenttyp), Führerschein (Mobilität)."@de ;
-    ont:hasOwnFolder false ;
-    ont:folderArea prv:identity .
+        "E.g. ID card, passport, residence permit (copies, applications). Area Identity & Civil Status. The expiry date is printed on the document and is not derived (no term kind). Not: birth or marriage certificates (document type), driving licence (Mobility)."@en ,
+        "Z. B. Personalausweis, Reisepass, Aufenthaltstitel (Kopien, Anträge). Bereich Identität & Personenstand. Das Ablaufdatum steht auf dem Dokument und wird nicht abgeleitet (keine Terminart). Nicht: Geburts- oder Heiratsurkunde (Dokumenttyp), Führerschein (Mobilität)."@de ;
+    ont:area prv:identity .
 
 ik:property
     a skos:Concept , ont:ItemKind ; skos:inScheme rec:item-kind ; skos:topConceptOf rec:item-kind ;
@@ -49,11 +48,9 @@ ik:property
         "A flat, house, plot of land or set of rooms that a legal entity owns, rents or uses."@en ,
         "Eine Wohnung, ein Haus, ein Grundstück oder Räume, die ein Rechtsträger besitzt, mietet oder nutzt."@de ;
     skos:scopeNote
-        "E.g. rented flat, owner-occupied house, let multi-family house, rented studio or workshop for the business. Lies under Housing & Property regardless of ownership and use (E24, E34); a home office is part of the flat. One kind for flats, houses and plots; a split may follow. Records: purchase contract, land register extract, energy certificate, declaration of division."@en ,
-        "Z. B. Mietwohnung, selbst bewohntes Haus, vermietetes Mehrfamilienhaus, gemietetes Atelier oder gemietete Werkstatt für die Geschäftstätigkeit. Liegt unter Wohnen & Immobilien, gleich wem sie gehört und wie sie genutzt wird (E24, E34); ein Arbeitszimmer ist Teil der Wohnung. Eine Art für Wohnung, Haus und Grundstück; eine Trennung kann folgen. Belege: Kaufvertrag, Grundbuchauszug, Energieausweis, Teilungserklärung."@de ;
-    ont:hasOwnFolder true ;
-    ont:folderArea prv:housing ;
-    ont:folderNameFeature "Straße und Ort, bei Wohnungen mit Lage im Haus"@de , "street and town, for flats with position in the building"@en .
+        "E.g. rented flat, owner-occupied house, let multi-family house, rented studio or workshop for the business. Belongs to the area Housing & Property regardless of ownership and use (E24, E34); a home office is part of the flat. One kind for flats, houses and plots; a split may follow. Records: purchase contract, land register extract, energy certificate, declaration of division."@en ,
+        "Z. B. Mietwohnung, selbst bewohntes Haus, vermietetes Mehrfamilienhaus, gemietetes Atelier oder gemietete Werkstatt für die Geschäftstätigkeit. Gehört in den Bereich Wohnen & Immobilien, gleich wem sie gehört und wie sie genutzt wird (E24, E34); ein Arbeitszimmer ist Teil der Wohnung. Eine Art für Wohnung, Haus und Grundstück; eine Trennung kann folgen. Belege: Kaufvertrag, Grundbuchauszug, Energieausweis, Teilungserklärung."@de ;
+    ont:area prv:housing .
 
 ik:vehicle
     a skos:Concept , ont:ItemKind ; skos:inScheme rec:item-kind ; skos:topConceptOf rec:item-kind ;
@@ -61,24 +58,21 @@ ik:vehicle
     skos:prefLabel "Vehicle"@en , "Fahrzeug"@de ;
     skos:definition "A motor vehicle."@en , "Ein Kraftfahrzeug."@de ;
     skos:scopeNote
-        "E.g. car, motorcycle, camper van, bought or leased, private or company car (E24). Records: registration certificate, purchase contract, inspection reports; workshop and fuel receipts go into the stack of the vehicle (E17). Not: bicycles and e-bikes (Appliance)."@en ,
-        "Z. B. Auto, Motorrad, Wohnmobil, gekauft oder geleast, privat oder Firmenwagen (E24). Belege: Zulassungsbescheinigung, Kaufvertrag, Prüfberichte; Werkstatt- und Tankbelege gehen in den Stapel des Fahrzeugs (E17). Nicht: Fahrrad und E-Bike (Gerät)."@de ;
-    ont:hasOwnFolder true ;
-    ont:folderArea prv:mobility ;
-    ont:folderNameFeature "Marke und Modell"@de , "make and model"@en .
+        "E.g. car, motorcycle, camper van, bought or leased, private or company car (E24). Records: registration certificate, purchase contract, inspection reports; workshop and fuel receipts. Not: bicycles and e-bikes (Appliance)."@en ,
+        "Z. B. Auto, Motorrad, Wohnmobil, gekauft oder geleast, privat oder Firmenwagen (E24). Belege: Zulassungsbescheinigung, Kaufvertrag, Prüfberichte; Werkstatt- und Tankbelege. Nicht: Fahrrad und E-Bike (Gerät)."@de ;
+    ont:area prv:mobility .
 
 ik:appliance
     a skos:Concept , ont:ItemKind ; skos:inScheme rec:item-kind ; skos:topConceptOf rec:item-kind ;
     ont:module mod:private ;
     skos:prefLabel "Appliance"@en , "Gerät"@de ;
     skos:definition
-        "A durable good for everyday use without a folder of its own."@en ,
-        "Ein langlebiges Gut des täglichen Gebrauchs ohne eigenen Ordner."@de ;
+        "A durable good for everyday use."@en ,
+        "Ein langlebiges Gut des täglichen Gebrauchs."@de ;
     skos:scopeNote
-        "E.g. washing machine, furniture, laptop, smartphone, bicycle. The records (purchase receipt, warranty card, manual, repair invoice) lie directly in Possessions & Purchases. The end of the statutory warranty is not a term kind; the purchase receipt carries the date. Also a hobby kiln, even when used for a business; machines built for commercial use are business machines. Not: valuables held as an investment (Valuable)."@en ,
-        "Z. B. Waschmaschine, Möbel, Laptop, Smartphone, Fahrrad. Die Belege (Kaufbeleg, Garantieschein, Anleitung, Reparaturrechnung) liegen direkt unter Besitz & Anschaffungen. Das Ende der gesetzlichen Gewährleistung ist keine Terminart; der Kaufbeleg trägt das Datum. Auch ein Hobby-Brennofen, selbst bei betrieblicher Nutzung; Maschinen gewerblicher Bauart sind Betriebsmaschinen. Nicht: Wertgegenstände als Geldanlage (Wertgegenstand)."@de ;
-    ont:hasOwnFolder false ;
-    ont:folderArea prv:possessions .
+        "E.g. washing machine, furniture, laptop, smartphone, bicycle. The records (purchase receipt, warranty card, manual, repair invoice) belong to the area Possessions & Purchases. The end of the statutory warranty is not a term kind; the purchase receipt carries the date. Also a hobby kiln, even when used for a business; machines built for commercial use are business machines. Not: valuables held as an investment (Valuable)."@en ,
+        "Z. B. Waschmaschine, Möbel, Laptop, Smartphone, Fahrrad. Die Belege (Kaufbeleg, Garantieschein, Anleitung, Reparaturrechnung) gehören in den Bereich Besitz & Anschaffungen. Das Ende der gesetzlichen Gewährleistung ist keine Terminart; der Kaufbeleg trägt das Datum. Auch ein Hobby-Brennofen, selbst bei betrieblicher Nutzung; Maschinen gewerblicher Bauart sind Betriebsmaschinen. Nicht: Wertgegenstände als Geldanlage (Wertgegenstand)."@de ;
+    ont:area prv:possessions .
 
 ik:valuable
     a skos:Concept , ont:ItemKind ; skos:inScheme rec:item-kind ; skos:topConceptOf rec:item-kind ;
@@ -90,9 +84,7 @@ ik:valuable
     skos:scopeNote
         "E.g. gold bars or coins, works of art, watches, jewellery, collector coins (E24). Records: purchase receipt, certificate of authenticity, appraisal, sale. Not: gold as a security or claim (Finances & Assets)."@en ,
         "Z. B. Goldbarren oder -münzen, Kunstwerke, Uhren, Schmuck, Sammlermünzen (E24). Belege: Kaufbeleg, Echtheitsnachweis, Gutachten, Verkauf. Nicht: Gold als Wertpapier oder Forderung (Finanzen & Vermögen)."@de ;
-    ont:hasOwnFolder true ;
-    ont:folderArea prv:possessions ;
-    ont:folderNameFeature "Bezeichnung"@de , "designation"@en .
+    ont:area prv:possessions .
 
 ik:pet
     a skos:Concept , ont:ItemKind ; skos:inScheme rec:item-kind ; skos:topConceptOf rec:item-kind ;
@@ -100,11 +92,9 @@ ik:pet
     skos:prefLabel "Pet"@en , "Haustier"@de ;
     skos:definition "An animal kept in the household."@en , "Ein Tier, das im Haushalt gehalten wird."@de ;
     skos:scopeNote
-        "E.g. dog, cat, horse. Records: vaccination record, purchase or adoption contract, microchip registration; vet invoices go into the stack of the animal. Legally an animal is not a thing (§ 90a BGB); it lies under Possessions & Purchases for lack of a better area."@en ,
-        "Z. B. Hund, Katze, Pferd. Belege: Impfpass, Kauf- oder Schutzvertrag, Chip-Registrierung; Tierarztrechnungen gehen in den Stapel des Tiers. Rechtlich ist ein Tier keine Sache (§ 90a BGB); es liegt mangels passenderen Bereichs unter Besitz & Anschaffungen."@de ;
-    ont:hasOwnFolder true ;
-    ont:folderArea prv:possessions ;
-    ont:folderNameFeature "Rufname"@de , "call name"@en .
+        "E.g. dog, cat, horse. Records: vaccination record, purchase or adoption contract, microchip registration; vet invoices belong to the animal too. Legally an animal is not a thing (§ 90a BGB); it is assigned to the area Possessions & Purchases for lack of a better one."@en ,
+        "Z. B. Hund, Katze, Pferd. Belege: Impfpass, Kauf- oder Schutzvertrag, Chip-Registrierung; Tierarztrechnungen gehören ebenfalls zum Tier. Rechtlich ist ein Tier keine Sache (§ 90a BGB); es gehört mangels passenderen Bereichs in den Bereich Besitz & Anschaffungen."@de ;
+    ont:area prv:possessions .
 
 ik:business-machine
     a skos:Concept , ont:ItemKind ; skos:inScheme rec:item-kind ; skos:topConceptOf rec:item-kind ;
@@ -114,8 +104,6 @@ ik:business-machine
         "A machine or installation built for commercial use, whoever uses it and for what."@en ,
         "Eine Maschine oder Anlage gewerblicher Bauart, gleich wer sie wofür nutzt."@de ;
     skos:scopeNote
-        "E.g. industrial kiln, printing press, CNC machine. Records: purchase receipt, maintenance contract, inspection reports. The kind follows the design, not the use (E24): a hobby kiln stays an appliance under Possessions & Purchases, also after a trade registration. Not: vehicles, premises, laptops (they lie with their kind)."@en ,
-        "Z. B. Industrie-Brennofen, Druckmaschine, CNC-Fräse. Belege: Kaufbeleg, Wartungsvertrag, Prüfprotokolle. Die Art folgt der Bauart, nicht der Nutzung (E24): Ein Hobby-Brennofen bleibt ein Gerät unter Besitz & Anschaffungen, auch nach einer Gewerbeanmeldung. Nicht: Fahrzeuge, Räume, Laptops (sie liegen bei ihrer Art)."@de ;
-    ont:hasOwnFolder true ;
-    ont:folderArea biz:business-equipment ;
-    ont:folderNameFeature "Bezeichnung und Modell"@de , "designation and model"@en .
+        "E.g. industrial kiln, printing press, CNC machine. Records: purchase receipt, maintenance contract, inspection reports. The kind follows the design, not the use (E24): a hobby kiln stays an appliance (area Possessions & Purchases), also after a trade registration. Not: vehicles, premises, laptops (they have kinds of their own)."@en ,
+        "Z. B. Industrie-Brennofen, Druckmaschine, CNC-Fräse. Belege: Kaufbeleg, Wartungsvertrag, Prüfprotokolle. Die Art folgt der Bauart, nicht der Nutzung (E24): Ein Hobby-Brennofen bleibt ein Gerät (Bereich Besitz & Anschaffungen), auch nach einer Gewerbeanmeldung. Nicht: Fahrzeuge, Räume, Laptops (sie haben eigene Arten)."@de ;
+    ont:area biz:business-equipment .

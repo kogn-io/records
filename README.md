@@ -12,8 +12,9 @@ bestimmten Dokumentenmanagementsystem.
 
 ## Aufbau
 
-Die Ablage wird nicht in einem einzigen Baum gegliedert, sondern über **Facetten**. Der Baum
-ordnet nur nach Lebensbereich bzw. Funktion; alles andere ist eine eigene Achse.
+Die Belege werden nicht in einem einzigen Baum gegliedert, sondern über **Facetten**. Der Bereich
+ordnet nur nach Lebensbereich bzw. Funktion; alles andere ist eine eigene Achse. records beschreibt,
+was ein Beleg ist, nicht wo er liegt: Ordner und Pfade regeln eigene Platzierungsregeln (E39).
 
 | Facette | Frage | Datei |
 |---|---|---|
@@ -25,11 +26,11 @@ ordnet nur nach Lebensbereich bzw. Funktion; alles andere ist eine eigene Achse.
 | Aufbewahrung | Welche Frist gilt, ab welchem Ereignis? Dokumenttyp, Verhältnis- oder Leistungsart schlagen eine Kategorie vor (E37) | `vocab/retention-category.ttl` (E6, E25, E29), Startereignisse in `vocab/start-event.ttl` |
 | Status | Aktiv, abgeschlossen? | Sicht aus Ende des Verhältnisses und Fristende, nicht gepflegt (E6) |
 
-Wem ein Dokument gehört (Person, Haushalt, Unternehmen), ist keine Kategorie der Taxonomie. Im
-Ablagebaum steht der Stamm ganz oben (E14, E32): Privatperson, Freiberufler und
+Wem ein Dokument gehört (Person, Haushalt, Unternehmen), ist keine Kategorie der Taxonomie. Jeder
+Beleg hat einen Stamm, der sein Exemplar hält (E14, E32, E39): Privatperson, Freiberufler und
 Einzelunternehmer teilen den Stamm Haushalt, jede juristische Person und jede rechtsfähige
-Personengesellschaft hat einen eigenen. Privat oder
-geschäftlich ist kein Ordner, sondern die Facette Verwendung.
+Personengesellschaft hat einen eigenen; ein System kann mehrere Stämme halten. Privat oder
+geschäftlich ist kein Bereich, sondern die Facette Verwendung.
 
 ## Module
 
@@ -41,21 +42,19 @@ geschäftlich ist kein Ordner, sondern die Facette Verwendung.
 | Erweiterung Gesellschaft | GmbH, Personengesellschaften | mitgedacht, später |
 | Gemeinsame Facetten | Dokumenttyp, Verwendung, Aufbewahrungskategorie, Steuerbezug | Dokumenttyp, Verwendung, Aufbewahrungskategorie im Entwurf |
 
-Die Module sagen, welche Arten für wen relevant sind, nicht, wo ein Ordner liegt. Die Arten
+Die Module sagen, welche Arten für wen relevant sind. Die Arten
 selbst stehen in je einem Vokabular je Artklasse (E31): `vocab/item-kind.ttl` (Gegenstände),
 `vocab/relationship-kind.ttl` (Verhältnisse), `vocab/proceeding-kind.ttl` (Vorgänge) und
 `vocab/term-kind.ttl` (Leistungen und Stichtage). Jede Gegenstands-, Verhältnis-, Termin- und Vorgangsart nennt ihr Modul selbst (`ont:module`, Wert aus
-`vocab/module.ttl`, E35); Vorgangs- und Terminarten nennen die Verhältnisart, unter der sie liegen.
+`vocab/module.ttl`, E35); Vorgangs- und Terminarten nennen die Verhältnis- oder Gegenstandsart, zu der sie gehören.
 
 ## Zielmodell (Entwurf)
 
-Über der Ablage entsteht eine zweite Schicht: die Dinge im Leben (Gegenstände, Verhältnisse,
+Über den Facetten entsteht eine zweite Schicht: die Dinge im Leben (Gegenstände, Verhältnisse,
 Pflichten und Ansprüche, Gestaltungsfristen, Vorgänge), an denen Dokumente als Belege hängen.
-Aus dem Ding folgt der Ablageort in fester Reihenfolge: Stamm (Haushalt, juristische Person
-oder rechtsfähige Personengesellschaft) › Bereich › Ding › Verhältnis › Vorgang › Zeit, zum
-Beispiel Haushalt › Mobilität › Auto › Kfz-Versicherung. Der Bereich folgt aus der Art des
-Dings, nicht aus Eigentum oder Verwendung; ein vermietetes Haus bleibt unter „Wohnen & Immobilien“ (E24). Jede Art sagt, ob sie einen eigenen Ordner bildet und
-welches Merkmal ihn benennt (E23). Aufbewahrungsfristen nennen Dauer und Startereignis (E6,
+Ein Beleg hängt an genau einem Ding (`ont:attachedTo`), alles Weitere ist Verweis (E15). Der Bereich
+folgt aus der Art des Dings, nicht aus Eigentum oder Verwendung; ein vermietetes Haus bleibt in
+„Wohnen & Immobilien“ (E24). Einen Ablageort leiten Platzierungsregeln daraus ab (E39). Aufbewahrungsfristen nennen Dauer und Startereignis (E6,
 E25). Die Taxonomie liefert dafür nur die Arten; die Dinge selbst legt ein Ablagesystem an.
 
 - Skizze: [`docs/entwurf/skizze.html`](docs/entwurf/skizze.html)
@@ -76,7 +75,7 @@ Als Turtle umgesetzt (Entwurf):
   Feldversuch; Fälle, die das Modell noch nicht abbildet:
   [`docs/entwurf/offene-faelle.md`](docs/entwurf/offene-faelle.md).
 - Durchgespielt an erfundenen Daten: [`docs/entwurf/beispiele/`](docs/entwurf/beispiele/)
-  (Mobilität mit Ableitung der Ordner, Haltefrist nach § 23 EStG, Einzeltätigkeit mit Merkmalen). Verhältnis, Leistung,
+  (Mobilität mit Einordnung der Dokumente, Haltefrist nach § 23 EStG, Einzeltätigkeit mit Merkmalen). Verhältnis, Leistung,
   Gestaltungsfrist und Gegenstand sind Eigenbau.
 
 ## Entscheidungen und offene Fragen

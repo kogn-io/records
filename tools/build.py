@@ -17,13 +17,13 @@ Checks (build fails on any error):
   - ontology terms have de/en labels and comments, domain and range; no unknown ont: term is used
   - every ont: property is used only on subjects typed with a class of its rdfs:domain; a concept
     carries at most one kind class
-  - item and relationship kinds carry the folder properties (E23); a kind without own folder names no
-    folder and states at most one place for its records; formative deadline kinds, key
+  - every item kind states exactly one area, every relationship kind exactly one of ont:appliesTo and
+    ont:area (E24, E39); formative deadline kinds, key
     date kinds and retention categories (except rc:permanent) carry duration with start event,
     performance kinds cycle and/or duration with start event (E25), values come from the right
     vocabulary
-  - proceeding and term kinds state where they lie (ont:appliesToRelationship to a relationship kind with
-    own folder, or ont:appliesTo), a proceeding kind names its folder; every item, relationship, proceeding and term kind has exactly one ont:module (E35)
+  - proceeding and term kinds state what they belong to (ont:appliesToRelationship to a relationship kind,
+    or ont:appliesTo); every item, relationship, proceeding and term kind has exactly one ont:module (E35)
   - domains and ranges are stated only in vocab/ontology.ttl; vocab/alignment.ttl holds only
     rdfs:subClassOf and rdfs:subPropertyOf
   - instances (only in docs/entwurf/beispiele/) match their kind
@@ -122,7 +122,7 @@ VALUE_SCHEME = {
     ONT.trait: "actor-trait",
     ONT.actorCategory: "actor-category",
 }
-# Schemes whose top concepts are the areas of the filing tree (E1, E14); all others are facets.
+# Schemes whose top concepts are the areas (E1, E24, E39); all others are facets.
 AREA_SCHEMES = {"private", "business"}
 INSTANCE_CLASSES = (ONT.Actor, ONT.LegalEntity, ONT.Household, ONT.Item, ONT.Relationship, ONT.DatedEvent,
                     ONT.Performance, ONT.FormativeDeadline, ONT.KeyDate, ONT.Proceeding, ONT.Record, ONT.UsageAssignment, ONT.TraitAssignment)
@@ -263,60 +263,26 @@ def validate_ontology(g):
     def in_scheme(o, slug):
         return (o, SKOS.inScheme, URIRef(BASE + slug)) in g
 
-    def feature_ok(c, name):
-        for lang in LANGS:
-            n = len([x for x in g.objects(c, ONT.folderNameFeature) if getattr(x, "language", None) == lang])
-            if n != 1:
-                errors.append(f"{name}: needs exactly one ont:folderNameFeature@{lang}")
-
     def check_area(c, name):
-        for a in g.objects(c, ONT.folderArea):
+        for a in g.objects(c, ONT.area):
             schemes = {str(x) for x in g.objects(a, SKOS.topConceptOf)}
             if not schemes or any(x[len(BASE):] not in AREA_SCHEMES for x in schemes):
-                errors.append(f"{name}: ont:folderArea must be an area (a top concept of a module), not {local(str(a))}")
+                errors.append(f"{name}: ont:area must be an area (a top concept of a module), not {local(str(a))}")
 
-    # Item kinds (E23): own folder, area, naming feature.
+    # Item kinds (E24, E39): exactly one area.
     for c in sorted(g.subjects(RDF.type, ONT.ItemKind)):
         name = local(str(c))
-        own = next(g.objects(c, ONT.hasOwnFolder), None)
-        if count(c, ONT.hasOwnFolder) != 1 or not isinstance(own, Literal) or own.datatype != XSD.boolean:
-            errors.append(f"{name}: item kind needs exactly one ont:hasOwnFolder (xsd:boolean)")
-            continue
-        if own.toPython():
-            if count(c, ONT.folderArea) != 1:
-                errors.append(f"{name}: item kind with own folder needs exactly one ont:folderArea")
-            feature_ok(c, name)
-        else:
-            # Without own folder: the records lie directly in the area (ont:folderArea) or, without
-            # an area, in the receipt stack (E17, E23); nothing names a folder.
-            if count(c, ONT.folderArea) > 1:
-                errors.append(f"{name}: item kind has at most one ont:folderArea")
-            if count(c, ONT.folderNameFeature):
-                errors.append(f"{name}: item kind without own folder must not state a naming feature")
+        if count(c, ONT.area) != 1:
+            errors.append(f"{name}: item kind needs exactly one ont:area")
         check_area(c, name)
-    # Relationship kinds (E21, E23): legal ground, own folder, naming feature, and where the folder lies:
-    # at an item kind (ont:appliesTo) or in an area (ont:folderArea), exactly one of them (E11, E15).
+    # Relationship kinds (E15, E21, E39): legal ground, and either the item kind it belongs to (ont:appliesTo)
+    # or its own area (ont:area), exactly one of them.
     for c in sorted(g.subjects(RDF.type, ONT.RelationshipKind)):
         name = local(str(c))
         if count(c, ONT.ground) != 1:
             errors.append(f"{name}: relationship kind needs exactly one ont:ground")
-        own = next(g.objects(c, ONT.hasOwnFolder), None)
-        if count(c, ONT.hasOwnFolder) != 1 or not isinstance(own, Literal) or own.datatype != XSD.boolean:
-            errors.append(f"{name}: relationship kind needs exactly one ont:hasOwnFolder (xsd:boolean)")
-            continue
-        if own.toPython():
-            feature_ok(c, name)
-            if count(c, ONT.appliesTo) + count(c, ONT.folderArea) != 1:
-                errors.append(f"{name}: relationship kind with own folder needs exactly one of "
-                              "ont:appliesTo and ont:folderArea")
-        else:
-            # Without own folder: the records lie in the folder of the item (ont:appliesTo), directly in
-            # the area (ont:folderArea) or in the receipt stack (E17, E23); nothing names a folder.
-            if count(c, ONT.folderNameFeature):
-                errors.append(f"{name}: relationship kind without own folder must not state a naming feature")
-            if count(c, ONT.appliesTo) + count(c, ONT.folderArea) > 1:
-                errors.append(f"{name}: relationship kind without own folder states at most one of "
-                              "ont:appliesTo and ont:folderArea")
+        if count(c, ONT.appliesTo) + count(c, ONT.area) != 1:
+            errors.append(f"{name}: relationship kind needs exactly one of ont:appliesTo and ont:area")
         check_area(c, name)
     # Durations, cycles and start events (E25, E26, E29): a deadline (duration) always has a start event; a
     # performance kind may state a cycle, a deadline or both; only a one-off performance kind and rc:permanent
@@ -349,20 +315,12 @@ def validate_ontology(g):
     for c, o in g.subject_objects(ONT.appliesTo):
         if (o, RDF.type, ONT.ItemKind) not in g:
             errors.append(f"{local(str(c))}: ont:appliesTo must point to an item kind, not {local(str(o))}")
-        elif ({ONT.RelationshipKind, ONT.ProceedingKind} & set(g.objects(c, RDF.type))
-              and (o, ONT.hasOwnFolder, Literal(True)) not in g):
-            # Its folder or, without own folder, its records lie in the folder of the item (E23).
-            errors.append(f"{local(str(c))}: ont:appliesTo of a relationship or proceeding kind must point to an item kind "
-                          f"with own folder, {local(str(o))} has none")
-    # Places of proceeding and term kinds (E35): below a relationship kind (ont:appliesToRelationship, with
-    # own folder) or at an item kind (ont:appliesTo); a proceeding kind also names its folder.
+    # What proceeding and term kinds belong to (E35): a relationship kind (ont:appliesToRelationship) or an
+    # item kind (ont:appliesTo).
     for c, o in g.subject_objects(ONT.appliesToRelationship):
         if (o, RDF.type, ONT.RelationshipKind) not in g:
             errors.append(f"{local(str(c))}: ont:appliesToRelationship must point to a relationship kind, "
                           f"not {local(str(o))}")
-        elif (o, ONT.hasOwnFolder, Literal(True)) not in g:
-            errors.append(f"{local(str(c))}: ont:appliesToRelationship must point to a relationship kind "
-                          f"with own folder, {local(str(o))} has none")
     place_classes = (ONT.ProceedingKind, ONT.PerformanceKind, ONT.FormativeDeadlineKind, ONT.KeyDateKind)
     for cls in place_classes:
         for c in sorted(g.subjects(RDF.type, cls)):
@@ -371,8 +329,6 @@ def validate_ontology(g):
                               "ont:appliesTo (E35)")
     for c in sorted(set(g.subjects(ONT.appliesTo, None)) & set(g.subjects(ONT.appliesToRelationship, None))):
         errors.append(f"{local(str(c))}: states ont:appliesTo or ont:appliesToRelationship, not both (E35)")
-    for c in sorted(g.subjects(RDF.type, ONT.ProceedingKind)):
-        feature_ok(c, local(str(c)))
     # Module (E35): every kind names exactly one module.
     for cls in (ONT.ItemKind, ONT.RelationshipKind, ONT.ProceedingKind) + place_classes[1:]:
         for c in sorted(g.subjects(RDF.type, cls)):

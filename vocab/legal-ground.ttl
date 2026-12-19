@@ -17,7 +17,7 @@ rec:legal-ground
     dcterms:title "Legal Ground"@en , "Rechtsgrund"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionInfo "0.3.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
         lg:contract , lg:membership , lg:statute , lg:administrative-act , lg:unilateral-declaration .
