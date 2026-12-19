@@ -24,7 +24,7 @@ rec:term-kind
     dcterms:title "Term Kind"@en , "Terminart"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-18"^^xsd:date ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionInfo "0.2.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
         tk:vehicle-inspection , tk:heating-service , tk:machine-service , tk:income-tax-return-due , tk:dental-checkup ,

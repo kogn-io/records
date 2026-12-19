@@ -22,7 +22,7 @@ rec:ontology
     dcterms:title "Records Ontology"@en , "Ontologie der Ablage"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionInfo "0.2.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
 
 

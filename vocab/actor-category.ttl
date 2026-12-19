@@ -20,7 +20,7 @@ rec:actor-category
     dcterms:title "Actor Category"@en , "Akteurskategorie"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-19"^^xsd:date ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionInfo "0.2.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
         ac:authority , ac:company , ac:insurer , ac:bank , ac:health-insurance-fund ,

@@ -18,7 +18,7 @@ rec:start-event
     dcterms:title "Start Event"@en , "Startereignis"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionInfo "0.2.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
         se:document-date , se:calendar-year-end , se:period-end , se:notification , se:acceptance , se:acquisition ,
