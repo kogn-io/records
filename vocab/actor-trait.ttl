@@ -22,7 +22,7 @@ rec:actor-trait
     dcterms:title "Actor Trait"@en , "Akteursmerkmal"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-19"^^xsd:date ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionInfo "0.2.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept at:trade , at:freelance , at:small-business , at:standard-vat .
 

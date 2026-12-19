@@ -20,7 +20,7 @@ rec:business
     dcterms:title "Business Core"@en , "Geschäft-Kern"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-18"^^xsd:date ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionInfo "0.2.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept biz:customers , biz:suppliers , biz:business-equipment .
 

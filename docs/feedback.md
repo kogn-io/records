@@ -21,7 +21,7 @@ UTF-8, Zeilen mit `\n` getrennt. Die Anwendung hängt nur an und ändert nie bes
 |---|---|---|
 | `kind` | ja | Art des Eintrags, einer der Werte unten |
 | `concept` | ja | IRI des betroffenen Konzepts oder der Ontologie-Klasse bzw. -Eigenschaft; `null`, wenn nichts passt |
-| `version` | ja | `owl:versionInfo` der Vokabulare, mit denen gearbeitet wurde, z. B. `"0.1.0"` |
+| `version` | ja | `owl:versionInfo` der Vokabulare, mit denen gearbeitet wurde, z. B. `"0.2.0"` |
 | `case` | ja | der Fall als **ein anonymer Satz**, siehe Regeln unten |
 | `suggestion` | ja | was sich ändern sollte, ein Satz; `null`, wenn die Anwendung keinen Vorschlag hat |
 | `other` | nein | zweites Konzept (IRI): bei `human-corrected` der ursprüngliche Vorschlag der Anwendung, bei `ambiguous` das zweite passende Konzept |
@@ -31,7 +31,7 @@ Werte von `kind`:
 
 | Wert | Wann | Bedeutung für die Triage |
 |---|---|---|
-| `human-corrected` | Die Anwendung hat ein Konzept vorgeschlagen und ein Mensch hat es geändert. | stärkstes Signal; `concept` = das gewählte Konzept, `other` = der abgelehnte Vorschlag |
+| `human-corrected` | Die Anwendung hat ein Konzept vorgeschlagen und ein Mensch hat es geändert. | stärkstes Signal; `concept` = das gewählte Konzept, `other` = der abgelehnte Vorschlag; hat der Mensch nur die Entscheidung geändert, ob etwas ein Record ist, ist `concept` `null` und `other` fehlt |
 | `missing` | Kein passender Dokumenttyp, keine Art, kein Bereich. | `concept` ist `null` oder das nächstliegende Konzept |
 | `ambiguous` | Zwei Konzepte passen gleich gut. | `concept` und `other` sind die beiden |
 | `rule-fails` | Eine Regel greift nicht: Frist ohne Startereignis, Ordner nicht ableitbar, Aufbewahrungskategorie ohne Dauer. | `concept` = das Konzept, dessen Regel fehlt |
@@ -62,4 +62,6 @@ Der Satz sagt, was für ein Ding oder Dokument es war, nie wessen.
 Jedes Schema und die Ontologie tragen `owl:versionInfo`; der Viewer zeigt sie an (Fußzeile und
 unter der Definition des Schemas), die Prüfung in `tools/build.py` verlangt genau einen Wert der
 Form `MAJOR.MINOR.PATCH`. Alle Dateien eines Stands tragen dieselbe Version. Bis 1.0
-(Feldversuch) ist das `0.1.0`; ab wann und wie sie erhöht wird, ist noch nicht festgelegt.
+(Feldversuch) steigt MINOR mit jedem Stand, der Konzepte, Klassen oder Eigenschaften hinzufügt oder ändert (`0.2.0` nach
+Stufe 1 des Feldversuchs), PATCH bei reinen Textkorrekturen. Ein Feldversuch arbeitet mit einem
+getaggten Stand (`vX.Y.Z`).

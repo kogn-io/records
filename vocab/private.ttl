@@ -20,7 +20,7 @@ rec:private
     dcterms:title "Private Household"@en , "Privathaushalt"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionInfo "0.2.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
         prv:identity , prv:family , prv:housing , prv:work-income , prv:finance ,
