@@ -149,13 +149,13 @@ Sammeltyp mit **verschiedenen** Rechtsfolgen; Konzept müsste in Unterarten oder
 
 **Unscharf:** Antrag an die Behörde ist weder Handelsbrief noch Buchungsbeleg; Zuordnung zu Nr. 5 nur über „für die Besteuerung von Bedeutung“. Dokumenttyp allein reicht nicht; Verwendung (E13) entscheidet.
 
-### 3.10 `dt:certificate` Bescheinigung/Nachweis/Zeugnis
+### 3.10 `dt:certificate` Bescheinigung/Nachweis, `dt:qualification-certificate` Zeugnis
 | Fall | Dauer | Startereignis | Grundlage |
 |---|---|---|---|
 | Zuwendungsbestätigung (Spende), Spender | 1 Jahr, soweit nicht schon dem Finanzamt vorgelegt | Bekanntgabe der Steuerfestsetzung | § 50 Abs. 8 Satz 2 EStDV |
 | Lohnsteuerbescheinigung | keine gesetzliche Frist in § 41b EStG (geprüft); Arbeitgeber: Lohnkonto/Beleg 6 bzw. 8 Jahre; Arbeitnehmer: keine Pflicht (E: bis Veranlagung bestandskräftig) | – | § 41b EStG (negativer Befund) |
 | Sonstige steuerlich bedeutsame Bescheinigung (U/S) | 6 Jahre | Schluss des Kalenderjahres | § 147 Abs. 1 Nr. 5 AO |
-| Zeugnis, Abschluss, Qualifikation (P) | keine Pflicht | – | – (E: unbefristet) |
+| Zeugnis, Abschluss, Qualifikation (P; `dt:qualification-certificate`, schlägt `rc:permanent` vor) | keine Pflicht | – | – (E: unbefristet) |
 | Arbeitsunfähigkeits-/Versicherungs-Nachweis | keine Pflicht | – | – |
 
 **Unscharf:** „Bescheinigung“ ist Sammelbegriff; Fristen hängen am Anlass (Spende, Lohn, Qualifikation), nicht am Typ.
@@ -202,7 +202,7 @@ Quellen: Sekundärliteratur/Praxis, nicht gesetzlich. Daher ausdrücklich als Em
 | Kaufbelege Wertgegenstände | bis Verkauf/Haltefrist § 23 EStG + Festsetzung | Haltefrist ist keine Aufbewahrungsfrist (E22, Issue #5) |
 | Nebenkostenabrechnung (Mieter) | 3 Jahre | Verjährung, Belegeinsicht |
 
-Für Lohnabrechnungen, Versicherungsverlauf und Rentenbescheid gibt es keine gesetzliche Pflicht der Versicherten (§ 28f SGB IV betrifft nur Arbeitgeber), außer bei hohen Überschusseinkünften (§ 147a AO); `rc:permanent` nennt sie als Empfehlung.
+Für Lohnabrechnungen, Versicherungsverlauf und Rentenbescheid gibt es keine gesetzliche Pflicht der Versicherten (§ 28f SGB IV betrifft nur Arbeitgeber), außer bei hohen Überschusseinkünften (§ 147a AO). `rc:permanent` nennt Versicherungsverlauf und Rentenbescheid als Empfehlung; Lohnabrechnungen bekommen keine Kategorie, sie werden bis zur Kontenklärung gebraucht (E37).
 
 ## 5. Wo die handelsrechtlichen Kategorien nicht passen
 
@@ -222,7 +222,7 @@ Handelsrechtliche Kategorien: **Buch** (10 J.), **Buchungsbeleg** (8 J.), **Hand
 4. Erledigt (E29): Die Mahnung ist Geschäftsbrief, außer die Gebühr wird gebucht; `skos:broader` vererbt keine Frist.
 5. Erledigt (E29): Die Ablaufhemmung durch eine offene Festsetzungsfrist ist eine Bindung nach E6, kein eigenes Startereignis und keine Kategorie.
 6. **Startereignis-Vorrat (E25)** mindestens: Schluss des Kalenderjahres der letzten Eintragung · des Belegs/Rechnungsausstellung · des Empfangs/Absendens · der letzten Lohnzahlung · Bekanntgabe der Steuerfestsetzung · letzte Betriebsprüfung (§ 28p SGB IV, Folgejahr).
-7. **Dauerverträge:** Startereignis „Vertragsschluss“ (Gesetzeswortlaut) oder „Vertragsende“ (Praxis)?
+7. Erledigt (E37): Vertragsunterlagen laufen drei Jahre ab Ende des Kalenderjahres, in dem das Verhältnis endet (`rc:contract-document`, `se:relationship-end-year`); ein Vertrag des Betriebs ist zusätzlich Geschäftsbrief.
 8. **EÜR und Nr. 4/5:** Welche Dauer für Betriebsausgabenbelege ohne Rechnung bei Selbstständigen ohne Bilanz? Auch die GoBD entscheiden es nicht (Abschnitt 7).
 9. Erledigt: Kleinunternehmer fallen unter § 14b UStG (3.4); die Grundstücksleistung an Private ist eine eigene Kategorie (Abschnitt 8).
 10. **Empfehlung vs. Pflicht** als Unterscheidung am Frist-Objekt (nötig: Rechtsgrundlage vs. Begründung).

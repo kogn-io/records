@@ -16,12 +16,14 @@ Repository; **Lauf, Unterlagen und Protokolle bleiben privat beim Anwender.**
    Code, und ein versehentlicher Commit würde sie veröffentlichen.
 3. **Bekannte Einzelfälle** (optional) in `unterlagen/bekannte-dinge.md` auflisten, damit der
    Agent Unterlagen einem vorhandenen Ding zuordnen kann. Eine Zeile je Ding: eine Kennung zum
-   Wiedererkennen, Art (wenn bekannt), Stamm. Beispiel:
+   Wiedererkennen, Art (wenn bekannt), Stamm und, wenn bekannt, die Verwendung (privat, betrieblich
+   oder beides; sie bestimmt, ob eine gesetzliche Aufbewahrungspflicht gilt, E13). Beispiel:
 
    ```
    haushalt: Haushalt Mustermann/Muster (Erika Mustermann, Max Muster)
    fiesta: Gegenstand, Fahrzeug, Ford Fiesta, Kennzeichen AB-CD 123, Eigentümerin Erika, Stamm haushalt
    police-vertrag: Verhältnis, Kfz-Versicherung, Beispiel-Versicherung AG, Police VS-0000-000, am Gegenstand fiesta
+   notebook: Gegenstand, Gerät, Notebook Seriennummer X1, Eigentümerin Erika, Stamm haushalt, Verwendung betrieblich
    stapel: Jahr
    ```
    (Die Zeile `stapel:` ist optional und beantwortet die Frage nach der Gliederung der Belegstapel.)
@@ -115,11 +117,16 @@ Bestimme nur, was im Dokument steht oder aus den bekannten Einzelfällen folgt:
 - effect: "establishes", "amends", "terminates" (der Record begründet, ändert oder beendet das
   Verhältnis aus attachedTo.relationship) oder null. Eine Rechnung begründet eine Zahlungspflicht
   (Leistung); die Leistung führt dieses Protokoll nicht.
-- retention.suggested: IRIs aus vocab/retention-category.ttl. Quellen, die du zusammenführst:
-  ont:suggestedRetentionCategory der Verhältnisart aus attachedTo, dann die
-  scopeNote der Kategorien (eine oder mehrere, auch warranty o. Ä., wenn sie nach scopeNote
-  passen); nichts passt: leeres Array. Das ist ein Vorschlag (E29): Ob eine
-  gesetzliche Pflicht gilt, hängt von der Verwendung ab (E13); schreib das in "note".
+- retention.suggested: IRIs aus vocab/retention-category.ttl. Quellen, die du zusammenführst, in
+  dieser Reihenfolge: ont:suggestedRetentionCategory des Dokumenttyps (nur des gewählten Typs; ein
+  engerer Typ erbt nicht vom weiteren), dann die der Verhältnisart aus attachedTo, dann die scopeNote
+  der Kategorien (eine oder mehrere, auch warranty o. Ä., wenn sie nach scopeNote passen); nichts
+  passt: leeres Array. Das ist ein Vorschlag (E29): Ob eine gesetzliche Pflicht gilt, hängt von der
+  Verwendung ab (E13, E37). Ist die Verwendung des Dings nach den bekannten Einzelfällen privat,
+  streich die gesetzlichen Kategorien der Buchführung (booking-receipt, business-letter,
+  books-and-statements, other-tax-document) und behalte die übrigen (etwa contract-document,
+  warranty, property-service-invoice); ist sie unbekannt, behalte alle und schreib in "note", dass die
+  Pflicht nur bei betrieblicher Verwendung gilt. Gehaltsabrechnungen bekommen keine Kategorie (E37).
   Schätze nie ein Fristende; Dauer und Startereignis stehen im Vokabular, das Datum rechnet ein
   Ablagesystem.
 
@@ -310,7 +317,7 @@ Brief der Beispiel-Versicherung AG vom 30.11.2026: Beitragsrechnung für die Kfz
       },
       "retention": {
         "suggested": ["https://w3id.org/kognio/records/retention-category/booking-receipt"],
-        "note": "Vorschlag nach scopeNote (Rechnung); ob die Pflicht gilt, hängt von der Verwendung des Fahrzeugs ab (E13)."
+        "note": "Vorschlag des Dokumenttyps Rechnung; die Verwendung des Fahrzeugs ist unbekannt, die Pflicht gilt nur bei betrieblicher Verwendung (E13)."
       },
       "needsHuman": []
     }
@@ -379,7 +386,7 @@ Mensch antwortet auf die Frage nach dem Stapel mit A. Erwartete Ausgabe
       },
       "retention": {
         "suggested": ["https://w3id.org/kognio/records/retention-category/booking-receipt"],
-        "note": "Vorschlag nach scopeNote (Rechnung); ob die Pflicht gilt, hängt von der Verwendung des Fahrzeugs ab (E13)."
+        "note": "Vorschlag des Dokumenttyps Rechnung; die Verwendung des Fahrzeugs ist unbekannt, die Pflicht gilt nur bei betrieblicher Verwendung (E13)."
       },
       "needsHuman": [
         {
