@@ -42,8 +42,8 @@ ac:company
     skos:prefLabel "Company"@en , "Unternehmen"@de ;
     skos:definition "A commercial enterprise of any legal form that offers goods or services."@en ,
         "Ein wirtschaftliches Unternehmen beliebiger Rechtsform, das Waren oder Leistungen anbietet."@de ;
-    skos:scopeNote "E.g. a supplier, a landlord company, an employer. Not: insurer, bank or health insurance fund, which have their own categories and may be combined with this one."@en ,
-        "Z. B. Lieferant, Vermietungsgesellschaft, Arbeitgeber. Nicht: Versicherer, Bank oder Krankenkasse, die eigene Kategorien haben und mit dieser kombiniert werden dürfen."@de ;
+    skos:scopeNote "E.g. a supplier, a landlord company, an employer, a professional practice or office (doctor's practice, law or tax office). Not: insurer, bank or health insurance fund, which have their own categories and may be combined with this one."@en ,
+        "Z. B. Lieferant, Vermietungsgesellschaft, Arbeitgeber, eine freiberufliche Praxis oder Kanzlei (Arztpraxis, Anwalts- oder Steuerkanzlei). Nicht: Versicherer, Bank oder Krankenkasse, die eigene Kategorien haben und mit dieser kombiniert werden dürfen."@de ;
     skos:closeMatch <http://www.wikidata.org/entity/Q4830453> .
 
 ac:insurer

@@ -109,8 +109,8 @@ dt:application
     skos:prefLabel "Application"@en , "Antrag"@de ;
     skos:definition "A request submitted to obtain a decision or service."@en ,
         "Ein eingereichtes Ersuchen um eine Entscheidung oder Leistung."@de ;
-    skos:scopeNote "E.g. application for housing benefit, building permit, parental allowance. Not: the decision on it (official notice)."@en ,
-        "Z. B. Wohngeldantrag, Bauantrag, Elterngeldantrag. Nicht: die Entscheidung darüber (Bescheid)."@de .
+    skos:scopeNote "E.g. application for housing benefit, building permit, parental allowance. Not: the decision on it (official notice); a declaration that takes effect on receipt (declaration)."@en ,
+        "Z. B. Wohngeldantrag, Bauantrag, Elterngeldantrag. Nicht: die Entscheidung darüber (Bescheid); eine Erklärung, die mit dem Zugang wirkt (Erklärung/Meldung)."@de .
 
 dt:certificate
     a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
@@ -153,11 +153,21 @@ dt:correspondence
     skos:prefLabel "Correspondence"@en , "Korrespondenz"@de ;
     skos:definition "Letters and messages exchanged with a counterparty."@en ,
         "Briefe und Nachrichten, die mit einer Gegenpartei ausgetauscht werden."@de ;
-    skos:scopeNote "E.g. letter or mail to or from a counterparty, a broker's letter on a policy. Not: a document with its own type (invoice, notice)."@en ,
-        "Z. B. Brief oder Mail an oder von einer Gegenpartei, ein Maklerbrief zur Police. Nicht: ein Dokument mit eigenem Typ (Rechnung, Bescheid)."@de .
+    skos:scopeNote "E.g. letter or mail to or from a counterparty, a broker's letter on a policy, a change of address. Not: a document with its own type (invoice, notice), a declaration with its own legal effect (declaration)."@en ,
+        "Z. B. Brief oder Mail an oder von einer Gegenpartei, ein Maklerbrief zur Police, eine Adressänderung. Nicht: ein Dokument mit eigenem Typ (Rechnung, Bescheid), eine Erklärung mit eigener Rechtsfolge (Erklärung/Meldung)."@de .
+
+dt:declaration
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:broader dt:correspondence ;
+    skos:prefLabel "Declaration"@en , "Erklärung/Meldung"@de ;
+    skos:altLabel "Erklärung"@de , "Meldung"@de , "Anzeige"@de , "Notification"@en ;
+    skos:definition "A one-sided declaration or notification whose legal effect arises on receipt, without a decision of the recipient."@en ,
+        "Eine einseitige Erklärung oder Meldung, deren Rechtsfolge mit dem Zugang eintritt, ohne dass der Empfänger entscheidet."@de ;
+    skos:scopeNote "E.g. claim notification to an insurer (duty to notify under the contract), waiver of the small business rule towards the tax office, revocation, objection to a price increase. Not: an application, which asks for a decision and takes effect only through it (application); a letter without legal effect such as a request for a copy or a change of address (correspondence)."@en ,
+        "Z. B. Schadenmeldung an einen Versicherer (Anzeigeobliegenheit aus dem Vertrag), Verzicht auf die Kleinunternehmerregelung gegenüber dem Finanzamt, Widerruf, Widerspruch gegen eine Preiserhöhung. Nicht: ein Antrag, der um eine Entscheidung bittet und erst durch sie wirkt (Antrag); ein Schreiben ohne Rechtsfolge wie die Bitte um eine Kopie oder eine Adressänderung (Korrespondenz)."@de ;
+    skos:related dt:application .
 
 dt:termination
-    a skos:Concept ; skos:inScheme rec:doctype ; skos:broader dt:correspondence ;
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:broader dt:declaration ;
     skos:prefLabel "Termination Notice"@en , "Kündigung"@de ;
     skos:definition "A declaration ending a contract, and its confirmation."@en ,
         "Eine Erklärung, die einen Vertrag beendet, und ihre Bestätigung."@de ;
