@@ -62,6 +62,6 @@ Der Satz sagt, was für ein Ding oder Dokument es war, nie wessen.
 Jedes Schema und die Ontologie tragen `owl:versionInfo`; der Viewer zeigt sie an (Fußzeile und
 unter der Definition des Schemas), die Prüfung in `tools/build.py` verlangt genau einen Wert der
 Form `MAJOR.MINOR.PATCH`. Alle Dateien eines Stands tragen dieselbe Version. Bis 1.0
-(Feldversuch) steigt MINOR mit jedem Stand, der Konzepte hinzufügt oder ändert (`0.2.0` nach
+(Feldversuch) steigt MINOR mit jedem Stand, der Konzepte, Klassen oder Eigenschaften hinzufügt oder ändert (`0.2.0` nach
 Stufe 1 des Feldversuchs), PATCH bei reinen Textkorrekturen. Ein Feldversuch arbeitet mit einem
 getaggten Stand (`vX.Y.Z`).

@@ -112,7 +112,8 @@ Bestimme nur, was im Dokument steht oder aus den bekannten Einzelfällen folgt:
   other (Liste von {"kind","value"}, z. B. Kennzeichen). Nur abschreiben, nie ergänzen.
 - attachedTo: das Ding, an dem der Record liegt, je Ebene item, relationship, proceeding
   ({"kind": IRI der Art, "known": Kennung aus den bekannten Einzelfällen oder null, "nameFeature":
-  Wert des benennenden Merkmals oder null}) oder null, wenn die Ebene nicht vorkommt. Ein Record
+  Wert des benennenden Merkmals oder null, abgeschrieben wie in SCHRITT 3 Punkt 2}) oder null, wenn die
+  Ebene nicht vorkommt. Ein Record
   hat höchstens einen Ort (E11); er liegt bei dem Verhältnis, das er begründet oder erfüllt
   (E15). Die Art muss in der Art-Datei stehen; gibt es eine engere Art (skos:broader auf die
   allgemeinere), wähle die engste passende.
@@ -162,8 +163,9 @@ Vorgang › Zeit. Je Ebene gilt:
 4. Vorgang (attachedTo.proceeding): Ordner unter dem Verhältnis (ont:appliesToRelationship) oder
    Gegenstand (ont:appliesTo) der Vorgangsart, benannt nach ihrem ont:folderNameFeature (wie in
    Punkt 2). Ist das Merkmal kein abschreibbarer Wert, sondern frei zu formulieren (etwa der Anlass
-   eines Schadensfalls), schlägst du einen Namen vor und legst ihn dem Menschen als Frage vor; "name"
-   ist dann seine Antwort, ohne Antwort null. Unter einem Vorgang gibt es keinen Zeitordner (E12, E16).
+   eines Schadensfalls), schlägst du einen Namen vor und legst ihn dem Menschen als Frage vor (Option A dein
+   Vorschlag, Option B ein anderer Name, den er nennt); "name" und "nameFeature" sind dann der gewählte
+   Name (bei A dein Vorschlag, bei B sein Wortlaut), ohne Antwort beide null. Unter einem Vorgang gibt es keinen Zeitordner (E12, E16).
 5. Einzelgeschäft ohne Laufzeit (Tanken, Kassenbon, Werkstattbeleg): kein eigener Ordner, sondern
    der Belegstapel im Ordner des Dings, wenn dessen Art einen eigenen Ordner hat (Punkt 2); hat die
    Art keinen, gilt Punkt 2; ohne Ding liegt er im Belegstapel des Stamms (E17).
@@ -186,7 +188,7 @@ Vorgang › Zeit. Je Ebene gilt:
 Eigentum und Verwendung (privat, betrieblich) ändern den Ordner nie (E24, E13); die Verwendung
 ist eine Eigenschaft, kein Bereich. Greift eine Regel nicht (Art ohne Ordnerangabe, Bereich nicht
 ableitbar): "complete": false, was fehlt in needsHuman, Feedback "rule-fails". Nicht
-nachbessern. "complete" ist auch false, solange eine Frage zu einer Stufe des Pfads offen ist
+nachbessern. "complete" ist auch false, solange eine Frage zu einer Stufe des Pfads unbeantwortet ist
 (Stamm, Ding, Verhältnis, Vorgang oder ein Ordnername, auch ein neu anzulegendes Ding oder ein
 neuer Vorgang); nach der Antwort gilt die Regel aus AUSGABE.
 
@@ -243,7 +245,8 @@ beschreiben die Kette dorthin. Ein Eintrag hat die Form {"kind": "<IRI>", "known
 "nameFeature": "<Text|null>"}. Je Pfadstufe ist "concept" die IRI der Art (bei "area" des Bereichs) oder null (Stamm, Stapel),
 "name" der Ordnername, "because" die Eigenschaft der Art, aus der die Stufe folgt (etwa
 "ont:folderArea der Art Fahrzeug"), nicht ein Freitext; bei Stamm und Stapel die Regel mit E-Nummer (E24, E17). "complete" ist true, wenn jede Stufe bis
-zum Ort des Records einen Namen hat; die Zeit zählt nicht dazu. "receivedDate" ist das
+zum Ort des Records einen Namen hat und keine Frage zu einer Stufe des Pfads unbeantwortet ist
+(SCHRITT 3); die Zeit zählt nicht dazu. "receivedDate" ist das
 Eingangsdatum der Mail aus ihrem Kopf, sonst null; es ersetzt nie ein Belegdatum. Der Ordnername des Stamms ist die Bezeichnung aus den bekannten Einzelfällen ohne Klammerzusatz,
 der des Bereichs sein skos:prefLabel@de.
 
@@ -435,8 +438,8 @@ ableitbar war (kein Name, kein Betrag, keine Nummer im Fall):
 ```
 
 Abweichen dürfen Formulierungen von `reason`, `because` (auch Freitext bei Stamm und Stapel) und `note`, `label`,
-die Reihenfolge der Bestandteile, `recommendation` (null), das `date` der Feedback-Zeile, `identifiers`, `effect` sowie `retention.suggested` (die Werkstattrechnung darf zusätzlich
+die Reihenfolge der Bestandteile, `recommendation` (null), das `date` der Feedback-Zeile, `identifiers` sowie `retention.suggested` (die Werkstattrechnung darf zusätzlich
 `warranty` tragen) und `actorCategories` (der Versicherer darf zusätzlich `company` tragen). Auch `part`, `source.medium` und `identifiers.other[].kind` dürfen abweichen. Nicht
-abweichen dürfen: `isRecord`, `documentType`, `documentDate`, `attachedTo.*.kind`, die Pfadstufen
+abweichen dürfen: `isRecord`, `documentType`, `documentDate`, `effect` (`null` bei beiden Rechnungen), `attachedTo.*.kind`, die Pfadstufen
 und ihre Namen, `timeFolder` (`null` beim Brief, `"2026"` bei der Werkstattrechnung nach Antwort A) sowie die
 Frage nach dem Stapel nur bei der Werkstattrechnung.
