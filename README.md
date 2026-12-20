@@ -95,10 +95,11 @@ Version als `owl:versionInfo` (im Viewer sichtbar).
 
 ## Feldversuch
 
-Ein kopierfertiger Prompt für einen Agenten, der echte Unterlagen (PDF, Scan, E-Mail mit Anhängen)
-gegen die Vokabulare einordnet und dabei das Feedback-Protokoll schreibt, dazu eine Anleitung für
-den Menschen und ein Durchspiel mit erfundenen Daten: [`docs/feldversuch.md`](docs/feldversuch.md).
-Unterlagen und Protokolle bleiben beim Anwender.
+Ab `0.3.0`: zwei kopierfertige Prompts, einer lässt einen Agenten Belege erfinden, der andere ordnet
+sie gegen die Vokabulare ein (ohne Ordner) und schreibt dabei das Feedback-Protokoll, dazu eine
+Anleitung für den Menschen und ein Durchspiel: [`docs/feldversuch-einordnung.md`](docs/feldversuch-einordnung.md).
+Der Prompt für echte Unterlagen mit Ordnerregeln gilt nur für `v0.2.0`:
+[`docs/feldversuch.md`](docs/feldversuch.md). Unterlagen und Protokolle bleiben beim Anwender.
 
 ## Bauen und prüfen
 

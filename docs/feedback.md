@@ -31,10 +31,10 @@ Werte von `kind`:
 
 | Wert | Wann | Bedeutung für die Triage |
 |---|---|---|
-| `human-corrected` | Die Anwendung hat ein Konzept vorgeschlagen und ein Mensch hat es geändert. | stärkstes Signal; `concept` = das gewählte Konzept, `other` = der abgelehnte Vorschlag; hat der Mensch nur die Entscheidung geändert, ob etwas ein Record ist, ist `concept` `null` und `other` fehlt |
-| `missing` | Kein passender Dokumenttyp, keine Art, kein Bereich, keine Akteurskategorie einer Organisation. | `concept` ist `null` oder das nächstliegende Konzept |
+| `human-corrected` | Die Anwendung hat ein Konzept vorgeschlagen und ein Mensch hat es geändert. | stärkstes Signal; `concept` = das gewählte Konzept, `other` = der abgelehnte Vorschlag; hat der Mensch nur die Entscheidung geändert, ob etwas ein Record ist, oder ab `0.3.0` den Stamm, ist `concept` `null` und `other` fehlt |
+| `missing` | Kein passender Dokumenttyp, keine Art, kein Bereich, keine Verwendung, keine Akteurskategorie einer Organisation. | `concept` ist `null` oder das nächstliegende Konzept |
 | `ambiguous` | Zwei Konzepte passen gleich gut. | `concept` und `other` sind die beiden |
-| `rule-fails` | Eine Regel greift nicht: Frist ohne Startereignis, Aufbewahrungskategorie ohne Dauer; bis `0.2.0` auch Ordner nicht ableitbar oder Zeitgliederung eines Belegstapels nicht festgelegt. | `concept` = das Konzept, dessen Regel fehlt |
+| `rule-fails` | Eine Regel greift nicht: Frist ohne Startereignis, Aufbewahrungskategorie ohne Dauer; ab `0.3.0` auch Art ohne Bereich oder Zugehörigkeit; bis `0.2.0` auch Ordner nicht ableitbar oder Zeitgliederung eines Belegstapels nicht festgelegt. | `concept` = das Konzept, dessen Regel fehlt |
 
 ### Der Fall als anonymer Satz
 
