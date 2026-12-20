@@ -1,8 +1,8 @@
 # Offene Fälle aus dem Anlegen der Arten
 
 Fälle, die das Modell beim Anlegen der Arten für Privathaushalt und Einzeltätigkeit nicht
-abbildet. Sie sind Material für den Feldversuch: Wer auf einen solchen Fall trifft, legt die
-Belege vorerst wie unter „Bis dahin“ ab und notiert, was gefehlt hat.
+abbildet. Sie sind Material für den Feldversuch: Wer auf einen solchen Fall trifft, ordnet die
+Belege vorerst wie unter „Bis dahin“ ein und notiert, was gefehlt hat.
 
 ## 1. Ablaufdatum eines Ausweises
 
@@ -23,17 +23,17 @@ Gegenstandsart (`ont:appliesTo`), und das Arbeitsverhältnis ist ein Verhältnis
 ## 3. Bewerbung
 
 Eine Bewerbung mit Anschreiben, Einladung, Absage und Frist für Unterlagen ist ein Vorgang, aber
-es gibt noch kein Verhältnis (kein Arbeitsvertrag), unter dem er liegen könnte.
+es gibt noch kein Verhältnis (kein Arbeitsvertrag), zu dem er gehören könnte.
 
-- Bis dahin: Belege direkt unter „Arbeit & Einkommen“.
+- Bis dahin: Belege ohne Verhältnis, Bereich „Arbeit & Einkommen“.
 
 ## 4. Erbfall und Umzug
 
 Ein Umzug berührt zwei Immobilien (Kündigung der alten Wohnung, Mietvertrag der neuen,
-Ummeldung); ein Erbfall viele Dinge (Konten, Haus, Auto). Ein Vorgang hat aber genau einen Platz
-unter einem Verhältnis oder Gegenstand.
+Ummeldung); ein Erbfall viele Dinge (Konten, Haus, Auto). Ein Vorgang gehört aber zu genau einem
+Verhältnis oder Gegenstand.
 
-- Bis dahin: Belege beim jeweils betroffenen Ding, Erbschein unter „Vorsorge & Nachlass“.
+- Bis dahin: Belege beim jeweils betroffenen Ding, Erbschein im Bereich „Vorsorge & Nachlass“.
 
 ## 5. Umsatzsteuer-Voranmeldung und Gestaltungsfristen
 
@@ -42,7 +42,7 @@ Monat ab Bekanntgabe angefochten werden. Die Startereignisse „Ende der Periode
 oder Zugang“ gibt es inzwischen; die Leistungsart Voranmeldung und Gestaltungsfristen (Einspruch,
 Widerruf, Kündigung) sind noch nicht angelegt; sie folgen im Feldversuch.
 
-- Bis dahin: Voranmeldungen im Ordner Umsatzsteuer, keine Termine.
+- Bis dahin: Voranmeldungen hängen am Verhältnis Umsatzsteuer, keine Termine.
 
 ## 6. Haustier unter „Besitz & Anschaffungen“
 
