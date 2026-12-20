@@ -19,11 +19,11 @@
 
 rec:ontology
     a owl:Ontology ;
-    rdfs:label "Records Ontology"@en , "Ontologie der Ablage"@de ;
+    rdfs:label "Records Ontology"@en , "Records-Ontologie"@de ;
     rdfs:comment
         "Classes and properties for the things in life (items, relationships, obligations, deadlines, proceedings) and for records as evidence of them."@en ,
         "Klassen und Eigenschaften für die Dinge im Leben (Gegenstände, Verhältnisse, Pflichten, Fristen, Vorgänge) und für Belege (Nachweise) dafür."@de ;
-    dcterms:title "Records Ontology"@en , "Ontologie der Ablage"@de ;
+    dcterms:title "Records Ontology"@en , "Records-Ontologie"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
     owl:versionInfo "0.3.0" ;
