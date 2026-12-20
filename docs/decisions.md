@@ -108,7 +108,7 @@ Art (E24).
 Geändert am 2026-12-17: Vorher folgte der Bereich aus der Verwendung, und offen war, ob Eigentum
 unter Vermögen gehört. Beides entscheidet E24.
 
-Seit E39: records beschreibt keinen Ablageort mehr. Es bleibt, dass ein Beleg an genau einem Ding hängt
+Seit E39: records beschreibt keinen Ablageort mehr. Es bleibt, dass ein Beleg an höchstens einem Ding hängt
 (`ont:attachedTo`), von dem Platzierungsregeln einen Ort ableiten dürfen.
 
 ## E12 Zeit im Ordner bedeutet Belegdatum
@@ -244,6 +244,10 @@ Erwerbslebens; sie liegt nach dieser Funktion wie Künstlersozialkasse und Rente
 unter „Versicherungen“, ohne Beschäftigte unter „Arbeit & Einkommen“ (E34); wo sie mit Personal
 liegt, klärt die Erweiterung für Personal. Der Bereich „Versicherungen“ nimmt Policen ohne eigenes
 Ding auf (Haftpflicht, Rechtsschutz).
+
+Seit E39: Die Gliederung nach Gegenstand und der Rechtsgrund als Merkmal bleiben; der Grund ist jetzt,
+dass der Bereich (`ont:area`) aus der Art des Dings folgt. Wo eine Versicherung oder die
+Berufsgenossenschaft im Ablagebaum liegt, regeln die Platzierungsregeln.
 
 ## E22 Gestaltungsfristen sind eine eigene Klasse, keine Pflicht
 
@@ -427,6 +431,9 @@ schließen eine Hausratversicherung; Parteien sind beide, der Haushalt hält ein
 jede Person eines (E39). Jede juristische Person und jede rechtsfähige Personengesellschaft bleibt ein eigener
 Stamm. Die Mitgliedschaft hat noch keinen Zeitraum; Auszug und Trennung (E20) folgen später.
 
+Geändert am 2026-12-19 (E39): Vorher gab der Haushalt den Personen einen gemeinsamen Ort, und ein
+gemeinsamer Vertrag wurde einmal im Stamm abgelegt.
+
 ## E34 Einzeltätigkeit: drei Bereiche, keiner für Räume und Belege
 
 Das Modul Geschäft-Kern (`vocab/business.ttl`) fügt dem Ablagebaum drei Bereiche nach Funktion
@@ -492,7 +499,7 @@ festmacht. Beispiel: Erika führt einen Keramikshop und gibt Töpferkurse.
   Person (§ 2 Abs. 1 UStG): Sie hängen am Rechtsträger (`ont:EntrepreneurTrait`).
 - Gewerbe (§ 15 EStG; Gewerbesteuer je Betrieb, § 2 GewStG) und freiberuflich (§ 18 Abs. 1 Nr. 1 EStG) gelten je Tätigkeit: Sie
   hängen am Verhältnis „Selbstständige Tätigkeit“ (`ont:ActivityTrait`). Die Tätigkeit ist kein neues Ding,
-  sondern dieses Verhältnis, das E19 schon als Ordner führt; die Verwendung verweist darauf
+  sondern dieses Verhältnis, das E19 schon als Verhältnis führt; die Verwendung verweist darauf
   (`ont:forActivity`, ersetzt den Freitext `ont:activity`).
 
 Die Zuordnung ist ein eigenes Ding (`ont:TraitAssignment`, wie die Verwendungszuordnung) mit Merkmal,

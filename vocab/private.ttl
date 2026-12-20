@@ -61,7 +61,7 @@ prv:housing
         "Dokumente zur bewohnten Wohnung und zu eigenen Immobilien, ob selbst bewohnt, vermietet oder betrieblich genutzt, mit ihren laufenden Kosten."@de ;
     skos:scopeNote
         "E.g. tenancy agreement (as tenant or landlord), handover protocol, rent adjustments, service charge statements, electricity and heating, removals, tradespeople, purchase contract, land register, property tax, buildings insurance. Rooms rented for a business (studio, workshop) also belong here (E34). A property stays here when its use changes; the use is a facet. Mortgage loans go under Finances & Assets."@en ,
-        "Z. B. Mietvertrag (als Mieter oder Vermieter), Übergabeprotokoll, Mietanpassungen, Nebenkostenabrechnung, Strom und Heizung, Umzug, Handwerker, Kaufvertrag, Grundbuch, Grundsteuer, Wohngebäudeversicherung. Auch für eine Geschäftstätigkeit gemietete Räume (Atelier, Werkstatt) gehören ebenfalls hierher (E34). Eine Immobilie bleibt hier, wenn sich ihre Verwendung ändert; die Verwendung ist eine Facette. Baudarlehen gehören zu Finanzen & Vermögen."@de .
+        "Z. B. Mietvertrag (als Mieter oder Vermieter), Übergabeprotokoll, Mietanpassungen, Nebenkostenabrechnung, Strom und Heizung, Umzug, Handwerker, Kaufvertrag, Grundbuch, Grundsteuer, Wohngebäudeversicherung. Auch für eine Geschäftstätigkeit gemietete Räume (Atelier, Werkstatt) gehören hierher (E34). Eine Immobilie bleibt hier, wenn sich ihre Verwendung ändert; die Verwendung ist eine Facette. Baudarlehen gehören zu Finanzen & Vermögen."@de .
 
 prv:work-income
     a skos:Concept ;
