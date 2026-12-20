@@ -655,7 +655,7 @@ CONCEPT_PAGE = """<!DOCTYPE html>
 ONTOLOGY_PAGE = """<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ontologie der Ablage / Records Ontology</title>
+<title>Records-Ontologie / Records Ontology</title>
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" type="text/turtle" href="../vocab/ontology.ttl">
 </head><body class="concept-page ontology-page"><main>

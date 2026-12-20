@@ -22,11 +22,11 @@
 
 rec:alignment
     a owl:Ontology ;
-    rdfs:label "Alignment of the Records Ontology"@en , "Alignment der Ontologie der Ablage"@de ;
+    rdfs:label "Alignment of the Records Ontology"@en , "Alignment der Records-Ontologie"@de ;
     rdfs:comment
         "Links from the records ontology to RiC-O, PROV-O and DCTERMS."@en ,
-        "Verknüpfung der Ontologie der Ablage mit RiC-O, PROV-O und DCTERMS."@de ;
-    dcterms:title "Alignment of the Records Ontology"@en , "Alignment der Ontologie der Ablage"@de ;
+        "Verknüpfung der Records-Ontologie mit RiC-O, PROV-O und DCTERMS."@de ;
+    dcterms:title "Alignment of the Records Ontology"@en , "Alignment der Records-Ontologie"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
     owl:versionInfo "0.3.0" ;
