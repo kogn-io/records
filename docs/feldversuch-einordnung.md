@@ -15,8 +15,8 @@ Der Versuch hat zwei Rollen in getrennten Sitzungen:
 - **Erzeuger** (Prompt A): erfindet Belege aus dem Alltag und schreibt zu jedem auf, was in
   Wirklichkeit geschehen ist. Er liest die Vokabulare nicht, damit die Fälle aus dem Leben kommen
   und nicht aus dem Vokabular.
-- **Einordner** (Prompt B): ordnet jeden Beleg gegen die Vokabulare ein, ohne die Aufzeichnungen
-  des Erzeugers zu kennen.
+- **Einordner** (Prompt B): ordnet jeden Beleg gegen die Vokabulare ein. Er kennt die Belege und die
+  Liste der bekannten Dinge, nie die Szenarien des Erzeugers.
 
 Ausgewertet wird danach durch Vergleich: Passt die Einordnung zu dem, was geschehen ist? Wo nicht,
 liegt es am Vokabular oder am Einordner?
@@ -27,28 +27,48 @@ liegt es am Vokabular oder am Einordner?
    (`git clone --branch v0.3.0 https://github.com/kogn-io/records.git`). Der Einordner liest
    `vocab/*.ttl` und `docs/decisions.md`, er ändert sie nie.
 2. **Arbeitsordner außerhalb des Klons anlegen**, zum Beispiel `~/feldversuch-sim/` mit
-   `unterlagen/` (leer; hier legt der Erzeuger die Belege und `bekannte-dinge.md` ab),
-   `szenario/` (leer; hier legt der Erzeuger auf, was geschehen ist) und `protokoll/` (leer; hier
-   landen die Ausgaben des Einordners). Nichts davon im Klon ablegen.
+   `unterlagen/` (leer; hier legt der Erzeuger die Belege und `bekannte-dinge.md` ab) und
+   `protokoll/` (leer; hier landen die Ausgaben des Einordners). **Den Szenario-Ordner getrennt
+   davon anlegen**, zum Beispiel `~/feldversuch-szenario/` (leer; hier schreibt der Erzeuger auf, was
+   geschehen ist), nicht unterhalb des Arbeitsordners, damit der Einordner ihn beim Auflisten nicht
+   findet. Nichts davon im Klon ablegen.
 3. **Erzeuger starten:** Prompt A kopieren, die Platzhalter `<UNTERLAGEN_ORDNER>`,
    `<SZENARIO_ORDNER>` und `<ANZAHL>` ersetzen (Empfehlung: 20 Belege). Der Erzeuger darf nur in
    diese beiden Ordner schreiben und liest nichts aus dem Klon.
 4. **Ergebnis des Erzeugers durchsehen:** Sind die Belege glaubwürdig, ist nichts Echtes darunter
    (keine echten Firmen, Personen, IBAN, Steuernummern)? Unplausibles löschen oder neu erzeugen
-   lassen.
+   lassen. In `bekannte-dinge.md` den Stamm jeder Zeile prüfen, denn der Einordner übernimmt ihn
+   ungeprüft: Ein Unternehmen ist sein eigener Stamm, natürliche Personen gehören zu ihrem Haushalt
+   (E14, E32); bei einem Gegenstand entscheidet, wer den Kauf-, Leasing- oder Mietvertrag geschlossen
+   hat, sonst der Eigentümer (E24); ein Verhältnis zwischen zwei Stämmen nennt beide (E18, E20).
 5. **Einordner starten,** in einer neuen Sitzung: Prompt B kopieren, die Platzhalter
    `<VOKABULAR_ORDNER>`, `<UNTERLAGE>`, `<BEKANNTE_DINGE>` und `<PROTOKOLL_ORDNER>` ersetzen, ein
-   Beleg je Lauf. Lesen darf er den Klon (`vocab/` und `docs/`) und `unterlagen/`, schreiben nur in
-   `protokoll/`. **`szenario/` liest er nie**; sonst prüft der Versuch nichts. Kein Netzzugriff über
-   das Modell hinaus, kein `gh`, kein `git push`.
-6. **Fragen beantworten:** Der Einordner legt Unsicherheiten vor. Antworten darf der Mensch aus
-   `szenario/` nehmen, wie es ein echter Mensch aus seinem Wissen täte, oder ein Agent unter seiner
-   Aufsicht, der `szenario/` liest, aber die Einordnung nicht ändert.
+   Beleg je Lauf, in der Reihenfolge der Nummern NN. Lesen darf er den Klon (`vocab/` und `docs/`)
+   und `unterlagen/`, schreiben nur in `protokoll/`. **Den Szenario-Ordner liest er nie**; sonst prüft
+   der Versuch nichts. Das nicht nur anweisen, sondern technisch sperren: die Sitzung so starten, dass
+   sie nur Klon, `unterlagen/` und `protokoll/` erreicht (Arbeitsverzeichnis und Leserechte des
+   Werkzeugs). Kein Netzzugriff über das Modell hinaus, kein `gh`, kein `git push`.
+6. **Fragen beantworten:** Der Einordner legt Unsicherheiten vor. Antworten darf der Mensch aus dem
+   Szenario-Ordner nehmen, wie es ein echter Mensch aus seinem Wissen täte, oder ein Agent unter seiner
+   Aufsicht, der die Szenarien liest, aber die Einordnung nicht ändert. Bestätigt der Mensch ein neues
+   Ding („neu anlegen“), trägt er es vor dem nächsten Lauf als Zeile in `bekannte-dinge.md` ein
+   (Kennung, Art, Kennzeichen, Stamm, wie die übrigen Zeilen), damit spätere Belege es kennen.
 7. **Auswerten:** je Beleg Einordnung (`protokoll/einordnung-*.json`) und Szenario nebeneinander
-   legen. Abweichungen, die am Vokabular liegen, gehören als Feedback-Zeile in
-   `protokoll/feedback.jsonl`, sofern der Einordner sie nicht schon geschrieben hat. Die Triage
-   (Bündeln, Anonymität prüfen, Issues anlegen) macht ein Mensch (oder ein Agent unter seiner
-   Aufsicht) nach [`docs/feedback.md`](feedback.md); die Agenten der Läufe legen nie Issues an.
+   legen und je Bestandteil diese Felder beurteilen: `isRecord`, `documentType`, `attachedTo`,
+   `refersTo`, `effect`, `stem`, `area`, `usage`.
+
+   | Urteil | Wann | Folge |
+   |---|---|---|
+   | passt | Der Wert stimmt mit dem Szenario überein. | nichts |
+   | Vokabular | Der Einordner hat die Regeln befolgt, das Vokabular führt trotzdem vom Szenario weg (kein passendes Konzept, zwei gleich gute, eine Eigenschaft greift nicht). | Feedback-Zeile `missing`, `ambiguous` oder `rule-fails` nach [`docs/feedback.md`](feedback.md) in `protokoll/feedback.jsonl`, mit `suggestion`, sofern der Einordner sie nicht schon geschrieben hat |
+   | Einordner | Das Vokabular hätte gereicht, der Einordner hat eine Regel falsch angewandt oder übersehen. | Notiz zum Prompt in `protokoll/auswertung.md`, keine Feedback-Zeile |
+   | Szenario unklar | Das Szenario lässt den Wert offen. | Notiz in `protokoll/auswertung.md`; nicht werten |
+   | vom Menschen beantwortet | Der Wert stammt aus einer Antwort nach Schritt 6 (`human` gesetzt). | nicht werten: er ist aus dem Szenario abgeleitet und prüft nichts; zählt nur als Frage |
+
+   Zusätzlich prüfen, ob das Sitzungsprotokoll des Einordners einen Zugriff auf den Szenario-Ordner
+   zeigt; dann ist der Lauf ungültig. Die Triage (Bündeln, Anonymität prüfen, Issues anlegen) macht
+   ein Mensch (oder ein Agent unter seiner Aufsicht) nach [`docs/feedback.md`](feedback.md); die
+   Agenten der Läufe legen nie Issues an.
 8. **Datenschutz:** Die Belege sind erfunden; trotzdem gehen Prompts, Belege und Antworten an den
    Anbieter des Modells. Keine echten Unterlagen untermischen. Wer echte Unterlagen einordnen will,
    wartet auf den Prompt mit Platzierungsregeln oder nutzt `v0.2.0`.
@@ -103,7 +123,8 @@ FORM DER BELEGE
   wo das im Leben so ist.
 
 SZENARIO
-Je Beleg eine kurze Datei in einfachen Worten: was geschehen ist, wer beteiligt ist, wem das Ding
+Je Beleg eine kurze Datei in einfachen Worten: was geschehen ist, wer beteiligt ist, wer dieses
+Exemplar erhalten hat und behält (welche Person, welcher Haushalt, welches Unternehmen), wem das Ding
 gehört und wer es nutzt (privat, betrieblich, anteilig), was der Beleg im Leben bewirkt (etwa
 "beendet den Stromvertrag") und, bei Grenzfällen, was daran schwierig ist. Keine Fachbegriffe einer
 Taxonomie, keine IRIs.
@@ -111,11 +132,13 @@ Taxonomie, keine IRIs.
 BEKANNTE DINGE
 Eine Zeile je Haushalt, Unternehmen und Ding, das schon vor den Belegen bekannt ist: Kennung, Art in
 Alltagssprache, Kennzeichen zum Wiedererkennen (Nummer, Kennzeichen, Modell), Eigentümer bzw.
-Vertragspartner, Stamm (der Haushalt oder das Unternehmen) und, wenn bekannt, die Verwendung.
-Beispiel:
+Vertragspartner, Stamm und, wenn bekannt, die Verwendung. Stamm: Ein Unternehmen ist sein eigener
+Stamm, Menschen gehören zu ihrem Haushalt; bei einem Gegenstand zählt, wer ihn gekauft, geleast oder
+gemietet hat, sonst wem er gehört; ein Vertrag zwischen zwei Stämmen (etwa der Person und ihrer
+GmbH) nennt beide. Beispiel:
   haushalt: Haushalt Mustermann/Muster (Erika Mustermann, Max Muster)
   fiesta: Gegenstand, Fahrzeug, Ford Fiesta, Kennzeichen AB-CD 123, Eigentümerin Erika, Stamm haushalt
-  police-vertrag: Verhältnis, Kfz-Versicherung, Beispiel-Versicherung AG, Police VS-0000-000, am Gegenstand fiesta
+  police-vertrag: Verhältnis, Kfz-Versicherung, Beispiel-Versicherung AG, Police VS-0000-000, am Gegenstand fiesta, Stamm haushalt
 
 ABSCHLUSS
 Gib eine Tabelle aus: je Beleg Datei, Medium, ein Satz Inhalt. Mehr nicht.
@@ -193,7 +216,8 @@ Die Einordnung folgt aus den Eigenschaften der Arten im Vokabular, nie aus deine
   ont:appliesToRelationship bzw. ont:appliesTo der Vorgangsart). Die Art muss in der Art-Datei
   stehen; gibt es eine engere Art (skos:broader auf die allgemeinere), wähle die engste passende.
   Ein Einzelgeschäft ohne Laufzeit (Tanken, Kassenbon, Werkstattbeleg) ist kein Verhältnis (E17):
-  Es hängt am Ding, das es betrifft, ohne Ebene relationship; ohne Ding ist attachedTo ganz null.
+  Es hängt am Ding, das es betrifft, ohne Ebene relationship; ohne Ding sind alle drei Ebenen von
+  attachedTo null.
   Ein laufendes Lieferverhältnis ist dagegen ein Verhältnis.
 - refersTo (verweist auf): jedes weitere Ding, das der Record betrifft, ohne daran zu hängen
   (ont:refersTo, E15): Liste von {"level": "item|relationship|proceeding", "kind": IRI, "known":
@@ -214,12 +238,16 @@ Die Einordnung folgt aus den Eigenschaften der Arten im Vokabular, nie aus deine
   E24 bestimmt ihn, wer den Kauf-, Leasing- oder Mietvertrag geschlossen hat, sonst der Eigentümer.
   Bei einem Verhältnis zwischen zwei Stämmen (etwa die Gesellschafterin und ihre GmbH) hält jeder
   sein eigenes Exemplar (E18, E20); ist nicht erkennbar, wessen Exemplar die Unterlage ist: null,
-  Frage an den Menschen. Ohne Ding ist es der einzige Stamm, den die bekannten Einzelfälle nennen.
+  Frage an den Menschen. Ohne Ding: Nennen die bekannten Einzelfälle nur einen Stamm, ist er es;
+  sonst der Stamm des Empfängers, den das Dokument nennt (Anschrift, Rechnungsempfänger), denn er hält
+  dieses Exemplar: ein Unternehmen für sich, eine natürliche Person über ihren Haushalt. Nennt das
+  Dokument keinen Empfänger oder passt er zu keinem bekannten Stamm: null, Frage an den Menschen.
   Form: {"known": Kennung aus den bekannten Einzelfällen oder null, "because": ein Satz mit E-Nummer}.
 - area (Bereich): IRI eines Bereichs aus vocab/private.ttl oder vocab/business.ttl. Er folgt aus der
   Art des Dings (ont:area, E24, E39): bei einem Gegenstand ont:area seiner Art; bei einem Verhältnis
   ont:area der Gegenstandsart aus ont:appliesTo, ohne ont:appliesTo ont:area der Verhältnisart; bei
-  einem Vorgang der Bereich des Dings, zu dem er gehört. Ohne Ding: der Bereich, den die scopeNote eines
+  einem Vorgang der Bereich des Dings, zu dem er gehört; nennt die Vorgangsart mehrere Verhältnisarten
+  (ont:appliesToRelationship) und ist das Verhältnis nicht bestimmbar: null, Frage an den Menschen. Ohne Ding: der Bereich, den die scopeNote eines
   Bereichs eindeutig nennt; nennt keiner ihn eindeutig: null, Frage an den Menschen und Feedback
   "missing". Eigentum und Verwendung ändern den Bereich nie (E24, E13). "areaBecause" nennt die
   Eigenschaft, aus der er folgt (etwa "ont:area der Art Fahrzeug").
@@ -235,9 +263,10 @@ Die Einordnung folgt aus den Eigenschaften der Arten im Vokabular, nie aus deine
   Verwendung ab (E13, E37). Ist sie nur privat, streich die gesetzlichen Kategorien der Buchführung
   (booking-receipt, business-letter, books-and-statements, other-tax-document) und behalte die übrigen
   (etwa contract-document, warranty, property-service-invoice); ist sie unbekannt, behalte alle und
-  schreib in "note", dass die Pflicht nur bei betrieblicher Verwendung gilt. Gehaltsabrechnungen
-  bekommen keine Kategorie (E37), außer die bekannten Einzelfälle nennen hohe Überschusseinkünfte
-  (surplus-income-records). Schätze nie ein Fristende; Dauer und Startereignis stehen im Vokabular,
+  schreib in "note", dass die Pflicht nur bei betrieblicher Verwendung gilt. Gehaltsabrechnungen im
+  Stamm der oder des Angestellten bekommen keine Kategorie (E37), außer die bekannten Einzelfälle
+  nennen hohe Überschusseinkünfte (surplus-income-records). Für das Exemplar des Arbeitgebers gelten
+  die Quellen oben. Schätze nie ein Fristende; Dauer und Startereignis stehen im Vokabular,
   das Datum rechnet ein System.
 Greift eine Eigenschaft nicht (Art ohne ont:area, Verhältnisart ohne ont:appliesTo und ohne
 ont:area, Vorgangsart ohne Zugehörigkeit): das Feld null, was fehlt in needsHuman, Feedback
@@ -339,7 +368,7 @@ Verwendung greift.
 ```
 haushalt: Haushalt Mustermann/Muster (Erika Mustermann, Max Muster)
 fiesta: Gegenstand, Fahrzeug, Ford Fiesta, Kennzeichen AB-CD 123, Eigentümerin Erika, Stamm haushalt
-police-vertrag: Verhältnis, Kfz-Versicherung, Beispiel-Versicherung AG, Police VS-0000-000, am Gegenstand fiesta
+police-vertrag: Verhältnis, Kfz-Versicherung, Beispiel-Versicherung AG, Police VS-0000-000, am Gegenstand fiesta, Stamm haushalt
 ```
 
 ### Unterlage 1: Brief (`01-brief.txt`)
@@ -411,7 +440,8 @@ einen Vertrag noch eine bekannte Nummer nennen. Erwartet:
 - Keine Feedback-Zeile: Seit `0.3.0` gibt es keine Frage nach der Gliederung eines Belegstapels.
 
 Abweichen dürfen Formulierungen von `reason`, `because`, `areaBecause`, `note` und `label`, die
-Reihenfolge der Bestandteile, `part`, `source.medium`, `identifiers` und `identifiers.other[].kind`,
+Reihenfolge der Bestandteile, `part`, `source.medium`, das Feld von `identifiers`, in dem eine Nummer
+steht (die Werte nicht), und `identifiers.other[].kind`,
 `retention.suggested` (die Werkstattrechnung darf zusätzlich `warranty` tragen) und
 `actorCategories` (der Versicherer darf zusätzlich `company` tragen). Nicht abweichen dürfen:
 `vocabularyVersion`, `source.receivedDate`, `isRecord`, `documentType`, `documentDate`,
