@@ -18,7 +18,7 @@ rec:module
     dcterms:title "Module"@en , "Modul"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-19"^^xsd:date ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionInfo "0.3.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept mod:private , mod:business-core , mod:sole-activity .
 

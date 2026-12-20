@@ -35,7 +35,7 @@ ex:status-regelbesteuerung
     ont:validFrom "2027-01-01"^^xsd:date .
 
 # Die Tätigkeiten sind keine neuen Dinge, sondern Verhältnisse der Art "Selbstständige Tätigkeit"
-# (Ordner "Arbeit & Einkommen / Keramikshop"). Gewerbe und freiberuflich hängen dort, weil das Recht
+# (Bereich "Arbeit & Einkommen"). Gewerbe und freiberuflich hängen dort, weil das Recht
 # sie je Tätigkeit festmacht (§ 15, § 18 Abs. 1 Nr. 1 EStG; § 2 GewStG; E36).
 ex:keramikshop
     a ont:Relationship ; ont:kind rk:self-employment ;
@@ -51,7 +51,7 @@ ex:toepferkurse
     ont:validFrom "2025-09-01"^^xsd:date ;
     ont:hasTrait [ a ont:TraitAssignment ; ont:trait at:freelance ; ont:validFrom "2025-09-01"^^xsd:date ] .
 
-# Umsatzsteuer: eine je Person, nicht je Tätigkeit. Der Statuswechsel liegt als Beleg hier.
+# Umsatzsteuer: eine je Person, nicht je Tätigkeit. Der Statuswechsel hängt als Beleg hier.
 ex:umsatzsteuer
     a ont:Relationship ; ont:kind rk:vat ;
     rdfs:label "Umsatzsteuer" ;
@@ -90,7 +90,7 @@ ex:dok-wechsel
     ont:terminates ex:status-kleinunternehmer ;
     ont:attachedTo ex:umsatzsteuer .
 
-# Der Gewerbesteuer-Messbescheid betrifft nur den Shop: Er liegt bei der Gewerbesteuer und verweist auf den Shop.
+# Der Gewerbesteuer-Messbescheid betrifft nur den Shop: Er hängt an der Gewerbesteuer und verweist auf den Shop.
 ex:dok-messbescheid
     a ont:Record ;
     ont:documentType dt:notice ; ont:documentDate "2025-08-14"^^xsd:date ;
@@ -98,7 +98,7 @@ ex:dok-messbescheid
     ont:attachedTo ex:gewerbesteuer ;
     ont:refersTo ex:keramikshop .
 
-# Der Kursvertrag ist ein Geschäftsvorfall: Er liegt bei der Kundenbeziehung (Bereich Kunden), nicht im Ordner
+# Der Kursvertrag ist ein Geschäftsvorfall: Er hängt an der Kundenbeziehung (Bereich Kunden), nicht an
 # der Tätigkeit. Die betriebliche Verwendung verweist auf die Töpferkurse (E19, E36).
 ex:kunde-toepferschule
     a ont:Relationship ; ont:kind rk:client-relationship ;

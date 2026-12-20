@@ -34,7 +34,7 @@ Werte von `kind`:
 | `human-corrected` | Die Anwendung hat ein Konzept vorgeschlagen und ein Mensch hat es geändert. | stärkstes Signal; `concept` = das gewählte Konzept, `other` = der abgelehnte Vorschlag; hat der Mensch nur die Entscheidung geändert, ob etwas ein Record ist, ist `concept` `null` und `other` fehlt |
 | `missing` | Kein passender Dokumenttyp, keine Art, kein Bereich, keine Akteurskategorie einer Organisation. | `concept` ist `null` oder das nächstliegende Konzept |
 | `ambiguous` | Zwei Konzepte passen gleich gut. | `concept` und `other` sind die beiden |
-| `rule-fails` | Eine Regel greift nicht: Frist ohne Startereignis, Ordner nicht ableitbar, Aufbewahrungskategorie ohne Dauer, Zeitgliederung eines Belegstapels nicht festgelegt. | `concept` = das Konzept, dessen Regel fehlt |
+| `rule-fails` | Eine Regel greift nicht: Frist ohne Startereignis, Aufbewahrungskategorie ohne Dauer; bis `0.2.0` auch Ordner nicht ableitbar oder Zeitgliederung eines Belegstapels nicht festgelegt. | `concept` = das Konzept, dessen Regel fehlt |
 
 ### Der Fall als anonymer Satz
 
@@ -63,5 +63,5 @@ Jedes Schema und die Ontologie tragen `owl:versionInfo`; der Viewer zeigt sie an
 unter der Definition des Schemas), die Prüfung in `tools/build.py` verlangt genau einen Wert der
 Form `MAJOR.MINOR.PATCH`. Alle Dateien eines Stands tragen dieselbe Version. Bis 1.0
 (Feldversuch) steigt MINOR mit jedem Stand, der Konzepte, Klassen oder Eigenschaften hinzufügt oder ändert (`0.2.0` nach
-Stufe 1 des Feldversuchs), PATCH bei reinen Textkorrekturen. Ein Feldversuch arbeitet mit einem
+Stufe 1 des Feldversuchs, `0.3.0` ohne Ordner, E39), PATCH bei reinen Textkorrekturen. Ein Feldversuch arbeitet mit einem
 getaggten Stand (`vX.Y.Z`).

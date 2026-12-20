@@ -17,15 +17,15 @@
 @prefix ex:      <https://example.org/records/mobilitaet/> .
 
 # Beispiel Mobilität: Fahrzeug, Kfz-Versicherung, Kfz-Steuer und Hauptuntersuchung. Erfundene Daten;
-# die Ableitung der Ordner steht in mobilitaet.md. Die Arten stehen in vocab/ (item-kind,
+# die Einordnung der Dokumente steht in mobilitaet.md. Die Arten stehen in vocab/ (item-kind,
 # relationship-kind, term-kind); "python3 tools/build.py" prüft die Instanzen gegen sie. Instanzen
 # legt ein Ablagesystem an, nie das öffentliche Repo (E10).
 
 # --- Instanzen (erfunden) ---
 
 # Erika und Max sind nicht verheiratet und bilden einen Haushalt; er ist der Stamm beider (E14, E32).
-# Ein gemeinsamer Vertrag (etwa die Hausratversicherung) nennt beide als Partei und liegt einmal
-# in diesem Stamm.
+# Ein gemeinsamer Vertrag (etwa die Hausratversicherung) nennt beide als Partei und gehört einmal
+# zu diesem Stamm.
 ex:haushalt a ont:Household ; rdfs:label "Haushalt Mustermann/Muster" .
 ex:erika a ont:LegalEntity ; rdfs:label "Erika Mustermann" ; ont:memberOfHousehold ex:haushalt .
 ex:max a ont:LegalEntity ; rdfs:label "Max Muster" ; ont:memberOfHousehold ex:haushalt .
@@ -33,7 +33,7 @@ ex:versicherer a ont:Actor ; rdfs:label "Beispiel-Versicherung AG" .
 ex:hauptzollamt a ont:Actor ; rdfs:label "Hauptzollamt (Kfz-Steuer)" .
 
 # Die Tätigkeit hinter der betrieblichen Verwendung ist das Verhältnis "Selbstständige Tätigkeit"
-# (Ordner "Arbeit & Einkommen / Keramikshop", E19, E36); die Verwendung verweist darauf.
+# (Bereich "Arbeit & Einkommen", E19, E36); die Verwendung verweist darauf.
 ex:gewerbeamt a ont:Actor ; rdfs:label "Gewerbeamt Musterstadt" .
 ex:keramikshop
     a ont:Relationship ; ont:kind rk:self-employment ;
@@ -42,8 +42,8 @@ ex:keramikshop
     ont:validFrom "2024-05-02"^^xsd:date .
 
 # Das Auto wird zu 40 % privat und zu 60 % für den Keramikshop genutzt (E13, E19); über 50 %
-# betrieblich ist es notwendiges Betriebsvermögen. Es liegt trotzdem
-# einmal im Baum, unter Mobilität (E24). Die Verwendung erbt jedes Dokument von Gegenstand und Verhältnis.
+# betrieblich ist es notwendiges Betriebsvermögen. Es gehört trotzdem
+# nur einmal zu einem Bereich, Mobilität (E24). Die Verwendung erbt jedes Dokument von Gegenstand und Verhältnis.
 # Ohne Kauf-, Leasing- oder Mietvertrag in den Daten bestimmt die Eigentümerin den Stamm (E24).
 ex:fiesta
     a ont:Item ; ont:kind ik:vehicle ;

@@ -108,6 +108,9 @@ Art (E24).
 Geändert am 2026-12-17: Vorher folgte der Bereich aus der Verwendung, und offen war, ob Eigentum
 unter Vermögen gehört. Beides entscheidet E24.
 
+Seit E39: records beschreibt keinen Ablageort mehr. Es bleibt, dass ein Beleg an höchstens einem Ding hängt
+(`ont:attachedTo`), von dem Platzierungsregeln einen Ort ableiten dürfen.
+
 ## E12 Zeit im Ordner bedeutet Belegdatum
 
 Belegdatum ist das Ausstellungsdatum auf dem Dokument. Fehlt es, gibt es keinen Ersatzwert; wie
@@ -118,6 +121,9 @@ Dauerdokumente und laufende Belege liegen (Kaufvertrag und Handwerkerrechnung am
 einem Vorgang (E16) gibt es keinen Zeitordner; der Vorgang trägt seinen Zeitraum. Steuerliche
 Zeiträume (Zahlungs- oder Leistungsdatum) ergeben sich aus Bezügen zwischen Belegen und werden als
 Sicht erzeugt.
+
+Seit E39: Für records gilt nur noch die Bestimmung des Belegdatums; die Zeitgliederung von Ordnern ist
+Ausgangsmaterial für die Platzierungsregeln.
 
 ## E13 Privat und geschäftlich ist Verwendung
 
@@ -146,6 +152,10 @@ nicht, wo ein Ordner liegt.
 Laufende Belege regelt E17. Einem Prüfer zeigt ein Ablagesystem die betrieblichen Unterlagen
 als Sicht über die Facette Verwendung, nicht über Ordner.
 
+Seit E39: Der Stamm bleibt Merkmal eines Belegs (wer das Exemplar hält), ist aber keine Ordnerebene mehr;
+ein System kann mehrere Stämme halten. Die Reihenfolge Stamm › Bereich › Ding › Verhältnis ist
+Ausgangsmaterial für die Platzierungsregeln.
+
 ## E15 Ablageort, wenn ein Dokument an mehreren Dingen hängt
 
 Ein Dokument liegt beim Verhältnis, das es begründet oder erfüllt; „betrifft“ ist nur ein
@@ -160,6 +170,9 @@ erst der Erstattungsantrag, den die Person stellen oder lassen kann. Die Rechnun
 ihrem ersten Ort; der Antrag liegt bei der Krankenversicherung und verweist auf sie („Anlage
 zu“). Ein Dokument wechselt seinen Ablageort nicht wegen einer späteren Handlung.
 
+Seit E39: Die Regel bestimmt, woran ein Beleg hängt (`ont:attachedTo`), nicht mehr seinen Ablageort; jeder
+weitere Bezug ist ein Verweis (`ont:refersTo`), keine Kopie.
+
 ## E16 Vorgänge für Verfahren mit Bezugszeitraum
 
 Bescheide und Abrechnungen für einen Zeitraum hängen an einem Vorgang, der den Zeitraum trägt
@@ -169,7 +182,10 @@ Verfahren mit Frist oder mehreren Dokumenten; ein Jahreskontoauszug oder eine
 Lohnabrechnung behalten ihr Belegdatum. Unter dem Bereich gibt es höchstens drei Ebenen
 (Ding, Verhältnis, Vorgang).
 
-## E17 Belegstapel für Einzelgeschäfte
+Seit E39: Der Vorgang bleibt; Zeitordner und Zahl der Ebenen sind Ausgangsmaterial für die
+Platzierungsregeln.
+
+## E17 Belegstapel für Einzelgeschäfte (abgelöst durch E39)
 
 Ein Einzelgeschäft ohne Laufzeit (Tanken, Kassenbon, Reise, Verkauf an einen Einmalkunden)
 bekommt keinen eigenen Ordner. Hängt es an einem Ding, liegt es dort in einem Stapel mit Jahr
@@ -177,13 +193,19 @@ oder Monat („Auto / Belege / 2026-02“, „Projekt / Belege“); sonst im Sta
 („Belege / 2026 / 09“). Laufende Lieferverhältnisse (ein Holzhandel, der monatlich liefert)
 sind Verhältnisse mit eigenem Ordner, keine Einzelgeschäfte.
 
+Seit E39: Ausgangsmaterial für die Platzierungsregeln. Für records bleibt, dass ein Einzelgeschäft ohne
+Laufzeit kein Verhältnis ist, ein laufendes Lieferverhältnis dagegen schon.
+
 ## E18 Ein Exemplar je Rechtsträger
 
 Betrifft ein Verhältnis zwei Stämme (Anstellungsvertrag der Geschäftsführerin, Darlehen der
-Gesellschafterin an ihre GmbH), hält jeder Stamm sein eigenes Exemplar als eigenes Dokument,
+Gesellschafterin an ihre GmbH), hält jeder Stamm sein eigenes Exemplar als eigenen Beleg,
 verbunden durch „Exemplar von“. Das gilt auch für zwei Haushalte: Schließt ein Paar, das nicht
-zusammen wohnt, einen gemeinsamen Vertrag, hält jeder Haushalt ein eigenes Exemplar. E11 bleibt
-gewahrt. Ob ein System gleiche Dateien zusammenführt, ist Ablauf.
+zusammen wohnt, einen gemeinsamen Vertrag, hält jeder Haushalt ein eigenes Exemplar. Grund ist die
+Wirklichkeit: Jede Partei hat ihr eigenes Papier, beim unterschriebenen Vertrag wie beim Notar, und es gibt
+so viele Belege wie Exemplare (E39). Ob ein System gleiche Dateien zusammenführt, ist Ablauf.
+
+Geändert am 2026-12-19 (E39): Vorher war der Grund, dass jedes Dokument genau einen Ablageort hat (E11).
 
 ## E19 Die Tätigkeit einer natürlichen Person ist ein Verhältnis, die Verwendung verweist darauf
 
@@ -195,11 +217,16 @@ Verhältnisart „Selbstständige Tätigkeit“ unter „Arbeit & Einkommen“, 
 („Arbeit & Einkommen / Keramikshop“); Kammer, Künstlersozialkasse und Berufsgenossenschaft liegen
 daneben (E34). Die Geschäftsvorfälle liegen bei ihren Dingen, nicht in diesem Ordner.
 
+Seit E39: Es bleibt, dass die Tätigkeit ein Verhältnis ist und die Verwendung darauf verweist; was in
+welchem Ordner liegt, ist Ausgangsmaterial für die Platzierungsregeln.
+
 ## E20 Der Haushalt bleibt Stamm, Dinge kennen ihre Beteiligten
 
 Der Haushalt bündelt die natürlichen Personen, damit gemeinsame Dinge (ein Haus je zur Hälfte)
 einen Ort haben. Jedes Ding und Verhältnis nennt seine Beteiligten; so lässt sich bei Auszug
 oder Trennung bestimmen, was wohin gehört. Den Umzug selbst führt ein Agent aus; das ist Ablauf.
+
+Seit E39: Der Haushalt hält als Stamm die Exemplare gemeinsamer Dinge; „Ort“ heißt hier nicht mehr Ordner.
 
 ## E21 Verhältnisarten nach Gegenstand gegliedert, Rechtsgrund als Merkmal
 
@@ -218,6 +245,10 @@ unter „Versicherungen“, ohne Beschäftigte unter „Arbeit & Einkommen“ (E
 liegt, klärt die Erweiterung für Personal. Der Bereich „Versicherungen“ nimmt Policen ohne eigenes
 Ding auf (Haftpflicht, Rechtsschutz).
 
+Seit E39: Die Gliederung nach Gegenstand und der Rechtsgrund als Merkmal bleiben; der Grund ist jetzt,
+dass der Bereich (`ont:area`) aus der Art des Dings folgt. Wo eine Versicherung oder die
+Berufsgenossenschaft im Ablagebaum liegt, regeln die Platzierungsregeln.
+
 ## E22 Gestaltungsfristen sind eine eigene Klasse, keine Pflicht
 
 Eine Frist zum Kündigen, Widerrufen, Widersprechen oder Einspruch-Einlegen ist ein Recht mit
@@ -229,7 +260,7 @@ weiter, der Bescheid wird bestandskräftig). Als Unterart der Pflicht würde jed
 fälschlich als überfällig führen. Damit ein Kalender beide Arten von Terminen in einer Liste
 zeigt, bekommen Leistung und Gestaltungsfrist eine gemeinsame Oberklasse „Termin“.
 
-## E23 Das Vokabular trägt die Regel für eigene Ordner
+## E23 Das Vokabular trägt die Regel für eigene Ordner (abgelöst durch E39)
 
 Ob ein neues Ding einen eigenen Ordner bekommt, wo er liegt und wie er heißt, folgt aus seiner
 Art, nicht aus der Einschätzung eines Agenten. Jede Art von Ding trägt dazu drei Angaben als
@@ -247,6 +278,10 @@ ein Ablageort, so wie eine Bibliothek aus Notation und Autorzeichen eine Signatu
 Vorbild ist die Trennung von Inhaltserschließung (beliebig viele Facetten) und Aufstellung (ein
 Platz). Weil unsere Ordner über Jahre wachsen, liegt der Aktenplan der Verwaltung noch näher als
 die Bibliothek; er wird bei der Prüfung der Vorbilder (xdomea) zuerst angesehen.
+
+Seit E39: Eigener Ordner, benennendes Merkmal und Zitierreihenfolge sind Ausgangsmaterial für die
+Platzierungsregeln. Für records bleibt, dass der Bereich aus der Art folgt und als Eigenschaft der Art
+steht (`ont:area`), nicht im Text der `skos:scopeNote`.
 
 ## E24 Eigentum ist kein Bereich, der Ordner zieht nicht um
 
@@ -273,6 +308,9 @@ beim Restkauf zum Umzug; ein Bereich aus der Verwendung scheitert an gemischter 
 Objekts die Einheit, nach der sie die Anlage V ausfüllt. Damit der Bereichsname zu vermieteten
 Objekten passt, heißt „Wohnen“ jetzt „Wohnen & Immobilien“ (Slug `housing` bleibt). Unabhängig
 geprüft von einem zweiten Agenten, der dieselbe Variante gewählt hat.
+
+Seit E39: Bereich und Stamm bleiben, wie hier begründet; „der Ordner zieht nicht um“ ist Ausgangsmaterial
+für die Platzierungsregeln.
 
 ## E25 Jede Frist nennt das Ereignis, mit dem sie beginnt
 
@@ -326,6 +364,9 @@ Gegenparteien (Versicherer, Krankenkasse, Kammer) bekommen einen Verweis auf die
 Wikidata-Klasse (`skos:closeMatch` im Vokabular `actor-category`, E36); welche Art eine
 Organisation ist, bestimmt das eigene Vokabular, weil Wikidata darin uneinheitlich ist. Amtliche Listen (GKV-Spitzenverband, BaFin) sind nicht offen
 nachnutzbar, GLEIF kennt keine Kammern und Behörden. Recherche in #10.
+
+Seit E40: `ont:wikidata` und `ont:lei` entfallen; eine Kennung am Akteur folgt Standards. Der Verweis der
+Akteurskategorien auf Wikidata-Klassen bleibt.
 
 ## E29 Gesetzliche Fristen hängen an der Aufbewahrungskategorie
 
@@ -384,11 +425,14 @@ selbst (E23). Die Beispiele in `docs/entwurf/beispiele/` enthalten nur Instanzen
 
 Der Stamm der natürlichen Personen (E14) ist in der Ontologie die Klasse Haushalt
 (`ont:Household`). Er ist ein Akteur (E3), aber kein Rechtsträger: Partei eines Verhältnisses
-bleiben die Personen, der Haushalt gibt ihnen den gemeinsamen Ort. Eine Person gehört über
+bleiben die Personen, der Haushalt hält ihre gemeinsamen Belege. Eine Person gehört über
 `ont:memberOfHousehold` zu genau einem Haushalt, auch allein. Beispiel: Erika und Max, nicht verheiratet,
-schließen eine Hausratversicherung; Parteien sind beide, abgelegt wird sie einmal im Stamm ihres
-Haushalts. Jede juristische Person und jede rechtsfähige Personengesellschaft bleibt ein eigener
+schließen eine Hausratversicherung; Parteien sind beide, der Haushalt hält ein Exemplar der Police, nicht
+jede Person eines (E39). Jede juristische Person und jede rechtsfähige Personengesellschaft bleibt ein eigener
 Stamm. Die Mitgliedschaft hat noch keinen Zeitraum; Auszug und Trennung (E20) folgen später.
+
+Geändert am 2026-12-19 (E39): Vorher gab der Haushalt den Personen einen gemeinsamen Ort, und ein
+gemeinsamer Vertrag wurde einmal im Stamm abgelegt.
 
 ## E34 Einzeltätigkeit: drei Bereiche, keiner für Räume und Belege
 
@@ -412,7 +456,10 @@ Grund: Ein Bereich nach der Verwendung („betrieblich“) trennt Gleiches und z
 Nutzung zum Umzug, wie E24 für Eigentum zeigt. Gesellschaften und Personal regelt eine spätere
 Erweiterung; Akteurskategorien und -merkmale (Gewerbe, Kleinunternehmer) regelt E36.
 
-## E35 Platz der Vorgangsarten und Modul der Arten
+Seit E39: Die drei Bereiche bleiben; „ein Ordner je Kundenbeziehung“ heißt für records „ein Verhältnis je
+Kundenbeziehung“, der Rest ist Ausgangsmaterial für die Platzierungsregeln.
+
+## E35 Zugehörigkeit der Vorgangsarten und Modul der Arten
 
 Wo ein Vorgang liegt, steht als Eigenschaft an seiner Art, nicht im Text: `ont:appliesToRelationship`
 nennt die Verhältnisart, unter der eine Vorgangs- oder Terminart liegt (mehrwertig), `ont:appliesTo` die
@@ -437,6 +484,10 @@ Die Künstlersozialkasse ist deshalb in zwei Verhältnisarten geteilt: Die Versi
 keine Terminarten. Verworfen: ein Modul je Schema (E31) und eine `skos:Collection` je Modul, weil die Art
 ihr Modul selbst nennen soll, wie sie ihren Bereich nennt (E23).
 
+Seit E39: `ont:appliesToRelationship` und `ont:appliesTo` sagen, wozu eine Vorgangs- oder Terminart gehört,
+nicht wo ihr Ordner liegt; `ont:folderNameFeature` entfällt, ebenso die Prüfungen auf Merkmal und eigenen
+Ordner des Ziels.
+
 ## E36 Merkmale hängen dort, wo das Recht sie festmacht
 
 Akteurskategorien (Behörde, Versicherer, Kammer …) stehen im Vokabular `actor-category` und sind
@@ -448,7 +499,7 @@ festmacht. Beispiel: Erika führt einen Keramikshop und gibt Töpferkurse.
   Person (§ 2 Abs. 1 UStG): Sie hängen am Rechtsträger (`ont:EntrepreneurTrait`).
 - Gewerbe (§ 15 EStG; Gewerbesteuer je Betrieb, § 2 GewStG) und freiberuflich (§ 18 Abs. 1 Nr. 1 EStG) gelten je Tätigkeit: Sie
   hängen am Verhältnis „Selbstständige Tätigkeit“ (`ont:ActivityTrait`). Die Tätigkeit ist kein neues Ding,
-  sondern dieses Verhältnis, das E19 schon als Ordner führt; die Verwendung verweist darauf
+  sondern dieses Verhältnis, das E19 schon als Verhältnis führt; die Verwendung verweist darauf
   (`ont:forActivity`, ersetzt den Freitext `ont:activity`).
 
 Die Zuordnung ist ein eigenes Ding (`ont:TraitAssignment`, wie die Verwendungszuordnung) mit Merkmal,
@@ -525,6 +576,84 @@ freiwillige Erklärung, obwohl sie rechtlich der Antrag auf Veranlagung ist (§ 
 Eine freiberufliche Praxis oder Kanzlei ist ein Unternehmen (`ac:company`), keine eigene Akteurskategorie
 (#39): Die Definition („beliebiger Rechtsform, das Waren oder Leistungen anbietet“) deckt sie, nur die scopeNote
 nannte sie nicht. Steuerrechtlich freiberuflich ist ein Merkmal der Tätigkeit (E36), keine Kategorie.
+
+## E39 records beschreibt, was ein Beleg ist; die Aufstellung regeln Platzierungsregeln
+
+records klassifiziert einen Beleg: Stamm, Bereich, Ding (Gegenstand), Verhältnis und Vorgang, dazu die
+Facetten (Dokumenttyp, Verwendung, Aufbewahrungskategorie), woran er hängt (`ont:attachedTo`) und worauf er
+verweist (`ont:refersTo`). Ob ein Ding einen eigenen Ordner bekommt, wie ein Ordner heißt, in welcher
+Reihenfolge Ebenen einen Pfad bilden, Belegstapel und Zeitordner beschreibt records nicht mehr. Diese
+Regeln werden ein eigenes Vokabular als Daten in einem eigenen öffentlichen Repository: Platzierungsregeln
+(Placement Rules), Präfix `plcm:`, Pfad `https://w3id.org/kognio/placement/`. Ein System, das Belege
+ablegt, berechnet aus den Merkmalen eines Belegs und den Platzierungsregeln den Ziel-Container; die Regeln
+gelten auch für Ablagen, die kein Baum sind.
+
+Folgen im Vokabular:
+
+- `ont:hasOwnFolder` und `ont:folderNameFeature` entfallen. Ihre Werte stehen im Stand `v0.2.0` und sind
+  Ausgangsmaterial für die Platzierungsregeln.
+- `ont:folderArea` heißt `ont:area` „Bereich“: ein Fachmerkmal der Art (Lebensbereich bzw. Funktion), das
+  Platzierungsregeln als Ebene nutzen dürfen. Er folgt weiter aus der Art des Dings, nie aus Eigentum oder
+  Verwendung (E24). Die Schemata `private` und `business` bleiben; ihre Definitionen sprechen von
+  Zuordnung, nicht von Ablage.
+- `ont:attachedTo` heißt „hängt an“: das Ding, zu dem der Beleg gehört (E15), kein Ablageort.
+  `ont:appliesTo` und `ont:appliesToRelationship` sagen, wozu eine Art gehört, nicht wo ihr Ordner liegt.
+- `tools/build.py` verlangt je Gegenstandsart genau einen Bereich, je Verhältnisart genau eines von
+  Gegenstandsart und Bereich und je Vorgangs- und Terminart eine Zugehörigkeit (E35); die Prüfungen auf
+  eigene Ordner und benennende Merkmale entfallen.
+
+**Stamm.** Ein Stamm ist, wer eigene Exemplare von Belegen hält: jede juristische Person und jede
+rechtsfähige Personengesellschaft, für natürliche Personen ihr Haushalt (E14, E32). Der Stamm ist ein
+Merkmal des Belegs, weder Ordner noch System: Ein System kann Belege mehrerer Stämme halten, etwa die des
+Haushalts und die der GmbH einer Gesellschafterin. Wie der Stamm bestimmt wird, regeln weiter E14, E24 und
+E32.
+
+**Belege und Exemplare.** Es gibt so viele Belege, wie es Exemplare in der Wirklichkeit gibt: Die
+Handyrechnung ist ein Beleg, auch wenn sie Mobilfunkvertrag, Gerät und Steuer betrifft. Jeder weitere
+Fundort ist ein Verweis (`ont:refersTo`), keine Kopie. Ein Vertrag zwischen zwei Stämmen sind zwei Belege,
+weil jede Partei ihr eigenes Papier hat (E18). Enthält ein Medium Belege für verschiedene Orte (ein
+Sammel-Scan), wird es geteilt, je Beleg ein neues Objekt; das ursprüngliche Medium bleibt Herkunft. Wie weit
+ein System das Teilen unterstützt, ist offen.
+
+**Ältere Entscheidungen.** Wo E11 bis E24, E32, E34 und E35 von Ordner, Pfad, Ablageort, Belegstapel oder
+Zeitordner sprechen, gilt für records nur noch ihr klassifizierender Teil; der Rest ist Ausgangsmaterial
+für die Platzierungsregeln. Die betroffenen Einträge tragen dazu einen Vermerk. Der Feldversuch Stufe 2
+läuft noch auf `v0.2.0` mit den Ordnerregeln (`docs/feldversuch.md`).
+
+Grund: Die Bedeutung eines Belegs hängt nicht davon ab, in welchem System und in welcher Form (Ordnerbaum,
+Mailordner, Graph) er liegt; die Aufstellung ändert sich mit dem Zielsystem, die Klassifikation nicht. Ein
+eigenes Vokabular ist wie records öffentlich auflösbar, hat eine eigene Quelle und einen eigenen Takt, und
+die Abhängigkeit läuft in eine Richtung: Platzierungsregeln nutzen records, nicht umgekehrt. Verworfen:
+die Ordnerregeln in records behalten, weil records dann an eine Form der Aufstellung gebunden bliebe; der
+Name „shelving“, weil er an Regal und Papier gebunden ist.
+
+## E40 Akteure: Kennungen nach Standards, Kategorien ziehen um, Rollen bleiben
+
+- `ont:wikidata` und `ont:lei` entfallen. Kein Abnehmer nutzt sie, und es gibt Standards (etwa
+  `schema:sameAs` für die Wikidata-Entität, `schema:leiCode`). Der Verweis der Akteurskategorien auf
+  Wikidata-Klassen (`skos:closeMatch`, E28) bleibt, solange die Kategorien hier stehen.
+- Merkmale (E36, `actor-trait`) und Rollen (Partei, Gegenpartei, Berechtigter, Verpflichteter, Absender)
+  bleiben in records, weil sie am Verhältnis, an der Leistung oder am Beleg hängen.
+- `ont:actorCategory` und das Vokabular `actor-category` ziehen in einen eigenen Teil für Akteure,
+  spätestens bevor ein System produktiv Akteure schreibt oder records 1.0 wird; das vermerken der Kopf der
+  Ontologie und des Vokabulars. Die Identität von Akteuren regelt jener Teil nur über Standards.
+- `ont:sender` bleibt in records. Der Absender ist eine Rolle am Beleg wie die Gegenpartei (E27), keine
+  Eigenschaft des Trägers: Bei einem weitergeleiteten Anhang ist der Aussteller Absender, nicht der
+  Weiterleitende, und eine Mail kann Belege verschiedener Aussteller tragen. Den Absender einer Mail als
+  Träger führt das System, das die Mail hält; digital-objects nimmt ihn bewusst nicht auf (dort D1).
+  Verworfen: `ont:sender` an das Wissensmodell abgeben, weil dort kein Abnehmer ihn als Rolle am Beleg
+  braucht.
+
+## E41 Herkunft von Werten und Vorgang im Alignment
+
+- records sagt nicht, wer einen Wert gesetzt hat (Vorschlag eines Agenten, Regel, von Hand). Das regelt
+  digital-objects über benannte Graphen je Herkunft (dort D6, D7). Ein Dokumenttyp oder eine
+  Aufbewahrungskategorie am Beleg ist in records ein Wert ohne Herkunftsangabe; records bekommt keine
+  Eigenschaft wie „vorgeschlagen von“ oder „bestätigt“. `ont:suggestedRetentionCategory` bleibt der
+  Vorschlag einer Art, nicht eines Systems.
+- `ont:Proceeding` ist im Alignment nur noch `rico:Activity`, nicht mehr `prov:Activity`. Ein Vorgang ist ein
+  Verfahren mit Bezugszeitraum (Veranlagung 2025), kein Arbeitsschritt eines Systems; als `prov:Activity`
+  würde er mit den Aktivitäten verwechselt, mit denen ein System Werte erzeugt oder ändert.
 
 ## Offene Fragen
 

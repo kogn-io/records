@@ -8,18 +8,18 @@
 @prefix use: <https://w3id.org/kognio/records/usage/> .
 
 # Facette "Verwendung": steuerlich bedeutsame Nutzung, mit Anteil und Zeitraum an der Verwendungszuordnung
-# (ont:UsageAssignment). Bestimmt nie den Ordner (E24). Stand: Entwurf; #4 ergänzt die Buchhaltung.
+# (ont:UsageAssignment). Bestimmt nie den Bereich (E24). Stand: Entwurf; #4 ergänzt die Buchhaltung.
 
 rec:usage
     a skos:ConceptScheme ;
     skos:prefLabel "Usage"@en , "Verwendung"@de ;
     skos:definition
-        "What an item, relationship or record is used for: private, business, letting. Replaces “private/business” as a folder (E13, E19)."@en ,
-        "Wofür ein Gegenstand, ein Verhältnis oder ein Beleg genutzt wird: privat, betrieblich, Vermietung. Statt „privat/geschäftlich“ als Ordner (E13, E19)."@de ;
+        "What an item, relationship or record is used for: private, business, letting. Replaces a “private/business” split (E13, E19)."@en ,
+        "Wofür ein Gegenstand, ein Verhältnis oder ein Beleg genutzt wird: privat, betrieblich, Vermietung. Statt einer Aufteilung in „privat/geschäftlich“ (E13, E19)."@de ;
     dcterms:title "Usage"@en , "Verwendung"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionInfo "0.3.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
         use:private , use:business , use:letting .

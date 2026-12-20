@@ -9,10 +9,9 @@
 @prefix rk:      <https://w3id.org/kognio/records/relationship-kind/> .
 @prefix pk:      <https://w3id.org/kognio/records/proceeding-kind/> .
 
-# Vokabular "Vorgangsart" (E9, E16, E31): Verfahren mit Frist oder mehreren Belegen, die unter einem
-# Verhältnis oder Gegenstand liegen und ihren Zeitraum oder Anlass selbst tragen. Wo ein Vorgang
-# liegt, sagen ont:appliesToRelationship (Verhältnisart) oder ont:appliesTo (Gegenstandsart), was ihn
-# benennt ont:folderNameFeature (E35).
+# Vokabular "Vorgangsart" (E9, E16, E31): Verfahren mit Frist oder mehreren Belegen, die zu einem
+# Verhältnis oder Gegenstand gehören und ihren Zeitraum oder Anlass selbst tragen. Wozu ein Vorgang
+# gehört, sagen ont:appliesToRelationship (Verhältnisart) oder ont:appliesTo (Gegenstandsart) (E35).
 # Stand: Entwurf für den Feldversuch.
 
 rec:proceeding-kind
@@ -24,7 +23,7 @@ rec:proceeding-kind
     dcterms:title "Proceeding Kind"@en , "Vorgangsart"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-18"^^xsd:date ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionInfo "0.3.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
         pk:claim , pk:service-charge-statement , pk:treatment-case , pk:tax-assessment , pk:vehicle-incident , pk:client-order .
@@ -35,12 +34,11 @@ pk:claim
     skos:prefLabel "Insurance claim"@en , "Schadensfall"@de ;
     skos:definition "The settlement of a loss under an insurance policy."@en ,
         "Die Regulierung eines Schadens aus einer Versicherung."@de ;
-    skos:scopeNote "E.g. claim report, expert opinion, settlement. Lies below an insurance relationship; not below health insurance, whose reimbursement runs through the treatment case. Includes term life insurance (benefit for surviving dependants)."@en ,
-        "Z. B. Schadensmeldung, Gutachten, Regulierung. Liegt unter einem Versicherungsverhältnis; nicht unter Kranken- und Zusatzversicherung, deren Erstattung über den Behandlungsfall läuft. Auch Risikolebensversicherung (Leistungsfall der Hinterbliebenen)."@de ;
+    skos:scopeNote "E.g. claim report, expert opinion, settlement. Belongs to an insurance relationship; not to health insurance, whose reimbursement runs through the treatment case. Includes term life insurance (benefit for surviving dependants)."@en ,
+        "Z. B. Schadensmeldung, Gutachten, Regulierung. Gehört zu einem Versicherungsverhältnis; nicht zu Kranken- und Zusatzversicherung, deren Erstattung über den Behandlungsfall läuft. Auch Risikolebensversicherung (Leistungsfall der Hinterbliebenen)."@de ;
     ont:appliesToRelationship rk:building-insurance , rk:contents-insurance , rk:liability-insurance , rk:legal-protection-insurance ,
         rk:accident-insurance , rk:term-life-insurance , rk:disability-insurance , rk:car-insurance , rk:device-insurance , rk:pet-insurance ,
-        rk:business-contents-insurance , rk:professional-liability ;
-    ont:folderNameFeature "Datum und Anlass"@de , "date and cause"@en .
+        rk:business-contents-insurance , rk:professional-liability .
 
 pk:service-charge-statement
     a skos:Concept , ont:ProceedingKind ; skos:inScheme rec:proceeding-kind ; skos:topConceptOf rec:proceeding-kind ;
@@ -48,10 +46,9 @@ pk:service-charge-statement
     skos:prefLabel "Service charge statement"@en , "Nebenkostenabrechnung"@de ;
     skos:definition "The annual statement of service charges of a tenancy."@en ,
         "Die jährliche Abrechnung der Nebenkosten eines Mietverhältnisses."@de ;
-    skos:scopeNote "E.g. statement, inspection of receipts, objection. Lies below the tenancy (E16)."@en ,
-        "Z. B. Abrechnung, Belegeinsicht, Widerspruch. Liegt unter dem Mietverhältnis (E16)."@de ;
-    ont:appliesToRelationship rk:tenancy , rk:commercial-tenancy ;
-    ont:folderNameFeature "Abrechnungsjahr"@de , "accounting year"@en .
+    skos:scopeNote "E.g. statement, inspection of receipts, objection. Belongs to the tenancy (E16)."@en ,
+        "Z. B. Abrechnung, Belegeinsicht, Widerspruch. Gehört zum Mietverhältnis (E16)."@de ;
+    ont:appliesToRelationship rk:tenancy , rk:commercial-tenancy .
 
 pk:treatment-case
     a skos:Concept , ont:ProceedingKind ; skos:inScheme rec:proceeding-kind ; skos:topConceptOf rec:proceeding-kind ;
@@ -59,10 +56,9 @@ pk:treatment-case
     skos:prefLabel "Treatment case"@en , "Behandlungsfall"@de ;
     skos:definition "A course of treatment with several records."@en ,
         "Ein Behandlungsverlauf mit mehreren Belegen."@de ;
-    skos:scopeNote "E.g. referral, findings, reimbursement claim for an operation. Lies below the treatment relationship."@en ,
-        "Z. B. Überweisung, Befunde, Erstattungsantrag zu einer Operation. Liegt unter dem Behandlungsverhältnis."@de ;
-    ont:appliesToRelationship rk:treatment ;
-    ont:folderNameFeature "Anlass"@de , "occasion"@en .
+    skos:scopeNote "E.g. referral, findings, reimbursement claim for an operation. Belongs to the treatment relationship."@en ,
+        "Z. B. Überweisung, Befunde, Erstattungsantrag zu einer Operation. Gehört zum Behandlungsverhältnis."@de ;
+    ont:appliesToRelationship rk:treatment .
 
 pk:tax-assessment
     a skos:Concept , ont:ProceedingKind ; skos:inScheme rec:proceeding-kind ; skos:topConceptOf rec:proceeding-kind ;
@@ -70,10 +66,9 @@ pk:tax-assessment
     skos:prefLabel "Tax assessment"@en , "Steuerveranlagung"@de ;
     skos:definition "The assessment of a tax for one period."@en ,
         "Die Festsetzung einer Steuer für einen Zeitraum."@de ;
-    skos:scopeNote "E.g. return, notice, objection for income tax 2025 (E16). Lies below the tax relationship."@en ,
-        "Z. B. Erklärung, Bescheid, Einspruch zur Einkommensteuer 2025 (E16). Liegt unter dem Steuerverhältnis."@de ;
-    ont:appliesToRelationship rk:income-tax , rk:vat , rk:trade-tax ;
-    ont:folderNameFeature "Veranlagungsjahr"@de , "assessment year"@en .
+    skos:scopeNote "E.g. return, notice, objection for income tax 2025 (E16). Belongs to the tax relationship."@en ,
+        "Z. B. Erklärung, Bescheid, Einspruch zur Einkommensteuer 2025 (E16). Gehört zum Steuerverhältnis."@de ;
+    ont:appliesToRelationship rk:income-tax , rk:vat , rk:trade-tax .
 
 pk:vehicle-incident
     a skos:Concept , ont:ProceedingKind ; skos:inScheme rec:proceeding-kind ; skos:topConceptOf rec:proceeding-kind ;
@@ -81,10 +76,9 @@ pk:vehicle-incident
     skos:prefLabel "Vehicle incident"@en , "Fahrzeugvorfall"@de ;
     skos:definition "An accident or administrative fine proceeding concerning a vehicle."@en ,
         "Ein Unfall oder Bußgeldverfahren, das ein Fahrzeug betrifft."@de ;
-    skos:scopeNote "E.g. accident report, expert opinion, fine notice, objection. Lies at the vehicle. The settlement by the insurer is a claim below the car insurance."@en ,
-        "Z. B. Unfallbericht, Gutachten, Bußgeldbescheid, Einspruch. Liegt am Fahrzeug. Die Regulierung durch den Versicherer ist ein Schadensfall unter der Kfz-Versicherung."@de ;
-    ont:appliesTo ik:vehicle ;
-    ont:folderNameFeature "Aktenzeichen oder Datum"@de , "file number or date"@en .
+    skos:scopeNote "E.g. accident report, expert opinion, fine notice, objection. Belongs to the vehicle. The settlement by the insurer is a claim below the car insurance."@en ,
+        "Z. B. Unfallbericht, Gutachten, Bußgeldbescheid, Einspruch. Gehört zum Fahrzeug. Die Regulierung durch den Versicherer ist ein Schadensfall unter der Kfz-Versicherung."@de ;
+    ont:appliesTo ik:vehicle .
 
 pk:client-order
     a skos:Concept , ont:ProceedingKind ; skos:inScheme rec:proceeding-kind ; skos:topConceptOf rec:proceeding-kind ;
@@ -92,7 +86,6 @@ pk:client-order
     skos:prefLabel "Client order"@en , "Auftrag"@de ;
     skos:definition "A single order or project within a client relationship."@en ,
         "Ein einzelner Auftrag oder ein Projekt in einer Kundenbeziehung."@de ;
-    skos:scopeNote "E.g. briefing, acceptance, final invoice. Lies below the client relationship."@en ,
-        "Z. B. Briefing, Abnahme, Schlussrechnung. Liegt unter der Kundenbeziehung."@de ;
-    ont:appliesToRelationship rk:client-relationship ;
-    ont:folderNameFeature "Projekt oder Auftrag"@de , "project or order"@en .
+    skos:scopeNote "E.g. briefing, acceptance, final invoice. Belongs to the client relationship."@en ,
+        "Z. B. Briefing, Abnahme, Schlussrechnung. Gehört zur Kundenbeziehung."@de ;
+    ont:appliesToRelationship rk:client-relationship .

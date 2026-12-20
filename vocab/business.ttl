@@ -5,9 +5,9 @@
 @prefix rec:     <https://w3id.org/kognio/records/> .
 @prefix biz:     <https://w3id.org/kognio/records/business/> .
 
-# Modul "Geschäft-Kern": Bereiche, die eine Geschäftstätigkeit zum Ablagebaum hinzufügt (E2, E34).
-# Gliederungsprinzip: Funktion (ISO 15489). Für eine natürliche Person liegen sie direkt unter dem
-# Haushalt (E14, E19); alles andere liegt in den Bereichen des Privathaushalts nach der Art des Dings
+# Modul "Geschäft-Kern": Bereiche, die eine Geschäftstätigkeit zu den Bereichen des Privathaushalts hinzufügt (E2, E34).
+# Gliederungsprinzip: Funktion (ISO 15489). Für eine natürliche Person gehören sie direkt zum
+# Haushalt (E14, E19); alles andere gehört in die Bereiche des Privathaushalts nach der Art des Dings
 # (E24). Gesellschaften und Personal ergänzen spätere Erweiterungen.
 # Stand: Entwurf.
 
@@ -15,12 +15,12 @@ rec:business
     a skos:ConceptScheme ;
     skos:prefLabel "Business Core"@en , "Geschäft-Kern"@de ;
     skos:definition
-        "Functions by which the records of any business activity are filed, in addition to the areas of the private household."@en ,
-        "Funktionen, nach denen die Belege jeder Geschäftstätigkeit abgelegt werden, zusätzlich zu den Bereichen des Privathaushalts."@de ;
+        "Functions to which the records of any business activity are assigned, in addition to the areas of the private household."@en ,
+        "Funktionen, denen die Belege jeder Geschäftstätigkeit zugeordnet werden, zusätzlich zu den Bereichen des Privathaushalts."@de ;
     dcterms:title "Business Core"@en , "Geschäft-Kern"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-18"^^xsd:date ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionInfo "0.3.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept biz:customers , biz:suppliers , biz:business-equipment .
 
@@ -30,11 +30,11 @@ biz:customers
     skos:notation "G01" ;
     skos:prefLabel "Customers"@en , "Kunden"@de ;
     skos:definition
-        "Records of lasting relationships with customers, one folder per customer relationship."@en ,
-        "Belege laufender Beziehungen zu Kunden, ein Ordner je Kundenbeziehung."@de ;
+        "Records of lasting relationships with customers."@en ,
+        "Belege laufender Beziehungen zu Kunden."@de ;
     skos:scopeNote
-        "E.g. framework agreement, quotes, order confirmations, invoices, reminders, orders of a regular client. A one-off sale to a walk-in customer has no folder and goes into the receipt stack (E17). The folder is per relationship, not per actor: the same company as customer and supplier has two folders."@en ,
-        "Z. B. Rahmenvertrag, Angebote, Auftragsbestätigungen, Rechnungen, Mahnungen, Aufträge eines Stammkunden. Ein Einzelverkauf an einen Einmalkunden hat keinen Ordner und geht in den Belegstapel (E17). Der Ordner gilt je Beziehung, nicht je Akteur: Dieselbe Firma als Kunde und als Lieferant hat zwei Ordner."@de .
+        "E.g. framework agreement, quotes, order confirmations, invoices, reminders, orders of a regular client. A one-off sale to a walk-in customer is not a customer relationship. What counts is the relationship, not the actor: the same company as customer and supplier has two relationships."@en ,
+        "Z. B. Rahmenvertrag, Angebote, Auftragsbestätigungen, Rechnungen, Mahnungen, Aufträge eines Stammkunden. Ein Einzelverkauf an einen Einmalkunden ist keine Kundenbeziehung. Maßgeblich ist die Beziehung, nicht der Akteur: Dieselbe Firma als Kunde und als Lieferant hat zwei Verhältnisse."@de .
 
 biz:suppliers
     a skos:Concept ;
@@ -45,8 +45,8 @@ biz:suppliers
         "Records of lasting supply relationships for the business."@en ,
         "Belege laufender Lieferverhältnisse für die Geschäftstätigkeit."@de ;
     skos:scopeNote
-        "E.g. supply contract, price lists, invoices of a timber merchant who delivers monthly, a regular subcontractor: only material and outsourced work. Software and online subscriptions lie under Communication & Media. Single purchases go into the receipt stack (E17). Utilities, rent and insurance stay with the thing they concern (E11, E21)."@en ,
-        "Z. B. Liefervertrag, Preislisten, Rechnungen eines Holzhandels, der monatlich liefert, eines festen Subunternehmers: nur Material und Fremdleistungen. Software- und Online-Abos liegen unter Kommunikation & Medien. Einzelkäufe gehen in den Belegstapel (E17). Versorgung, Miete und Versicherungen bleiben bei dem Ding, das sie betreffen (E11, E21)."@de .
+        "E.g. supply contract, price lists, invoices of a timber merchant who delivers monthly, a regular subcontractor: only material and outsourced work. Software and online subscriptions belong to Communication & Media. Single purchases without a lasting relationship are not covered here. Utilities, rent and insurance belong to the thing they concern (E21)."@en ,
+        "Z. B. Liefervertrag, Preislisten, Rechnungen eines Holzhandels, der monatlich liefert, eines festen Subunternehmers: nur Material und Fremdleistungen. Software- und Online-Abos gehören zu Kommunikation & Medien. Einzelkäufe ohne laufende Beziehung gehören nicht hierher. Versorgung, Miete und Versicherungen gehören zu dem Ding, das sie betreffen (E21)."@de .
 
 biz:business-equipment
     a skos:Concept ;

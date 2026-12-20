@@ -10,7 +10,11 @@
 # Ontologie der zweiten Schicht (E9): Dinge im Leben, an denen Belege (Nachweise) hängen.
 # Nur Klassen und Eigenschaften, keine Instanzen (E10); Organisationen, Verträge und Fahrzeuge
 # legt ein Ablagesystem an. Verknüpfung mit RiC-O, PROV-O und DCTERMS: alignment.ttl (E30).
+# Die Ontologie beschreibt, was ein Beleg ist und woran er hängt, nicht wo er liegt: Ordner, Pfad und
+# Aufstellung regelt ein eigenes Vokabular (Platzierungsregeln, E39).
 # Nicht enthalten: SHACL für Instanzdaten, Pflichten und Termine, die aus Akteursmerkmalen folgen (E36).
+# Vermerk: ont:actorCategory und das Vokabular actor-category ziehen in einen eigenen Teil für Akteure,
+# spätestens bevor ein System produktiv Akteure schreibt oder records 1.0 wird (E40).
 # Stand: Entwurf.
 
 rec:ontology
@@ -22,7 +26,7 @@ rec:ontology
     dcterms:title "Records Ontology"@en , "Ontologie der Ablage"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionInfo "0.3.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
 
 
@@ -40,16 +44,16 @@ ont:LegalEntity
     rdfs:subClassOf ont:Actor ;
     rdfs:label "Legal entity"@en , "Rechtsträger"@de ;
     rdfs:comment
-        "Natural person, legal person or legally capable partnership. Top filing level (E14, E32): each legal person and each legally capable partnership is a top-level folder of its own; a natural person is filed under its household (ont:memberOfHousehold). Subclass of actor because one's own company can be a counterparty (E18, E27)."@en ,
-        "Natürliche Person, juristische Person oder rechtsfähige Personengesellschaft. Oberste Ablageebene (E14, E32): Jede juristische Person und jede rechtsfähige Personengesellschaft ist ein eigener Stamm; eine natürliche Person liegt unter ihrem Haushalt (ont:memberOfHousehold). Unterklasse von Akteur, weil auch die eigene GmbH Gegenpartei sein kann (E18, E27)."@de .
+        "Natural person, legal person or legally capable partnership. Each legal person and each legally capable partnership is a stem of its own; the stem of a natural person is its household (ont:memberOfHousehold; E14, E32, E39). Subclass of actor because one's own company can be a counterparty (E18, E27)."@en ,
+        "Natürliche Person, juristische Person oder rechtsfähige Personengesellschaft. Jede juristische Person und jede rechtsfähige Personengesellschaft ist ein eigener Stamm; der Stamm einer natürlichen Person ist ihr Haushalt (ont:memberOfHousehold; E14, E32, E39). Unterklasse von Akteur, weil auch die eigene GmbH Gegenpartei sein kann (E18, E27)."@de .
 
 ont:Household
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
     rdfs:subClassOf ont:Actor ;
     rdfs:label "Household"@en , "Haushalt"@de ;
     rdfs:comment
-        "The natural persons who live and keep house together; also a single person. Top-level folder of its members, so that joint contracts (household contents insurance of an unmarried couple, a flat-share lease) have one place (E14, E20, E32). An actor, but not a legal entity: it is never party to a relationship, its members are."@en ,
-        "Die natürlichen Personen, die zusammen wohnen und wirtschaften; auch eine einzelne Person. Stamm seiner Mitglieder, damit gemeinsame Verträge (Hausratversicherung eines unverheirateten Paars, WG-Mietvertrag) einen Ort haben (E14, E20, E32). Ein Akteur, aber kein Rechtsträger: Partei eines Verhältnisses sind nie der Haushalt, sondern seine Mitglieder."@de .
+        "The natural persons who live and keep house together; also a single person. Stem of its members: it holds one copy of the records of joint contracts (household contents insurance of an unmarried couple, a flat-share lease), not one per member (E14, E20, E32, E39). An actor, but not a legal entity: it is never party to a relationship, its members are."@en ,
+        "Die natürlichen Personen, die zusammen wohnen und wirtschaften; auch eine einzelne Person. Stamm seiner Mitglieder: Er hält von den Belegen gemeinsamer Verträge (Hausratversicherung eines unverheirateten Paars, WG-Mietvertrag) ein Exemplar, nicht eines je Mitglied (E14, E20, E32, E39). Ein Akteur, aber kein Rechtsträger: Partei eines Verhältnisses sind nie der Haushalt, sondern seine Mitglieder."@de .
 
 ont:Item
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
@@ -62,8 +66,8 @@ ont:Relationship
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "Relationship"@en , "Verhältnis"@de ;
     rdfs:comment
-        "A legal relationship, such as a contract, membership, statutory relationship, administrative act or unilateral declaration (E21). May sit under another relationship."@en ,
-        "Ein Rechtsverhältnis, etwa Vertrag, Mitgliedschaft, gesetzliches Verhältnis, Verwaltungsakt oder einseitige Erklärung (E21). Kann unter einem anderen Verhältnis liegen."@de .
+        "A legal relationship, such as a contract, membership, statutory relationship, administrative act or unilateral declaration (E21). May be subordinate to another relationship."@en ,
+        "Ein Rechtsverhältnis, etwa Vertrag, Mitgliedschaft, gesetzliches Verhältnis, Verwaltungsakt oder einseitige Erklärung (E21). Kann einem anderen Verhältnis untergeordnet sein."@de .
 
 ont:DatedEvent
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
@@ -107,15 +111,15 @@ ont:Record
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "Record"@en , "Beleg"@de ;
     rdfs:comment
-        "Evidence of something, independent of the medium (PDF, mail, scan; E7). Has exactly one filing location, derived from the item, relationship or proceeding it hangs on (E11, E15)."@en ,
-        "Nachweis für etwas, unabhängig vom Medium (PDF, Mail, Scan; E7). Hat genau einen Ablageort, abgeleitet von dem Ding, Verhältnis oder Vorgang, an dem er hängt (E11, E15)."@de .
+        "Evidence of something, independent of the medium (PDF, mail, scan; E7). One record per copy that exists in reality: a stem holds its own copy; every further place where it turns up is a reference, not a copy (ont:attachedTo, ont:refersTo; E15, E18, E39). Where it is placed is not part of this ontology (E39)."@en ,
+        "Nachweis für etwas, unabhängig vom Medium (PDF, Mail, Scan; E7). Ein Beleg je Exemplar in der Wirklichkeit: Ein Stamm hält sein eigenes Exemplar; jeder weitere Fundort ist ein Verweis, keine Kopie (ont:attachedTo, ont:refersTo; E15, E18, E39). Wo er abgelegt wird, regelt diese Ontologie nicht (E39)."@de .
 
 ont:UsageAssignment
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "Usage assignment"@en , "Verwendungszuordnung"@de ;
     rdfs:comment
-        "Assigns a usage with share and period to an item, relationship or record (E13, E19). When the usage changes, a new assignment is added; the folder stays (E24)."@en ,
-        "Ordnet einem Gegenstand, Verhältnis oder Beleg eine Verwendung mit Anteil und Zeitraum zu (E13, E19). Ändert sich die Verwendung, kommt eine neue Zuordnung hinzu; der Ordner bleibt (E24)."@de .
+        "Assigns a usage with share and period to an item, relationship or record (E13, E19). When the usage changes, a new assignment is added; area and kind of the item stay (E24)."@en ,
+        "Ordnet einem Gegenstand, Verhältnis oder Beleg eine Verwendung mit Anteil und Zeitraum zu (E13, E19). Ändert sich die Verwendung, kommt eine neue Zuordnung hinzu; Bereich und Art des Dings bleiben (E24)."@de .
 
 ont:TraitAssignment
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
@@ -153,8 +157,8 @@ ont:ItemKind
     rdfs:subClassOf skos:Concept ;
     rdfs:label "Item kind"@en , "Gegenstandsart"@de ;
     rdfs:comment
-        "Kind of item (vehicle, real estate). States whether it forms its own folder, in which area it lies and which feature names it (E23). A SKOS concept."@en ,
-        "Art eines Gegenstands (Fahrzeug, Immobilie). Sagt, ob sie einen eigenen Ordner bildet, in welchem Bereich er liegt und welches Merkmal ihn benennt (E23). Ein SKOS-Konzept."@de .
+        "Kind of item (vehicle, real estate). States its area (ont:area, E24). A SKOS concept."@en ,
+        "Art eines Gegenstands (Fahrzeug, Immobilie). Nennt ihren Bereich (ont:area, E24). Ein SKOS-Konzept."@de .
 
 ont:RelationshipKind
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
@@ -169,8 +173,8 @@ ont:ProceedingKind
     rdfs:subClassOf skos:Concept ;
     rdfs:label "Proceeding kind"@en , "Vorgangsart"@de ;
     rdfs:comment
-        "Kind of proceeding (insurance claim, tax assessment). States where it lies (ont:appliesToRelationship or ont:appliesTo) and which feature names it (ont:folderNameFeature, E35). A SKOS concept."@en ,
-        "Art eines Vorgangs (Schadensfall, Veranlagung). Sagt, wo er liegt (ont:appliesToRelationship oder ont:appliesTo) und welches Merkmal ihn benennt (ont:folderNameFeature, E35). Ein SKOS-Konzept."@de .
+        "Kind of proceeding (insurance claim, tax assessment). States the relationship kind or item kind it belongs to (ont:appliesToRelationship or ont:appliesTo, E35). A SKOS concept."@en ,
+        "Art eines Vorgangs (Schadensfall, Veranlagung). Nennt die Verhältnis- oder Gegenstandsart, zu der er gehört (ont:appliesToRelationship oder ont:appliesTo, E35). Ein SKOS-Konzept."@de .
 
 ont:TermKind
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
@@ -228,8 +232,8 @@ ont:party
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "party"@en , "Partei"@de ;
     rdfs:comment
-        "Legal entity taking part in the relationship. Its top-level folder is the party itself, for a natural person its household (E32); two top-level folders are possible (E18, E20)."@en ,
-        "Rechtsträger, der am Verhältnis beteiligt ist. Sein Stamm ist er selbst, bei einer natürlichen Person ihr Haushalt (E32); auch zwei Stämme sind möglich (E18, E20)."@de ;
+        "Legal entity taking part in the relationship. Its stem is the party itself, for a natural person its household (E32); if the parties belong to two stems, each holds its own copy (E18, E20)."@en ,
+        "Rechtsträger, der am Verhältnis beteiligt ist. Sein Stamm ist er selbst, bei einer natürlichen Person ihr Haushalt (E32); gehören die Parteien zu zwei Stämmen, hält jeder sein eigenes Exemplar (E18, E20)."@de ;
     rdfs:domain ont:Relationship ;
     rdfs:range ont:LegalEntity .
 
@@ -237,7 +241,7 @@ ont:memberOfHousehold
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "member of household"@en , "gehört zum Haushalt"@de ;
     rdfs:comment
-        "Household the natural person belongs to; it is the person's top-level folder (E14, E32). Only for natural persons. Without a period: who moved out when is not yet recorded."@en ,
+        "Household the natural person belongs to; it is the person's stem (E14, E32). Only for natural persons. Without a period: who moved out when is not yet recorded."@en ,
         "Haushalt, zu dem die natürliche Person gehört; er ist ihr Stamm (E14, E32). Nur für natürliche Personen. Ohne Zeitraum: wer wann ausgezogen ist, wird noch nicht erfasst."@de ;
     rdfs:domain ont:LegalEntity ;
     rdfs:range ont:Household .
@@ -273,8 +277,8 @@ ont:ownedBy
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "owned by"@en , "gehört"@de ;
     rdfs:comment
-        "Legal entity owning the item. Ownership determines neither area nor folder; it determines the top-level folder only if there is no purchase, lease or rental contract (E24)."@en ,
-        "Rechtsträger, dem der Gegenstand gehört. Eigentum bestimmt weder Bereich noch Ordner; den Stamm nur, wenn es keinen Kauf-, Leasing- oder Mietvertrag gibt (E24)."@de ;
+        "Legal entity owning the item. Ownership does not determine the area; it determines the stem only if there is no purchase, lease or rental contract (E24)."@en ,
+        "Rechtsträger, dem der Gegenstand gehört. Eigentum bestimmt nicht den Bereich; den Stamm nur, wenn es keinen Kauf-, Leasing- oder Mietvertrag gibt (E24)."@de ;
     rdfs:domain ont:Item ;
     rdfs:range ont:LegalEntity .
 
@@ -289,7 +293,7 @@ ont:concernsItem
 
 ont:subordinateTo
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
-    rdfs:label "subordinate to"@en , "liegt unter"@de ;
+    rdfs:label "subordinate to"@en , "untergeordnet"@de ;
     rdfs:comment
         "Superior relationship (project under a framework contract)."@en ,
         "Übergeordnetes Verhältnis (Projekt unter Rahmenvertrag)."@de ;
@@ -307,10 +311,10 @@ ont:term
 
 ont:attachedTo
     a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:isDefinedBy rec:ontology ;
-    rdfs:label "attached to"@en , "liegt bei"@de ;
+    rdfs:label "attached to"@en , "hängt an"@de ;
     rdfs:comment
-        "The thing the record is filed at; the filing location follows from it. At most one per record (E11, E15)."@en ,
-        "Das Ding, bei dem der Beleg liegt; daraus folgt der Ablageort. Höchstens eines je Beleg (E11, E15)."@de ;
+        "The thing the record belongs to: the relationship it establishes or fulfils, otherwise the item or proceeding. At most one per record; every other thing it concerns is a reference (ont:refersTo, E15). Placement rules may derive a place from it (E39)."@en ,
+        "Das Ding, zu dem der Beleg gehört: das Verhältnis, das er begründet oder erfüllt, sonst der Gegenstand oder Vorgang. Höchstens eines je Beleg; jedes weitere Ding, das er betrifft, ist ein Verweis (ont:refersTo, E15). Platzierungsregeln dürfen daraus einen Ort ableiten (E39)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range [ a owl:Class ; owl:unionOf ( ont:Item ont:Relationship ont:Proceeding ) ] .
 
@@ -318,8 +322,8 @@ ont:refersTo
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "refers to"@en , "verweist auf"@de ;
     rdfs:comment
-        "The record concerns a thing but is not filed there. A reference only, not a filing location (E15)."@en ,
-        "Der Beleg betrifft ein Ding, liegt aber nicht dort. Nur ein Verweis, kein Ablageort (E15)."@de ;
+        "The record concerns a thing but does not belong to it (ont:attachedTo). A reference, not a copy (E15, E39)."@en ,
+        "Der Beleg betrifft ein Ding, gehört aber nicht dazu (ont:attachedTo). Ein Verweis, keine Kopie (E15, E39)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range [ a owl:Class ; owl:unionOf ( ont:Item ont:Relationship ont:Proceeding ont:DatedEvent ) ] .
 
@@ -372,8 +376,8 @@ ont:sender
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "sender"@en , "Absender"@de ;
     rdfs:comment
-        "Who sent the record. Not the counterparty: if a broker writes about the car insurance, the insurer remains counterparty (E27)."@en ,
-        "Wer den Beleg geschickt hat. Nicht die Gegenpartei: Schreibt ein Makler zur Kfz-Versicherung, bleibt der Versicherer Gegenpartei (E27)."@de ;
+        "Who sent the record. Not the counterparty: if a broker writes about the car insurance, the insurer remains counterparty (E27). A role of the record, not of its carrier: for a forwarded attachment it is the issuer, not the person forwarding; the sender of a mail as carrier belongs to the system that holds the mail (E40)."@en ,
+        "Wer den Beleg geschickt hat. Nicht die Gegenpartei: Schreibt ein Makler zur Kfz-Versicherung, bleibt der Versicherer Gegenpartei (E27). Eine Rolle am Beleg, nicht am Träger: Bei einem weitergeleiteten Anhang ist es der Aussteller, nicht der Weiterleitende; den Absender einer Mail als Träger führt das System, das die Mail hält (E40)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range ont:Actor .
 
@@ -408,8 +412,8 @@ ont:attachmentOf
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "attachment of"@en , "Anlage zu"@de ;
     rdfs:comment
-        "The record is an attachment of another; it stays at its own location (E15)."@en ,
-        "Der Beleg ist Anlage eines anderen; er bleibt an seinem eigenen Ort (E15)."@de ;
+        "The record is an attachment of another; it keeps its own ont:attachedTo (E15)."@en ,
+        "Der Beleg ist Anlage eines anderen; er behält sein eigenes ont:attachedTo (E15)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range ont:Record .
 
@@ -417,8 +421,8 @@ ont:copyOf
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "copy of"@en , "Exemplar von"@de ;
     rdfs:comment
-        "The record is the copy held by a second top-level folder for the same content (E18)."@en ,
-        "Der Beleg ist das Exemplar eines zweiten Stamms zu demselben Inhalt (E18)."@de ;
+        "The record is the copy held by another stem for the same content: each party has its own paper (E18)."@en ,
+        "Der Beleg ist das Exemplar eines anderen Stamms zu demselben Inhalt: Jede Partei hat ihr eigenes Papier (E18)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range ont:Record .
 
@@ -427,7 +431,7 @@ ont:hasUsage
     rdfs:label "has usage"@en , "hat Verwendung"@de ;
     rdfs:comment
         "Usage assignment of an item, relationship or record. Without its own assignment a record inherits that of the relationship it is attached to (ont:attachedTo); a relationship without one inherits that of its item (ont:concernsItem). Prose only, not evaluated by the build (E13, E14)."@en ,
-        "Verwendungszuordnung eines Gegenstands, Verhältnisses oder Belegs. Ohne eigene Zuordnung erbt der Beleg die des Verhältnisses, an dem er liegt (ont:attachedTo); ein Verhältnis ohne eigene erbt die seines Gegenstands (ont:concernsItem). Nur Beschreibung, der Build wertet es nicht aus (E13, E14)."@de ;
+        "Verwendungszuordnung eines Gegenstands, Verhältnisses oder Belegs. Ohne eigene Zuordnung erbt der Beleg die des Verhältnisses, an dem er hängt (ont:attachedTo); ein Verhältnis ohne eigene erbt die seines Gegenstands (ont:concernsItem). Nur Beschreibung, der Build wertet es nicht aus (E13, E14)."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:Item ont:Relationship ont:Record ) ] ;
     rdfs:range ont:UsageAssignment .
 
@@ -462,8 +466,8 @@ ont:actorCategory
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "actor category"@en , "Akteurskategorie"@de ;
     rdfs:comment
-        "The kind of organisation the actor is (concept of the actor category vocabulary). An actor may carry several (E36)."@en ,
-        "Die Art der Organisation, die der Akteur ist (Konzept aus dem Vokabular Akteurskategorie). Ein Akteur darf mehrere tragen (E36)."@de ;
+        "The kind of organisation the actor is (concept of the actor category vocabulary). An actor may carry several (E36). Moves, with the actor category vocabulary, to a part of its own for actors, at the latest before a system writes actors productively or records becomes 1.0 (E40)."@en ,
+        "Die Art der Organisation, die der Akteur ist (Konzept aus dem Vokabular Akteurskategorie). Ein Akteur darf mehrere tragen (E36). Zieht mit dem Vokabular Akteurskategorie in einen eigenen Teil für Akteure, spätestens bevor ein System produktiv Akteure schreibt oder records 1.0 wird (E40)."@de ;
     rdfs:domain ont:Actor ;
     rdfs:range skos:Concept .
 
@@ -480,8 +484,8 @@ ont:retentionCategory
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "retention category"@en , "Aufbewahrungskategorie"@de ;
     rdfs:comment
-        "The retention categories of this record (one or more; the latest end applies, independent of the filing location, E6, E11), taken over from the suggestion of its document type, relationship kind or performance kind and changeable on the record. For a statutory category the duty depends on the usage (E13, E29)."@en ,
-        "Die Aufbewahrungskategorien dieses Belegs (eine oder mehrere; das späteste Fristende gilt, unabhängig vom Ablageort, E6, E11), übernommen aus dem Vorschlag seines Dokumenttyps, seiner Verhältnis- oder Leistungsart und am Beleg änderbar. Bei einer gesetzlichen Kategorie hängt die Pflicht von der Verwendung ab (E13, E29)."@de ;
+        "The retention categories of this record (one or more; the latest end applies, independent of where the record is placed, E6), taken over from the suggestion of its document type, relationship kind or performance kind and changeable on the record. For a statutory category the duty depends on the usage (E13, E29)."@en ,
+        "Die Aufbewahrungskategorien dieses Belegs (eine oder mehrere; das späteste Fristende gilt, unabhängig davon, wo der Beleg liegt, E6), übernommen aus dem Vorschlag seines Dokumenttyps, seiner Verhältnis- oder Leistungsart und am Beleg änderbar. Bei einer gesetzlichen Kategorie hängt die Pflicht von der Verwendung ab (E13, E29)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range ont:RetentionCategory .
 
@@ -494,21 +498,12 @@ ont:suggestedRetentionCategory
     rdfs:domain skos:Concept ;
     rdfs:range ont:RetentionCategory .
 
-ont:wikidata
+ont:area
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
-    rdfs:label "Wikidata entity"@en , "Wikidata-Entität"@de ;
+    rdfs:label "area"@en , "Bereich"@de ;
     rdfs:comment
-        "External identifier of the actor: IRI of the Wikidata entity (CC0). Lets an agent recognise “Allianz” and “Allianz SE” as the same insurer (E28)."@en ,
-        "Externe Kennung des Akteurs: IRI der Wikidata-Entität (CC0). Erlaubt, „Allianz“ und „Allianz SE“ als denselben Versicherer zu erkennen (E28)."@de ;
-    rdfs:domain ont:Actor ;
-    rdfs:range rdfs:Resource .
-
-ont:folderArea
-    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
-    rdfs:label "folder area"@en , "Bereich des Ordners"@de ;
-    rdfs:comment
-        "Area in which the folder of this kind lies, or for a kind without own folder the records themselves; follows from the kind of thing, never from ownership or usage (E23, E24). A relationship kind states this only if it has no item kind (ont:appliesTo)."@en ,
-        "Bereich, in dem der Ordner dieser Art liegt, bei einer Art ohne eigenen Ordner die Belege selbst; folgt aus der Art des Dings, nie aus Eigentum oder Verwendung (E23, E24). Eine Verhältnisart nennt ihn nur, wenn sie keine Gegenstandsart hat (ont:appliesTo)."@de ;
+        "Area of life or function a thing of this kind belongs to (a top concept of a module); follows from the kind of thing, never from ownership or usage (E24). A relationship kind states it only if it belongs to no item kind (ont:appliesTo); otherwise the area of the item kind applies. Placement rules may use it as a level (E39)."@en ,
+        "Lebensbereich bzw. Funktion, zu der ein Ding dieser Art gehört (ein Top-Konzept eines Moduls); folgt aus der Art des Dings, nie aus Eigentum oder Verwendung (E24). Eine Verhältnisart nennt ihn nur, wenn sie zu keiner Gegenstandsart gehört (ont:appliesTo); sonst gilt der Bereich der Gegenstandsart. Platzierungsregeln dürfen ihn als Ebene nutzen (E39)."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ItemKind ont:RelationshipKind ) ] ;
     rdfs:range skos:Concept .
 
@@ -525,8 +520,8 @@ ont:appliesTo
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "applies to"@en , "gilt für"@de ;
     rdfs:comment
-        "Item kind to which the term kind, relationship kind or proceeding kind attaches (vehicle inspection, car insurance on a vehicle, vehicle incident). Applies along skos:broader downwards: to the item kind and its narrower kinds. A relationship kind with its own folder states either this or ont:folderArea (E15). A policy over several items lies at the item it is about; if there is no such item, state the area instead (like liability insurance)."@en ,
-        "Gegenstandsart, an der die Terminart, Verhältnisart oder Vorgangsart hängt (Hauptuntersuchung, Kfz-Versicherung am Fahrzeug, Fahrzeugvorfall). Gilt entlang skos:broader abwärts: für die Gegenstandsart und ihre engeren Arten. Eine Verhältnisart mit eigenem Ordner nennt entweder diese Eigenschaft oder ont:folderArea (E15). Eine Police über mehrere Gegenstände liegt bei dem Gegenstand, um den es ihr geht; gibt es keinen, steht stattdessen der Bereich (wie bei der Haftpflicht)."@de ;
+        "Item kind to which the term kind, relationship kind or proceeding kind attaches (vehicle inspection, car insurance on a vehicle, vehicle incident). Applies along skos:broader downwards: to the item kind and its narrower kinds. A relationship kind states either this or ont:area (E15). A policy over several items belongs to the item it is about; if there is no such item, state the area instead (like liability insurance)."@en ,
+        "Gegenstandsart, an der die Terminart, Verhältnisart oder Vorgangsart hängt (Hauptuntersuchung, Kfz-Versicherung am Fahrzeug, Fahrzeugvorfall). Gilt entlang skos:broader abwärts: für die Gegenstandsart und ihre engeren Arten. Eine Verhältnisart nennt entweder diese Eigenschaft oder ont:area (E15). Eine Police über mehrere Gegenstände gehört zu dem Gegenstand, um den es ihr geht; gibt es keinen, steht stattdessen der Bereich (wie bei der Haftpflicht)."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:TermKind ont:RelationshipKind ont:ProceedingKind ) ] ;
     rdfs:range ont:ItemKind .
 
@@ -534,8 +529,8 @@ ont:appliesToRelationship
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "applies to relationship"@en , "gilt für Verhältnisart"@de ;
     rdfs:comment
-        "Relationship kind below which a proceeding kind or term kind lies (service charge statement below tenancy, income tax return below income tax). A kind states either this or ont:appliesTo, never both. Several values are allowed; each target has its own folder. Applies along skos:broader downwards. Which concrete relationship a proceeding hangs on is instance data and not yet modelled (E35)."@en ,
-        "Verhältnisart, unter der eine Vorgangsart oder Terminart liegt (Nebenkostenabrechnung unter Mietverhältnis, Einkommensteuererklärung unter Einkommensteuer). Eine Art nennt entweder diese Eigenschaft oder ont:appliesTo, nie beide. Mehrere Werte sind erlaubt; jedes Ziel hat einen eigenen Ordner. Gilt entlang skos:broader abwärts. Welches konkrete Verhältnis ein Vorgang trägt, ist Instanzdatum und noch nicht modelliert (E35)."@de ;
+        "Relationship kind to which a proceeding kind or term kind belongs (service charge statement to tenancy, income tax return to income tax). A kind states either this or ont:appliesTo, never both. Several values are allowed. Applies along skos:broader downwards. Which concrete relationship a proceeding hangs on is instance data and not yet modelled (E35)."@en ,
+        "Verhältnisart, zu der eine Vorgangsart oder Terminart gehört (Nebenkostenabrechnung zum Mietverhältnis, Einkommensteuererklärung zur Einkommensteuer). Eine Art nennt entweder diese Eigenschaft oder ont:appliesTo, nie beide. Mehrere Werte sind erlaubt. Gilt entlang skos:broader abwärts. Welches konkrete Verhältnis ein Vorgang trägt, ist Instanzdatum und noch nicht modelliert (E35)."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ProceedingKind ont:TermKind ) ] ;
     rdfs:range ont:RelationshipKind .
 
@@ -556,24 +551,6 @@ ont:startEvent
         "Ereignis, mit dem die Dauer beginnt (E25); Konzept aus dem Vokabular Startereignis. Bei einer Leistungsart mit Zyklus und Dauer ist es das Startereignis der Frist."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:TermKind ont:RetentionCategory ) ] ;
     rdfs:range skos:Concept .
-
-ont:hasOwnFolder
-    a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
-    rdfs:label "has own folder"@en , "hat eigenen Ordner"@de ;
-    rdfs:comment
-        "Whether a thing of this kind forms its own folder. Otherwise its records lie in the folder of the item (ont:appliesTo), directly in the area (ont:folderArea) or, without either, in the receipt stack (E17, E23)."@en ,
-        "Ob ein Ding dieser Art einen eigenen Ordner bildet. Sonst liegen seine Belege im Ordner des Gegenstands (ont:appliesTo), direkt im Bereich (ont:folderArea) oder, ohne beides, im Belegstapel (E17, E23)."@de ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ItemKind ont:RelationshipKind ) ] ;
-    rdfs:range xsd:boolean .
-
-ont:folderNameFeature
-    a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
-    rdfs:label "naming feature"@en , "benennendes Merkmal"@de ;
-    rdfs:comment
-        "Which feature of the record names the folder (make and model for a vehicle, accounting year for a service charge statement). If it is missing there is no substitute name (E23)."@en ,
-        "Welches Merkmal aus dem Beleg den Ordner benennt (beim Fahrzeug Marke und Modell, bei der Nebenkostenabrechnung das Abrechnungsjahr). Fehlt es, gibt es keinen Ersatznamen (E23)."@de ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ItemKind ont:RelationshipKind ont:ProceedingKind ) ] ;
-    rdfs:range rdf:langString .
 
 ont:duration
     a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
@@ -664,12 +641,3 @@ ont:documentDate
         "Ausstellungsdatum auf dem Beleg; fehlt es, gibt es keinen Ersatzwert (E12)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range xsd:date .
-
-ont:lei
-    a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
-    rdfs:label "LEI"@en , "LEI"@de ;
-    rdfs:comment
-        "Legal Entity Identifier (20 characters), optional alternative to Wikidata (E28)."@en ,
-        "Legal Entity Identifier (20 Zeichen), wahlweise statt Wikidata (E28)."@de ;
-    rdfs:domain ont:Actor ;
-    rdfs:range xsd:string .

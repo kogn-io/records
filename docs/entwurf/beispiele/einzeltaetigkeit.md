@@ -20,26 +20,22 @@ Die Tätigkeiten sind Verhältnisse der Art Selbstständige Tätigkeit, keine ne
 zur Regelbesteuerung ist eine zweite Zuordnung mit „gilt ab“ 2027-01-01; die erste behält ihr „gilt bis“
 2026-12-31. Die Prüfregeln verlangen, dass sich beide am selben Träger nicht überlappen.
 
-## Abgeleitete Ordner
+## Woran die Belege hängen
 
-```
-Haushalt Mustermann (Erika)
-├── Arbeit & Einkommen
-│   ├── Keramikshop            (Gewerbeanmeldung, Fragebogen zur steuerlichen Erfassung)
-│   └── Töpferkurse            (Anmeldung der freiberuflichen Tätigkeit; im Beispiel kein Beleg)
-├── Kunden
-│   └── Töpferschule Musterstadt GmbH   (Kursvertrag; betriebliche Verwendung für die Töpferkurse)
-└── Steuern
-    ├── Umsatzsteuer           (Verzichtserklärung zum Wechsel)
-    └── Gewerbesteuer: Stadt Musterstadt   (Messbescheid)
-```
+- Haushalt Mustermann (Erika)
+  - Verhältnis „Keramikshop“ (Bereich Arbeit & Einkommen): Gewerbeanmeldung, Fragebogen zur steuerlichen Erfassung
+  - Verhältnis „Töpferkurse“ (Bereich Arbeit & Einkommen): Anmeldung der freiberuflichen Tätigkeit; im Beispiel kein Beleg
+  - Kundenbeziehung „Töpferschule Musterstadt GmbH“ (Bereich Kunden): Kursvertrag; betriebliche Verwendung für die Töpferkurse
+  - Verhältnis „Umsatzsteuer“ (Bereich Steuern): Verzichtserklärung zum Wechsel
+  - Verhältnis „Gewerbesteuer: Stadt Musterstadt“ (Bereich Steuern): Messbescheid
 
-- Der Fragebogen zur steuerlichen Erfassung liegt bei der Tätigkeit, begründet aber den Kleinunternehmerstatus
-  der Person: Liegen und Begründen sind getrennt.
+- Der Fragebogen zur steuerlichen Erfassung hängt an der Tätigkeit, begründet aber den Kleinunternehmerstatus
+  der Person: Anhängen und Begründen sind getrennt.
 - Die Verzichtserklärung vom 2026-11-20 (§ 19 Abs. 3 UStG) begründet die Regelbesteuerung und beendet den
-  Kleinunternehmerstatus; sie liegt bei der Umsatzsteuer, die es nur einmal gibt.
-- Der Gewerbesteuer-Messbescheid liegt bei der Gewerbesteuer und verweist auf den Keramikshop
+  Kleinunternehmerstatus; sie hängt an der Umsatzsteuer, die es nur einmal gibt.
+- Der Gewerbesteuer-Messbescheid hängt an der Gewerbesteuer und verweist auf den Keramikshop
   (`ont:refersTo`); die Töpferkurse sind freiberuflich und tragen keine Gewerbesteuer.
+- Wie daraus ein Ablageort wird, regelt künftig das Vokabular placement, nicht records.
 
 ## Was das Vokabular nicht tut
 

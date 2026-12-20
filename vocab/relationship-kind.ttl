@@ -13,9 +13,8 @@
 @prefix rk:      <https://w3id.org/kognio/records/relationship-kind/> .
 
 # Vokabular "Verhältnisart" (E9, E21, E31): gegliedert nach Gegenstand, Rechtsgrund als Merkmal.
-# Eine Verhältnisart mit eigenem Ordner liegt bei einer Gegenstandsart (ont:appliesTo) oder in einem
-# Bereich (ont:folderArea), eine ohne eigenen Ordner legt ihre Belege dort direkt ab (E23).
-# Eine Versicherung liegt bei dem Ding, das sie absichert (E21). Die Abschnitte folgen den Bereichen;
+# Eine Verhältnisart gehört zu einer Gegenstandsart (ont:appliesTo) oder zu einem Bereich (ont:area).
+# Eine Versicherung gehört zu dem Ding, das sie absichert (E21). Die Abschnitte folgen den Bereichen;
 # die Arten der Einzeltätigkeit (Geschäft-Kern und Erweiterung Einzeltätigkeit, E34) stehen am Ende;
 # zu welchem Modul eine Art gehört, sagt sie selbst (ont:module, E35).
 # Stand: Entwurf für den Feldversuch.
@@ -29,7 +28,7 @@ rec:relationship-kind
     dcterms:title "Relationship Kind"@en , "Verhältnisart"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-18"^^xsd:date ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionInfo "0.3.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
         rk:childcare , rk:child-benefit , rk:parental-allowance , rk:maintenance , rk:partnership-agreement ,
@@ -64,8 +63,7 @@ rk:childcare
         "Ein Vertrag über die Betreuung eines Kindes in einer Kita oder Tagespflege."@de ;
     skos:scopeNote "E.g. childcare contract, fee notice, confirmation of a place. Not: school (Schooling)."@en ,
         "Z. B. Betreuungsvertrag, Gebührenbescheid, Platzzusage. Nicht: Schule (Schulverhältnis)."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:family ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Einrichtung"@de , "facility"@en .
+    ont:ground lg:contract ; ont:area prv:family .
 
 rk:child-benefit
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -75,8 +73,7 @@ rk:child-benefit
         "Der Anspruch auf Kindergeld für ein Kind, festgesetzt durch Bescheid."@de ;
     skos:scopeNote "E.g. notice of award, change notification, school certificate sent to the family benefits office."@en ,
         "Z. B. Bewilligungsbescheid, Änderungsmitteilung, an die Familienkasse geschickte Schulbescheinigung."@de ;
-    ont:ground lg:administrative-act ; ont:folderArea prv:family ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Name des Kindes"@de , "name of the child"@en .
+    ont:ground lg:administrative-act ; ont:area prv:family .
 
 rk:parental-allowance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -86,8 +83,7 @@ rk:parental-allowance
         "Der Anspruch auf Elterngeld nach der Geburt eines Kindes, festgesetzt durch Bescheid."@de ;
     skos:scopeNote "E.g. application, notice, proof of income."@en ,
         "Z. B. Antrag, Bescheid, Einkommensnachweis."@de ;
-    ont:ground lg:administrative-act ; ont:folderArea prv:family ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Name des Kindes"@de , "name of the child"@en .
+    ont:ground lg:administrative-act ; ont:area prv:family .
 
 rk:maintenance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -97,8 +93,7 @@ rk:maintenance
         "Die gesetzliche Pflicht, einem Kind oder (früheren) Partner Unterhalt zu zahlen."@de ;
     skos:scopeNote "E.g. maintenance order, youth welfare office deed, proof of payment. Applies to payer and recipient alike."@en ,
         "Z. B. Unterhaltstitel, Jugendamtsurkunde, Zahlungsnachweise. Gilt für Zahlende wie Empfangende."@de ;
-    ont:ground lg:statute ; ont:folderArea prv:family ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Name der berechtigten Person"@de , "name of the entitled person"@en .
+    ont:ground lg:statute ; ont:area prv:family .
 
 rk:partnership-agreement
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -106,9 +101,9 @@ rk:partnership-agreement
     skos:prefLabel "Marital or partnership agreement"@en , "Ehe- oder Partnerschaftsvertrag"@de ;
     skos:definition "A contract that governs property and maintenance between partners."@en ,
         "Ein Vertrag, der Vermögen und Unterhalt zwischen Partnern regelt."@de ;
-    skos:scopeNote "E.g. prenuptial agreement, cohabitation agreement, separation agreement. No folder of its own; the records lie directly in Family & Relationships and are suggested for permanent retention."@en ,
-        "Z. B. Ehevertrag, Partnerschaftsvertrag, Trennungsvereinbarung. Kein eigener Ordner; die Belege liegen direkt unter Familie & Beziehungen und werden zur dauerhaften Aufbewahrung vorgeschlagen."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:family ; ont:hasOwnFolder false ;
+    skos:scopeNote "E.g. prenuptial agreement, cohabitation agreement, separation agreement. Area Family & Relationships; the records are suggested for permanent retention."@en ,
+        "Z. B. Ehevertrag, Partnerschaftsvertrag, Trennungsvereinbarung. Bereich Familie & Beziehungen; die Belege werden zur dauerhaften Aufbewahrung vorgeschlagen."@de ;
+    ont:ground lg:contract ; ont:area prv:family ;
     ont:suggestedRetentionCategory rc:permanent .
 
 
@@ -120,10 +115,9 @@ rk:tenancy
     skos:prefLabel "Tenancy"@en , "Mietverhältnis"@de ;
     skos:definition "A residential lease of real estate, as tenant or as landlord."@en ,
         "Ein Mietvertrag über Wohnraum, als Mieter oder als Vermieter."@de ;
-    skos:scopeNote "E.g. tenancy agreement, handover protocol, rent increase, deposit. Lies at the property (E24). Not: rooms rented for the business (Commercial tenancy)."@en ,
-        "Z. B. Mietvertrag, Übergabeprotokoll, Mieterhöhung, Kautionsnachweis. Liegt an der Immobilie (E24). Nicht: für die Geschäftstätigkeit gemietete Räume (Gewerbemietverhältnis)."@de ;
-    ont:ground lg:contract ; ont:appliesTo ik:property ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Vermieter, als Vermieterin der Mieter"@de , "landlord, or the tenant when letting"@en .
+    skos:scopeNote "E.g. tenancy agreement, handover protocol, rent increase, deposit. Belongs to the property (E24). Not: rooms rented for the business (Commercial tenancy)."@en ,
+        "Z. B. Mietvertrag, Übergabeprotokoll, Mieterhöhung, Kautionsnachweis. Gehört zur Immobilie (E24). Nicht: für die Geschäftstätigkeit gemietete Räume (Gewerbemietverhältnis)."@de ;
+    ont:ground lg:contract ; ont:appliesTo ik:property .
 
 rk:land-charge
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -131,9 +125,9 @@ rk:land-charge
     skos:prefLabel "Land charge"@en , "Grundschuld"@de ;
     skos:definition "A land charge registered on real estate as security."@en ,
         "Eine als Sicherheit im Grundbuch eingetragene Grundschuld."@de ;
-    skos:scopeNote "E.g. deed creating the land charge, consent to cancellation. No folder of its own; the records lie in the folder of the property. The loan it secures lies under Finances & Assets (E15)."@en ,
-        "Z. B. Grundschuldbestellung, Löschungsbewilligung. Kein eigener Ordner; die Belege liegen im Ordner der Immobilie. Das gesicherte Darlehen liegt unter Finanzen & Vermögen (E15)."@de ;
-    ont:ground lg:contract ; ont:appliesTo ik:property ; ont:hasOwnFolder false .
+    skos:scopeNote "E.g. deed creating the land charge, consent to cancellation. Belongs to the property. The loan it secures belongs to the area Finances & Assets (E15)."@en ,
+        "Z. B. Grundschuldbestellung, Löschungsbewilligung. Gehört zur Immobilie. Das gesicherte Darlehen gehört in den Bereich Finanzen & Vermögen (E15)."@de ;
+    ont:ground lg:contract ; ont:appliesTo ik:property .
 
 rk:building-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -143,8 +137,7 @@ rk:building-insurance
         "Versicherung eines Gebäudes gegen Feuer-, Sturm- und Wasserschäden."@de ;
     skos:scopeNote "E.g. policy, premium invoice, endorsement. Claims are proceedings below it."@en ,
         "Z. B. Police, Beitragsrechnung, Nachtrag. Schadensfälle sind Vorgänge darunter."@de ;
-    ont:ground lg:contract ; ont:appliesTo ik:property ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versicherer"@de , "insurer"@en .
+    ont:ground lg:contract ; ont:appliesTo ik:property .
 
 rk:contents-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -154,8 +147,7 @@ rk:contents-insurance
         "Versicherung des Hausrats einer Wohnung."@de ;
     skos:scopeNote "E.g. policy, premium invoice, inventory list. Not: contents of business premises (Business contents insurance)."@en ,
         "Z. B. Police, Beitragsrechnung, Inventarliste. Nicht: Inhalt von Geschäftsräumen (Inhaltsversicherung)."@de ;
-    ont:ground lg:contract ; ont:appliesTo ik:property ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versicherer"@de , "insurer"@en .
+    ont:ground lg:contract ; ont:appliesTo ik:property .
 
 rk:utility-contract
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -165,8 +157,7 @@ rk:utility-contract
         "Ein Vertrag über die Lieferung von Strom, Gas, Wasser oder Fernwärme an eine Immobilie."@de ;
     skos:scopeNote "E.g. supply contract, annual statement, price adjustment. Not: internet and landline (Communication & Media)."@en ,
         "Z. B. Liefervertrag, Jahresabrechnung, Preisanpassung. Nicht: Internet und Festnetz (Kommunikation & Medien)."@de ;
-    ont:ground lg:contract ; ont:appliesTo ik:property ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versorger und Sparte"@de , "supplier and utility"@en .
+    ont:ground lg:contract ; ont:appliesTo ik:property .
 
 rk:construction-work
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -174,10 +165,9 @@ rk:construction-work
     skos:prefLabel "Construction work contract"@en , "Bauleistung"@de ;
     skos:definition "A contract for construction work on a building."@en ,
         "Ein Werkvertrag über Bauwerksleistungen an einem Gebäude."@de ;
-    skos:scopeNote "E.g. contract for work, acceptance protocol, tradesperson's invoice for a new roof or heating. The acceptance is stated once on the relationship (E25). Not: work without a building element such as painting (receipt stack)."@en ,
-        "Z. B. Werkvertrag, Abnahmeprotokoll, Handwerkerrechnung für ein neues Dach oder eine Heizung. Die Abnahme steht einmal am Verhältnis (E25). Nicht: Arbeiten ohne Bauwerksbezug wie Malern (Belegstapel)."@de ;
-    ont:ground lg:contract ; ont:appliesTo ik:property ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Gewerk"@de , "trade"@en ;
+    skos:scopeNote "E.g. contract for work, acceptance protocol, tradesperson's invoice for a new roof or heating. The acceptance is stated once on the relationship (E25). Not: work without a building element such as painting."@en ,
+        "Z. B. Werkvertrag, Abnahmeprotokoll, Handwerkerrechnung für ein neues Dach oder eine Heizung. Die Abnahme steht einmal am Verhältnis (E25). Nicht: Arbeiten ohne Bauwerksbezug wie Malern."@de ;
+    ont:ground lg:contract ; ont:appliesTo ik:property ;
     ont:suggestedRetentionCategory rc:warranty-construction .
 
 rk:property-tax
@@ -186,9 +176,9 @@ rk:property-tax
     skos:prefLabel "Property tax"@en , "Grundsteuer"@de ;
     skos:definition "The property tax on real estate, set by notice."@en ,
         "Die Grundsteuer auf eine Immobilie, festgesetzt durch Bescheid."@de ;
-    skos:scopeNote "E.g. property tax notice, assessment notice. No folder of its own; the records lie in the folder of the property."@en ,
-        "Z. B. Grundsteuerbescheid, Messbescheid. Kein eigener Ordner; die Belege liegen im Ordner der Immobilie."@de ;
-    ont:ground lg:administrative-act ; ont:appliesTo ik:property ; ont:hasOwnFolder false .
+    skos:scopeNote "E.g. property tax notice, assessment notice. Belongs to the property."@en ,
+        "Z. B. Grundsteuerbescheid, Messbescheid. Gehört zur Immobilie."@de ;
+    ont:ground lg:administrative-act ; ont:appliesTo ik:property .
 
 
 # --- Arbeit & Einkommen ---
@@ -201,8 +191,7 @@ rk:employment
         "Ein Arbeitsvertrag, auch Ausbildung und Minijob."@de ;
     skos:scopeNote "E.g. employment contract, payslips, reference, notice of termination. The relationship kind suggests no retention category: references are kept permanently and the contract as a contract document via their document type; payslips get no category, they are needed until the insurance record is clarified, and only the insurance record is kept permanently."@en ,
         "Z. B. Arbeitsvertrag, Gehaltsabrechnungen, Zeugnis, Kündigung. Die Verhältnisart schlägt keine Aufbewahrungskategorie vor: Zeugnisse werden über ihren Dokumenttyp dauerhaft aufbewahrt, der Vertrag als Vertragsunterlage; Gehaltsabrechnungen bekommen keine Kategorie, sie werden bis zur Klärung des Versicherungsverlaufs gebraucht, dauerhaft bleibt nur der Versicherungsverlauf."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Arbeitgeber"@de , "employer"@en .
+    ont:ground lg:contract ; ont:area prv:work-income .
 
 rk:income-support
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -212,8 +201,7 @@ rk:income-support
         "Der Anspruch auf eine Leistung, die Erwerbseinkommen ersetzt, festgesetzt durch Bescheid."@de ;
     skos:scopeNote "E.g. unemployment benefit, citizen's income, sickness benefit: application, notice of award, change notice."@en ,
         "Z. B. Arbeitslosengeld, Bürgergeld, Krankengeld: Antrag, Bewilligungsbescheid, Änderungsbescheid."@de ;
-    ont:ground lg:administrative-act ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Leistungsart und Behörde"@de , "benefit and authority"@en .
+    ont:ground lg:administrative-act ; ont:area prv:work-income .
 
 
 # --- Finanzen & Vermögen ---
@@ -226,8 +214,7 @@ rk:account
         "Ein Giro-, Tagesgeld- oder Sparkonto bei einer Bank."@de ;
     skos:scopeNote "E.g. account opening, bank statements, fee information. A business account is the same kind with the usage business (E13)."@en ,
         "Z. B. Kontoeröffnung, Kontoauszüge, Entgeltinformation. Ein Geschäftskonto ist dieselbe Art mit der Verwendung betrieblich (E13)."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:finance ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Bank und Endziffern der IBAN"@de , "bank and last digits of the IBAN"@en .
+    ont:ground lg:contract ; ont:area prv:finance .
 
 rk:credit-card
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -235,8 +222,7 @@ rk:credit-card
     skos:prefLabel "Credit card"@en , "Kreditkarte"@de ;
     skos:definition "A credit card contract with a bank."@en , "Ein Kreditkartenvertrag mit einer Bank."@de ;
     skos:scopeNote "E.g. card agreement, monthly statements."@en , "Z. B. Kartenvertrag, Monatsabrechnungen."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:finance ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Bank und Endziffern der Karte"@de , "bank and last digits of the card"@en .
+    ont:ground lg:contract ; ont:area prv:finance .
 
 rk:securities-account
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -245,18 +231,16 @@ rk:securities-account
     skos:definition "A securities account with a bank or broker."@en , "Ein Wertpapierdepot bei einer Bank oder einem Broker."@de ;
     skos:scopeNote "E.g. account opening, annual tax certificate, contract notes. Also gold as a security (ETC, certificate, E24)."@en ,
         "Z. B. Depoteröffnung, Jahressteuerbescheinigung, Wertpapierabrechnungen. Auch Gold als Wertpapier (ETC, Zertifikat, E24)."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:finance ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Bank"@de , "bank"@en .
+    ont:ground lg:contract ; ont:area prv:finance .
 
 rk:loan
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
     ont:module mod:private ;
     skos:prefLabel "Loan"@en , "Darlehen"@de ;
     skos:definition "A loan contract, as borrower or lender."@en , "Ein Darlehensvertrag, als Darlehensnehmer oder -geber."@de ;
-    skos:scopeNote "E.g. loan agreement, repayment schedule, special repayment. Mortgage and car loans lie here, not at the thing they finance (E15)."@en ,
-        "Z. B. Darlehensvertrag, Tilgungsplan, Sondertilgung. Baudarlehen und Autokredit liegen hier, nicht am finanzierten Ding (E15)."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:finance ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Kreditgeber"@de , "lender"@en .
+    skos:scopeNote "E.g. loan agreement, repayment schedule, special repayment. Mortgage and car loans belong here, not to the thing they finance (E15)."@en ,
+        "Z. B. Darlehensvertrag, Tilgungsplan, Sondertilgung. Baudarlehen und Autokredit gehören hierher, nicht zum finanzierten Ding (E15)."@de ;
+    ont:ground lg:contract ; ont:area prv:finance .
 
 rk:building-savings
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -264,8 +248,7 @@ rk:building-savings
     skos:prefLabel "Building savings contract"@en , "Bausparvertrag"@de ;
     skos:definition "A building savings contract with a building society."@en , "Ein Bausparvertrag mit einer Bausparkasse."@de ;
     skos:scopeNote "E.g. contract, annual account statement, allocation."@en , "Z. B. Vertrag, Jahreskontoauszug, Zuteilung."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:finance ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Bausparkasse"@de , "building society"@en .
+    ont:ground lg:contract ; ont:area prv:finance .
 
 
 # --- Versicherungen (nur Policen ohne eigenes Ding, E21) ---
@@ -278,8 +261,7 @@ rk:liability-insurance
         "Versicherung gegen Ansprüche aus Schäden, die man im Privatleben anderen zufügt."@de ;
     skos:scopeNote "E.g. policy, premium invoice. Claims are proceedings below it. Not: pet owner's liability (Pet insurance), professional liability."@en ,
         "Z. B. Police, Beitragsrechnung. Schadensfälle sind Vorgänge darunter. Nicht: Tierhalterhaftpflicht (Tierversicherung), Berufshaftpflicht."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:insurance ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versicherer"@de , "insurer"@en .
+    ont:ground lg:contract ; ont:area prv:insurance .
 
 rk:legal-protection-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -287,8 +269,7 @@ rk:legal-protection-insurance
     skos:prefLabel "Legal expenses insurance"@en , "Rechtsschutzversicherung"@de ;
     skos:definition "Insurance of the costs of legal disputes."@en , "Versicherung der Kosten von Rechtsstreitigkeiten."@de ;
     skos:scopeNote "E.g. policy, confirmation of cover."@en , "Z. B. Police, Deckungszusage."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:insurance ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versicherer"@de , "insurer"@en .
+    ont:ground lg:contract ; ont:area prv:insurance .
 
 rk:accident-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -298,8 +279,7 @@ rk:accident-insurance
         "Private Versicherung gegen die Folgen von Unfällen."@de ;
     skos:scopeNote "E.g. policy, premium invoice. Not: statutory accident insurance of a business (Berufsgenossenschaft)."@en ,
         "Z. B. Police, Beitragsrechnung. Nicht: gesetzliche Unfallversicherung eines Betriebs (Berufsgenossenschaft)."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:insurance ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versicherer"@de , "insurer"@en .
+    ont:ground lg:contract ; ont:area prv:insurance .
 
 rk:term-life-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -309,8 +289,7 @@ rk:term-life-insurance
         "Versicherung, die bei Tod während der Laufzeit eine Summe zahlt."@de ;
     skos:scopeNote "E.g. policy, annual notice. Not: life insurance as retirement provision (Private pension)."@en ,
         "Z. B. Police, Jahresmitteilung. Nicht: Lebensversicherung als Altersvorsorge (Private Altersvorsorge)."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:insurance ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versicherer"@de , "insurer"@en .
+    ont:ground lg:contract ; ont:area prv:insurance .
 
 rk:disability-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -319,8 +298,7 @@ rk:disability-insurance
     skos:definition "Insurance that pays a pension if one can no longer work in one's occupation."@en ,
         "Versicherung, die eine Rente zahlt, wenn man den Beruf nicht mehr ausüben kann."@de ;
     skos:scopeNote "E.g. policy, health questionnaire, endorsement."@en , "Z. B. Police, Gesundheitsfragen, Nachtrag."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:insurance ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versicherer"@de , "insurer"@en .
+    ont:ground lg:contract ; ont:area prv:insurance .
 
 
 # --- Gesundheit ---
@@ -333,8 +311,7 @@ rk:statutory-health-insurance
         "Die Mitgliedschaft in einer gesetzlichen Krankenkasse, samt Pflegeversicherung."@de ;
     skos:scopeNote "E.g. membership certificate, contribution notice, bonus booklet, family insurance."@en ,
         "Z. B. Mitgliedsbescheinigung, Beitragsbescheid, Bonusheft, Familienversicherung."@de ;
-    ont:ground lg:statute ; ont:folderArea prv:health ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Krankenkasse"@de , "health insurance fund"@en .
+    ont:ground lg:statute ; ont:area prv:health .
 
 rk:private-health-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -344,8 +321,7 @@ rk:private-health-insurance
         "Eine private Krankenvollversicherung anstelle der gesetzlichen."@de ;
     skos:scopeNote "E.g. policy, premium adjustment, reimbursement claim. The doctor's invoice stays with the treatment; the claim refers to it (E15)."@en ,
         "Z. B. Police, Beitragsanpassung, Erstattungsantrag. Die Arztrechnung bleibt beim Behandlungsverhältnis; der Antrag verweist auf sie (E15)."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:health ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versicherer"@de , "insurer"@en .
+    ont:ground lg:contract ; ont:area prv:health .
 
 rk:supplementary-health-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -355,8 +331,7 @@ rk:supplementary-health-insurance
         "Eine private Versicherung, die die gesetzliche Krankenversicherung ergänzt."@de ;
     skos:scopeNote "E.g. policy and benefit statements for dental care, glasses, hospital."@en ,
         "Z. B. Police und Leistungsabrechnungen für Zahn, Brille, Krankenhaus."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:health ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versicherer"@de , "insurer"@en .
+    ont:ground lg:contract ; ont:area prv:health .
 
 rk:treatment
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -364,10 +339,9 @@ rk:treatment
     skos:prefLabel "Treatment relationship"@en , "Behandlungsverhältnis"@de ;
     skos:definition "The treatment contract with a practice or clinic."@en ,
         "Der Behandlungsvertrag mit einer Praxis oder Klinik."@de ;
-    skos:scopeNote "E.g. treatment contract, doctor's invoice, findings, prescription. Single findings without a lasting relationship, vaccination record and sick notes lie directly in Health."@en ,
-        "Z. B. Behandlungsvertrag, Arztrechnung, Befund, Rezept. Einzelne Befunde ohne laufendes Verhältnis, Impfpass und Arbeitsunfähigkeitsbescheinigungen liegen direkt unter Gesundheit."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:health ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Praxis oder Klinik"@de , "practice or clinic"@en .
+    skos:scopeNote "E.g. treatment contract, doctor's invoice, findings, prescription. Single findings without a lasting relationship, vaccination record and sick notes hang on no relationship of this kind; they belong to the area Health."@en ,
+        "Z. B. Behandlungsvertrag, Arztrechnung, Befund, Rezept. Einzelne Befunde ohne laufendes Verhältnis, Impfpass und Arbeitsunfähigkeitsbescheinigungen hängen an keinem Verhältnis dieser Art; sie gehören in den Bereich Gesundheit."@de ;
+    ont:ground lg:contract ; ont:area prv:health .
 
 rk:care-disability-status
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -376,8 +350,7 @@ rk:care-disability-status
     skos:definition "An official finding of a care level or a degree of disability."@en ,
         "Eine amtliche Feststellung eines Pflegegrads oder eines Grads der Behinderung."@de ;
     skos:scopeNote "E.g. notice, expert opinion, disability card."@en , "Z. B. Bescheid, Gutachten, Schwerbehindertenausweis."@de ;
-    ont:ground lg:administrative-act ; ont:folderArea prv:health ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Behörde und Feststellung"@de , "authority and finding"@en .
+    ont:ground lg:administrative-act ; ont:area prv:health .
 
 
 # --- Vorsorge & Nachlass ---
@@ -389,8 +362,7 @@ rk:statutory-pension
     skos:definition "Insurance with a statutory pension fund."@en , "Die Versicherung bei einem Träger der gesetzlichen Rentenversicherung."@de ;
     skos:scopeNote "E.g. pension information, insurance record, pension notice; suggested for permanent retention (E6)."@en ,
         "Z. B. Renteninformation, Versicherungsverlauf, Rentenbescheid; zur dauerhaften Aufbewahrung vorgeschlagen (E6)."@de ;
-    ont:ground lg:statute ; ont:folderArea prv:provision-estate ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versicherungsträger"@de , "pension fund"@en ;
+    ont:ground lg:statute ; ont:area prv:provision-estate ;
     ont:suggestedRetentionCategory rc:permanent .
 
 rk:private-pension
@@ -400,8 +372,7 @@ rk:private-pension
     skos:definition "A private contract for retirement provision."@en , "Ein privater Vertrag zur Altersvorsorge."@de ;
     skos:scopeNote "E.g. Riester, Rürup, private pension insurance: contract, annual notice, certificate under § 92 EStG."@en ,
         "Z. B. Riester, Rürup, Privatrente: Vertrag, Jahresmitteilung, Bescheinigung nach § 92 EStG."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:provision-estate ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Anbieter"@de , "provider"@en .
+    ont:ground lg:contract ; ont:area prv:provision-estate .
 
 rk:occupational-pension
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -411,17 +382,16 @@ rk:occupational-pension
         "Eine Altersversorgung, die über einen Arbeitgeber zugesagt oder finanziert wird."@de ;
     skos:scopeNote "E.g. pension commitment, deferred compensation agreement, status notice."@en ,
         "Z. B. Versorgungszusage, Entgeltumwandlung, Standmitteilung."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:provision-estate ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versorgungsträger"@de , "pension provider"@en .
+    ont:ground lg:contract ; ont:area prv:provision-estate .
 
 rk:advance-directive
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
     ont:module mod:private ;
     skos:prefLabel "Advance directive"@en , "Vorsorgeverfügung"@de ;
     skos:definition "A disposition for incapacity or death."@en , "Eine Verfügung für Handlungsunfähigkeit oder Tod."@de ;
-    skos:scopeNote "E.g. lasting power of attorney, living will, will. No folder of its own; the records lie directly in Retirement Provision & Estate and are suggested for permanent retention."@en ,
-        "Z. B. Vorsorgevollmacht, Patientenverfügung, Testament. Kein eigener Ordner; die Belege liegen direkt unter Vorsorge & Nachlass und werden zur dauerhaften Aufbewahrung vorgeschlagen."@de ;
-    ont:ground lg:unilateral-declaration ; ont:folderArea prv:provision-estate ; ont:hasOwnFolder false ;
+    skos:scopeNote "E.g. lasting power of attorney, living will, will. Area Retirement Provision & Estate; the records are suggested for permanent retention."@en ,
+        "Z. B. Vorsorgevollmacht, Patientenverfügung, Testament. Bereich Vorsorge & Nachlass; die Belege werden zur dauerhaften Aufbewahrung vorgeschlagen."@de ;
+    ont:ground lg:unilateral-declaration ; ont:area prv:provision-estate ;
     ont:suggestedRetentionCategory rc:permanent .
 
 
@@ -433,10 +403,9 @@ rk:income-tax
     skos:prefLabel "Income tax"@en , "Einkommensteuer"@de ;
     skos:definition "The income tax liability of a person, also for income from self-employment."@en ,
         "Die Einkommensteuerpflicht einer Person, auch für Einkünfte aus selbstständiger Tätigkeit."@de ;
-    skos:scopeNote "E.g. tax ID letter, prepayment notice. Returns and assessments for a year are proceedings below it (E16). One folder per person; joint assessment lies with one of them."@en ,
-        "Z. B. Schreiben zur Steuer-ID, Vorauszahlungsbescheid. Erklärung und Bescheid eines Jahres sind Vorgänge darunter (E16). Ein Ordner je Person; die Zusammenveranlagung liegt bei einer von beiden."@de ;
-    ont:ground lg:statute ; ont:folderArea prv:taxes ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Steuerart und Person"@de , "tax and person"@en .
+    skos:scopeNote "E.g. tax ID letter, prepayment notice. Returns and assessments for a year are proceedings below it (E16). One relationship per person; joint assessment belongs to one of them."@en ,
+        "Z. B. Schreiben zur Steuer-ID, Vorauszahlungsbescheid. Erklärung und Bescheid eines Jahres sind Vorgänge darunter (E16). Ein Verhältnis je Person; die Zusammenveranlagung gehört zu einer von beiden."@de ;
+    ont:ground lg:statute ; ont:area prv:taxes .
 
 
 # --- Bildung ---
@@ -448,8 +417,7 @@ rk:schooling
     skos:definition "Attendance of a school."@en , "Der Besuch einer Schule."@de ;
     skos:scopeNote "E.g. registration, school reports, school certificate. Reports are kept permanently via their document type."@en ,
         "Z. B. Anmeldung, Zeugnisse, Schulbescheinigung. Zeugnisse werden über ihren Dokumenttyp dauerhaft aufbewahrt."@de ;
-    ont:ground lg:administrative-act ; ont:folderArea prv:education ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Schule"@de , "school"@en .
+    ont:ground lg:administrative-act ; ont:area prv:education .
 
 rk:studies
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -458,8 +426,7 @@ rk:studies
     skos:definition "Enrolment at a university."@en , "Die Einschreibung an einer Hochschule."@de ;
     skos:scopeNote "E.g. enrolment, certificate of enrolment, degree certificate."@en ,
         "Z. B. Immatrikulation, Studienbescheinigung, Abschlusszeugnis."@de ;
-    ont:ground lg:membership ; ont:folderArea prv:education ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Hochschule"@de , "university"@en .
+    ont:ground lg:membership ; ont:area prv:education .
 
 rk:student-aid
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -467,10 +434,9 @@ rk:student-aid
     skos:prefLabel "Student aid (BAföG)"@en , "BAföG"@de ;
     skos:definition "The entitlement to education grants under BAföG, granted by notice."@en ,
         "Der Anspruch auf Ausbildungsförderung nach dem BAföG, festgesetzt durch Bescheid."@de ;
-    skos:scopeNote "E.g. application, notice, repayment notice. Courses without a lasting contract go into the receipt stack."@en ,
-        "Z. B. Antrag, Bescheid, Rückzahlungsbescheid. Kurse ohne laufenden Vertrag gehen in den Belegstapel."@de ;
-    ont:ground lg:administrative-act ; ont:folderArea prv:education ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Amt für Ausbildungsförderung"@de , "student aid office"@en .
+    skos:scopeNote "E.g. application, notice, repayment notice. Courses without a lasting contract are not a relationship of this kind."@en ,
+        "Z. B. Antrag, Bescheid, Rückzahlungsbescheid. Kurse ohne laufenden Vertrag sind kein Verhältnis dieser Art."@de ;
+    ont:ground lg:administrative-act ; ont:area prv:education .
 
 
 # --- Mobilität ---
@@ -482,8 +448,7 @@ rk:car-insurance
     skos:definition "Insurance of a motor vehicle."@en , "Versicherung eines Kraftfahrzeugs."@de ;
     skos:scopeNote "E.g. policy, premium invoice, letter from a broker (the insurer stays the counterparty, E27)."@en ,
         "Z. B. Police, Beitragsrechnung, Brief eines Maklers (Gegenpartei bleibt der Versicherer, E27)."@de ;
-    ont:ground lg:contract ; ont:appliesTo ik:vehicle ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versicherer"@de , "insurer"@en .
+    ont:ground lg:contract ; ont:appliesTo ik:vehicle .
 
 rk:vehicle-tax
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -491,28 +456,25 @@ rk:vehicle-tax
     skos:prefLabel "Vehicle tax"@en , "Kfz-Steuer"@de ;
     skos:definition "The tax on holding a registered vehicle."@en , "Die Steuer auf das Halten eines zugelassenen Fahrzeugs."@de ;
     skos:scopeNote "E.g. vehicle tax notice, direct debit mandate."@en , "Z. B. Kfz-Steuerbescheid, SEPA-Lastschriftmandat."@de ;
-    ont:ground lg:statute ; ont:appliesTo ik:vehicle ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Kennzeichen"@de , "registration plate"@en .
+    ont:ground lg:statute ; ont:appliesTo ik:vehicle .
 
 rk:vehicle-lease
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
     ont:module mod:private ;
     skos:prefLabel "Vehicle lease"@en , "Fahrzeugleasing"@de ;
     skos:definition "A leasing contract for a vehicle."@en , "Ein Leasingvertrag über ein Fahrzeug."@de ;
-    skos:scopeNote "E.g. leasing contract, handover and return protocol. The leased vehicle lies under Mobility like a bought one (E24)."@en ,
-        "Z. B. Leasingvertrag, Übergabe- und Rückgabeprotokoll. Das geleaste Fahrzeug liegt wie ein gekauftes unter Mobilität (E24)."@de ;
-    ont:ground lg:contract ; ont:appliesTo ik:vehicle ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Leasinggeber"@de , "lessor"@en .
+    skos:scopeNote "E.g. leasing contract, handover and return protocol. The leased vehicle belongs to the area Mobility like a bought one (E24)."@en ,
+        "Z. B. Leasingvertrag, Übergabe- und Rückgabeprotokoll. Das geleaste Fahrzeug gehört wie ein gekauftes in den Bereich Mobilität (E24)."@de ;
+    ont:ground lg:contract ; ont:appliesTo ik:vehicle .
 
 rk:transit-subscription
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
     ont:module mod:private ;
     skos:prefLabel "Public transport subscription"@en , "Fahrkarten-Abo"@de ;
     skos:definition "A subscription for public transport."@en , "Ein Abonnement für den öffentlichen Verkehr."@de ;
-    skos:scopeNote "E.g. Deutschlandticket, BahnCard, job ticket: subscription contract, cancellation. Single tickets and travel bookings go into the receipt stack."@en ,
-        "Z. B. Deutschlandticket, BahnCard, Jobticket: Abovertrag, Kündigung. Einzelfahrkarten und Reisebuchungen gehen in den Belegstapel."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:mobility ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Verkehrsunternehmen"@de , "transport company"@en .
+    skos:scopeNote "E.g. Deutschlandticket, BahnCard, job ticket: subscription contract, cancellation. Single tickets and travel bookings are not a relationship of this kind."@en ,
+        "Z. B. Deutschlandticket, BahnCard, Jobticket: Abovertrag, Kündigung. Einzelfahrkarten und Reisebuchungen sind kein Verhältnis dieser Art."@de ;
+    ont:ground lg:contract ; ont:area prv:mobility .
 
 
 # --- Kommunikation & Medien ---
@@ -524,8 +486,7 @@ rk:mobile-contract
     skos:definition "A contract for mobile telephony and data."@en , "Ein Vertrag über Mobilfunk und mobile Daten."@de ;
     skos:scopeNote "E.g. contract, invoices, number porting. Not: insurance of the phone (Device insurance)."@en ,
         "Z. B. Vertrag, Rechnungen, Rufnummernmitnahme. Nicht: Versicherung des Handys (Geräteversicherung)."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:communication-media ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Anbieter und Rufnummer"@de , "provider and phone number"@en .
+    ont:ground lg:contract ; ont:area prv:communication-media .
 
 rk:internet-contract
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -534,8 +495,7 @@ rk:internet-contract
     skos:definition "A contract for internet access and landline telephony."@en ,
         "Ein Vertrag über Internetzugang und Festnetztelefonie."@de ;
     skos:scopeNote "E.g. contract, invoices, router handover."@en , "Z. B. Vertrag, Rechnungen, Routerübergabe."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:communication-media ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Anbieter"@de , "provider"@en .
+    ont:ground lg:contract ; ont:area prv:communication-media .
 
 rk:media-subscription
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -543,9 +503,9 @@ rk:media-subscription
     skos:prefLabel "Media subscription"@en , "Medienabo"@de ;
     skos:definition "A subscription for streaming, newspapers, software or online services."@en ,
         "Ein Abonnement für Streaming, Zeitungen, Software oder Online-Dienste."@de ;
-    skos:scopeNote "E.g. streaming, newspaper, cloud storage, office or design software: confirmations, cancellation. Also when used for a business; the usage facet says so (E24, E34). No folder of its own; the records lie directly in Communication & Media. The broadcasting fee also lies there."@en ,
-        "Z. B. Streaming, Zeitung, Cloud-Speicher, Büro- oder Grafiksoftware: Bestätigungen, Kündigung. Auch bei betrieblicher Nutzung; das sagt die Facette Verwendung (E24, E34). Kein eigener Ordner; die Belege liegen direkt unter Kommunikation & Medien. Dort liegt auch der Rundfunkbeitrag."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:communication-media ; ont:hasOwnFolder false .
+    skos:scopeNote "E.g. streaming, newspaper, cloud storage, office or design software: confirmations, cancellation. Also when used for a business; the usage facet says so (E24, E34). Area Communication & Media; the broadcasting fee belongs there too."@en ,
+        "Z. B. Streaming, Zeitung, Cloud-Speicher, Büro- oder Grafiksoftware: Bestätigungen, Kündigung. Auch bei betrieblicher Nutzung; das sagt die Facette Verwendung (E24, E34). Bereich Kommunikation & Medien; auch der Rundfunkbeitrag gehört dorthin."@de ;
+    ont:ground lg:contract ; ont:area prv:communication-media .
 
 
 # --- Besitz & Anschaffungen ---
@@ -556,10 +516,9 @@ rk:device-insurance
     skos:prefLabel "Device insurance"@en , "Geräteversicherung"@de ;
     skos:definition "Insurance of an appliance against damage and theft."@en ,
         "Versicherung eines Geräts gegen Beschädigung und Diebstahl."@de ;
-    skos:scopeNote "E.g. phone or laptop insurance: policy, claim report. The appliance has no folder of its own, so the policy lies in the area of the appliance (E21, E24), not with the mobile contract."@en ,
-        "Z. B. Handy- oder Laptopversicherung: Police, Schadensmeldung. Das Gerät hat keinen eigenen Ordner, deshalb liegt die Police im Bereich des Geräts (E21, E24), nicht beim Mobilfunkvertrag."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:possessions ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versicherer"@de , "insurer"@en .
+    skos:scopeNote "E.g. phone or laptop insurance: policy, claim report. The policy belongs to the area of the appliance (E21, E24), not to the mobile contract."@en ,
+        "Z. B. Handy- oder Laptopversicherung: Police, Schadensmeldung. Die Police gehört in den Bereich des Geräts (E21, E24), nicht zum Mobilfunkvertrag."@de ;
+    ont:ground lg:contract ; ont:area prv:possessions .
 
 rk:pet-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -569,8 +528,7 @@ rk:pet-insurance
         "Versicherung für ein Haustier oder für die Haftung als Halter."@de ;
     skos:scopeNote "E.g. pet owner's liability, surgery insurance: policy, premium invoice."@en ,
         "Z. B. Tierhalterhaftpflicht, OP-Versicherung: Police, Beitragsrechnung."@de ;
-    ont:ground lg:contract ; ont:appliesTo ik:pet ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versicherer"@de , "insurer"@en .
+    ont:ground lg:contract ; ont:appliesTo ik:pet .
 
 
 # --- Freizeit & Engagement ---
@@ -583,8 +541,7 @@ rk:membership
         "Die Mitgliedschaft in einem Verein, einer Gewerkschaft, Kirche oder einem Club."@de ;
     skos:scopeNote "E.g. sports club, trade union, automobile club, church: membership application, statutes, contribution notice. Not: chambers and professional associations of a business (Chamber or professional association)."@en ,
         "Z. B. Sportverein, Gewerkschaft, Automobilclub, Kirche: Beitrittserklärung, Satzung, Beitragsbescheid. Nicht: Kammern und Berufsverbände einer Geschäftstätigkeit (Kammer oder Berufsverband)."@de ;
-    ont:ground lg:membership ; ont:folderArea prv:leisure ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Organisation"@de , "organisation"@en .
+    ont:ground lg:membership ; ont:area prv:leisure .
 
 rk:leisure-contract
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -594,8 +551,7 @@ rk:leisure-contract
         "Ein Vertrag mit einem Anbieter von Freizeitangeboten."@de ;
     skos:scopeNote "E.g. gym, music school, riding lessons: contract, cancellation, invoices."@en ,
         "Z. B. Fitnessstudio, Musikschule, Reitunterricht: Vertrag, Kündigung, Beitragsrechnung."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:leisure ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Anbieter"@de , "provider"@en .
+    ont:ground lg:contract ; ont:area prv:leisure .
 
 
 # --- Einzeltätigkeit (Geschäft-Kern und Erweiterung Einzeltätigkeit, E19, E34) ---
@@ -606,10 +562,9 @@ rk:self-employment
     skos:prefLabel "Self-employment"@en , "Selbstständige Tätigkeit"@de ;
     skos:definition "A trade or freelance activity of a natural person together with its registration with the authorities."@en ,
         "Eine gewerbliche oder freiberufliche Tätigkeit einer natürlichen Person samt ihrer Anmeldung bei den Behörden."@de ;
-    skos:scopeNote "E.g. trade registration, tax registration questionnaire, professional licence, deregistration. The folder of the activity holds only its registration; the business transactions lie with their things. A business usage names the activity by pointing to this relationship, and trade or freelance is a trait of it (E19, E36). Not: small business declaration (VAT)."@en ,
-        "Z. B. Gewerbeanmeldung, Fragebogen zur steuerlichen Erfassung, Zulassung, Abmeldung. Der Ordner der Tätigkeit enthält nur ihre Anmeldung; die Geschäftsvorfälle liegen bei ihren Dingen. Eine betriebliche Verwendung nennt die Tätigkeit, indem sie auf dieses Verhältnis verweist; Gewerbe oder freiberuflich ist ein Merkmal davon (E19, E36). Nicht: Kleinunternehmer-Erklärung (Umsatzsteuer)."@de ;
-    ont:ground lg:statute ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Bezeichnung der Tätigkeit"@de , "name of the activity"@en .
+    skos:scopeNote "E.g. trade registration, tax registration questionnaire, professional licence, deregistration. The relationship of the activity covers only its registration; the business transactions belong to their things. A business usage names the activity by pointing to this relationship, and trade or freelance is a trait of it (E19, E36). Not: small business declaration (VAT)."@en ,
+        "Z. B. Gewerbeanmeldung, Fragebogen zur steuerlichen Erfassung, Zulassung, Abmeldung. Das Verhältnis der Tätigkeit umfasst nur ihre Anmeldung; die Geschäftsvorfälle gehören zu ihren Dingen. Eine betriebliche Verwendung nennt die Tätigkeit, indem sie auf dieses Verhältnis verweist; Gewerbe oder freiberuflich ist ein Merkmal davon (E19, E36). Nicht: Kleinunternehmer-Erklärung (Umsatzsteuer)."@de ;
+    ont:ground lg:statute ; ont:area prv:work-income .
 
 rk:chamber-membership
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -619,8 +574,7 @@ rk:chamber-membership
         "Die Mitgliedschaft einer Geschäftstätigkeit in einer Kammer oder einem Berufsverband, Pflicht oder freiwillig."@de ;
     skos:scopeNote "E.g. chamber of commerce, chamber of crafts, professional association: contribution notice, membership certificate."@en ,
         "Z. B. IHK, Handwerkskammer, Berufsverband: Beitragsbescheid, Mitgliedsbescheinigung."@de ;
-    ont:ground lg:membership ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Kammer oder Verband"@de , "chamber or association"@en .
+    ont:ground lg:membership ; ont:area prv:work-income .
 
 rk:artists-social-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -630,8 +584,7 @@ rk:artists-social-insurance
         "Die Pflichtversicherung eines selbstständigen Künstlers oder Publizisten über die Künstlersozialkasse."@de ;
     skos:scopeNote "E.g. notice of insurance obligation, contribution notice, annual income estimate (due 1 December). Not: the levy a business pays as a user of artistic work (Artists' social levy)."@en ,
         "Z. B. Feststellungsbescheid, Beitragsbescheid, jährliche Einkommensmeldung (zum 1. Dezember). Nicht: die Abgabe, die ein Betrieb als Verwerter künstlerischer Leistungen zahlt (Künstlersozialabgabe)."@de ;
-    ont:ground lg:statute ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Künstlersozialkasse (Versicherung)"@de , "Künstlersozialkasse (insurance)"@en .
+    ont:ground lg:statute ; ont:area prv:work-income .
 
 rk:artists-social-levy
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -641,8 +594,7 @@ rk:artists-social-levy
         "Die Abgabe, die ein Betrieb an die Künstlersozialkasse für Honorare an selbstständige Künstler und Publizisten zahlt."@de ;
     skos:scopeNote "E.g. registration as a user, annual report of the fees (due 31 March), levy notice. Affects any business that commissions artistic work, also a later company. Not: the insurance of the artist (Artists' social insurance)."@en ,
         "Z. B. Anmeldung als Verwerter, jährliche Meldung der Honorare (zum 31. März), Abgabebescheid. Trifft jede Geschäftstätigkeit, die künstlerische Leistungen beauftragt, auch eine spätere Gesellschaft. Nicht: die Versicherung des Künstlers (Künstlersozialversicherung)."@de ;
-    ont:ground lg:statute ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Künstlersozialabgabe"@de , "artists' social levy"@en .
+    ont:ground lg:statute ; ont:area prv:work-income .
 
 rk:occupational-accident-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -650,10 +602,9 @@ rk:occupational-accident-insurance
     skos:prefLabel "Statutory accident insurance (Berufsgenossenschaft)"@en , "Berufsgenossenschaft"@de ;
     skos:definition "Membership of a business in the statutory accident insurance institution of its sector."@en ,
         "Die Mitgliedschaft einer Geschäftstätigkeit bei der Berufsgenossenschaft ihrer Branche."@de ;
-    skos:scopeNote "E.g. registration, contribution notice, entrepreneur's insurance. As statutory social insurance of the working life it lies, without employees, under Work & Income like the artists' social insurance, not under Insurance (E21, E34)."@en ,
-        "Z. B. Anmeldung, Beitragsbescheid, Unternehmerversicherung. Als gesetzliche Sozialversicherung des Erwerbslebens liegt sie ohne Beschäftigte wie die Künstlersozialkasse unter Arbeit & Einkommen, nicht unter Versicherungen (E21, E34)."@de ;
-    ont:ground lg:statute ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Berufsgenossenschaft"@de , "institution"@en .
+    skos:scopeNote "E.g. registration, contribution notice, entrepreneur's insurance. As statutory social insurance of the working life it belongs, without employees, to the area Work & Income like the artists' social insurance, not to Insurance (E21, E34)."@en ,
+        "Z. B. Anmeldung, Beitragsbescheid, Unternehmerversicherung. Als gesetzliche Sozialversicherung des Erwerbslebens gehört sie ohne Beschäftigte wie die Künstlersozialkasse in den Bereich Arbeit & Einkommen, nicht zu Versicherungen (E21, E34)."@de ;
+    ont:ground lg:statute ; ont:area prv:work-income .
 
 rk:client-relationship
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -661,10 +612,9 @@ rk:client-relationship
     skos:prefLabel "Client relationship"@en , "Kundenbeziehung"@de ;
     skos:definition "A lasting business relationship with a customer."@en ,
         "Eine laufende Geschäftsbeziehung zu einem Kunden."@de ;
-    skos:scopeNote "E.g. framework agreement, quote, order confirmation, invoice, reminder. Single orders with several records are proceedings below it. A one-off sale goes into the receipt stack (E17)."@en ,
-        "Z. B. Rahmenvertrag, Angebot, Auftragsbestätigung, Rechnung, Mahnung. Einzelne Aufträge mit mehreren Belegen sind Vorgänge darunter. Ein Einzelverkauf geht in den Belegstapel (E17)."@de ;
-    ont:ground lg:contract ; ont:folderArea biz:customers ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Kunde"@de , "customer"@en .
+    skos:scopeNote "E.g. framework agreement, quote, order confirmation, invoice, reminder. Single orders with several records are proceedings below it. A one-off sale without a term is not a relationship of this kind."@en ,
+        "Z. B. Rahmenvertrag, Angebot, Auftragsbestätigung, Rechnung, Mahnung. Einzelne Aufträge mit mehreren Belegen sind Vorgänge darunter. Ein Einzelverkauf ohne Laufzeit ist kein Verhältnis dieser Art."@de ;
+    ont:ground lg:contract ; ont:area biz:customers .
 
 rk:supply-relationship
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -672,10 +622,9 @@ rk:supply-relationship
     skos:prefLabel "Supply relationship"@en , "Lieferverhältnis"@de ;
     skos:definition "A lasting relationship with a supplier of material or outsourced work for the business."@en ,
         "Ein laufendes Verhältnis zu einem Lieferanten von Material oder Fremdleistungen für den Betrieb."@de ;
-    skos:scopeNote "E.g. supply contract, price list, invoices of a clay supplier or a regular subcontractor (E17). Not: software and online subscriptions (Media subscription)."@en ,
-        "Z. B. Liefervertrag, Preisliste, Rechnungen eines Tonlieferanten oder eines festen Subunternehmers (E17). Nicht: Software- und Online-Abos (Medienabo)."@de ;
-    ont:ground lg:contract ; ont:folderArea biz:suppliers ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Lieferant"@de , "supplier"@en .
+    skos:scopeNote "E.g. supply contract, price list, invoices of a clay supplier or a regular subcontractor. Not: software and online subscriptions (Media subscription)."@en ,
+        "Z. B. Liefervertrag, Preisliste, Rechnungen eines Tonlieferanten oder eines festen Subunternehmers. Nicht: Software- und Online-Abos (Medienabo)."@de ;
+    ont:ground lg:contract ; ont:area biz:suppliers .
 
 rk:commercial-tenancy
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -683,10 +632,9 @@ rk:commercial-tenancy
     skos:prefLabel "Commercial tenancy"@en , "Gewerbemietverhältnis"@de ;
     skos:definition "A lease of rooms for a business, as tenant or as landlord."@en ,
         "Ein Mietvertrag über Räume für eine Geschäftstätigkeit, als Mieter oder als Vermieter."@de ;
-    skos:scopeNote "E.g. lease for a studio, office or workshop, service charge statement, deposit. Lies at the property, like a residential tenancy (E24, E34)."@en ,
-        "Z. B. Mietvertrag für Atelier, Büro oder Werkstatt, Nebenkostenabrechnung, Kaution. Liegt wie ein Wohnraummietverhältnis an der Immobilie (E24, E34)."@de ;
-    ont:ground lg:contract ; ont:appliesTo ik:property ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Vermieter, als Vermieterin der Mieter"@de , "landlord, or the tenant when letting"@en .
+    skos:scopeNote "E.g. lease for a studio, office or workshop, service charge statement, deposit. Belongs to the property, like a residential tenancy (E24, E34)."@en ,
+        "Z. B. Mietvertrag für Atelier, Büro oder Werkstatt, Nebenkostenabrechnung, Kaution. Gehört wie ein Wohnraummietverhältnis zur Immobilie (E24, E34)."@de ;
+    ont:ground lg:contract ; ont:appliesTo ik:property .
 
 rk:business-contents-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -694,10 +642,9 @@ rk:business-contents-insurance
     skos:prefLabel "Business contents insurance"@en , "Inhaltsversicherung"@de ;
     skos:definition "Insurance of the equipment and stock in business premises."@en ,
         "Versicherung von Einrichtung und Waren in Geschäftsräumen."@de ;
-    skos:scopeNote "E.g. policy, inventory list. Lies at the property in which the contents are."@en ,
-        "Z. B. Police, Inventarliste. Liegt an der Immobilie, in der sich der Inhalt befindet."@de ;
-    ont:ground lg:contract ; ont:appliesTo ik:property ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versicherer"@de , "insurer"@en .
+    skos:scopeNote "E.g. policy, inventory list. Belongs to the property in which the contents are."@en ,
+        "Z. B. Police, Inventarliste. Gehört zur Immobilie, in der sich der Inhalt befindet."@de ;
+    ont:ground lg:contract ; ont:appliesTo ik:property .
 
 rk:professional-liability
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -705,10 +652,9 @@ rk:professional-liability
     skos:prefLabel "Professional and business liability insurance"@en , "Berufs- und Betriebshaftpflichtversicherung"@de ;
     skos:definition "Insurance against claims for damage caused in the course of a business."@en ,
         "Versicherung gegen Ansprüche aus Schäden, die bei einer Geschäftstätigkeit entstehen."@de ;
-    skos:scopeNote "E.g. policy, certificate of cover for customers. Lies under Insurance because it has no thing of its own (E21)."@en ,
-        "Z. B. Police, Deckungsbestätigung für Kunden. Liegt unter Versicherungen, weil sie kein eigenes Ding hat (E21)."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:insurance ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versicherer"@de , "insurer"@en .
+    skos:scopeNote "E.g. policy, certificate of cover for customers. Belongs to the area Insurance because it has no thing of its own (E21)."@en ,
+        "Z. B. Police, Deckungsbestätigung für Kunden. Gehört in den Bereich Versicherungen, weil sie kein eigenes Ding hat (E21)."@de ;
+    ont:ground lg:contract ; ont:area prv:insurance .
 
 rk:vat
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -718,8 +664,7 @@ rk:vat
         "Die Umsatzsteuerpflicht eines Unternehmers; eine je Person für alle ihre Tätigkeiten."@de ;
     skos:scopeNote "E.g. advance VAT returns, permanent extension, annual return, small business status. Annual assessments are proceedings below it (E16). The records are suggested as other tax-relevant documents (six years), because every entrepreneur must keep records (§ 22 UStG) and so falls under § 147 AO, also as a small business; the VAT records themselves are books and financial statements (ten years)."@en ,
         "Z. B. Umsatzsteuer-Voranmeldungen, Dauerfristverlängerung, Jahreserklärung, Kleinunternehmerstatus. Jahresveranlagungen sind Vorgänge darunter (E16). Die Belege werden als sonstige steuerlich bedeutsame Unterlage vorgeschlagen (sechs Jahre), weil jeder Unternehmer Aufzeichnungen führen muss (§ 22 UStG) und damit unter § 147 AO fällt, auch als Kleinunternehmer; die Umsatzsteuer-Aufzeichnungen selbst sind Bücher und Abschlüsse (zehn Jahre)."@de ;
-    ont:ground lg:statute ; ont:folderArea prv:taxes ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Steuerart"@de , "tax"@en ;
+    ont:ground lg:statute ; ont:area prv:taxes ;
     ont:suggestedRetentionCategory rc:other-tax-document .
 
 rk:trade-tax
@@ -730,5 +675,4 @@ rk:trade-tax
         "Die Gewerbesteuerpflicht eines Gewerbes gegenüber einer Gemeinde."@de ;
     skos:scopeNote "E.g. assessment notice of the tax office, trade tax notice of the municipality."@en ,
         "Z. B. Messbescheid des Finanzamts, Gewerbesteuerbescheid der Gemeinde."@de ;
-    ont:ground lg:statute ; ont:folderArea prv:taxes ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Gemeinde"@de , "municipality"@en .
+    ont:ground lg:statute ; ont:area prv:taxes .

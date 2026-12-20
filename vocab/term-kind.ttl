@@ -24,7 +24,7 @@ rec:term-kind
     dcterms:title "Term Kind"@en , "Terminart"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-18"^^xsd:date ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionInfo "0.3.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
         tk:vehicle-inspection , tk:heating-service , tk:machine-service , tk:income-tax-return-due , tk:dental-checkup ,
@@ -41,8 +41,8 @@ tk:vehicle-inspection
     skos:prefLabel "Vehicle inspection"@en , "Hauptuntersuchung"@de ;
     skos:definition "The periodic technical inspection of a vehicle."@en ,
         "Die regelmäßige technische Prüfung eines Fahrzeugs."@de ;
-    skos:scopeNote "Every two years from the last inspection; the inspection report lies at the vehicle. The first inspection of a new car after three years is not covered."@en ,
-        "Alle zwei Jahre ab der letzten Prüfung; der Prüfbericht liegt am Fahrzeug. Die erste Prüfung eines Neuwagens nach drei Jahren ist nicht abgebildet."@de ;
+    skos:scopeNote "Every two years from the last inspection; the inspection report belongs to the vehicle. The first inspection of a new car after three years is not covered."@en ,
+        "Alle zwei Jahre ab der letzten Prüfung; der Prüfbericht gehört zum Fahrzeug. Die erste Prüfung eines Neuwagens nach drei Jahren ist nicht abgebildet."@de ;
     ont:appliesTo ik:vehicle ;
     ont:cycle "P2Y"^^xsd:duration ;
     ont:startEvent se:last-performance ;
@@ -78,8 +78,8 @@ tk:income-tax-return-due
     skos:prefLabel "Income tax return due"@en , "Abgabe Einkommensteuererklärung"@de ;
     skos:definition "The obligation to file the income tax return for a year."@en ,
         "Die Pflicht, die Einkommensteuererklärung eines Jahres abzugeben."@de ;
-    skos:scopeNote "Yearly; each return is due seven months after the end of the calendar year (31 July) if filing is compulsory. Extensions with a tax adviser and voluntary filing are noted on the single case. Lies below the income tax relationship."@en ,
-        "Jährlich; jede Erklärung ist sieben Monate nach Ende des Kalenderjahres fällig (31. Juli), wenn eine Pflicht zur Abgabe besteht. Verlängerung mit Steuerberatung und freiwillige Abgabe werden am Einzelfall vermerkt. Liegt unter dem Verhältnis Einkommensteuer."@de ;
+    skos:scopeNote "Yearly; each return is due seven months after the end of the calendar year (31 July) if filing is compulsory. Extensions with a tax adviser and voluntary filing are noted on the single case. Belongs to the income tax relationship."@en ,
+        "Jährlich; jede Erklärung ist sieben Monate nach Ende des Kalenderjahres fällig (31. Juli), wenn eine Pflicht zur Abgabe besteht. Verlängerung mit Steuerberatung und freiwillige Abgabe werden am Einzelfall vermerkt. Gehört zum Verhältnis Einkommensteuer."@de ;
     ont:appliesToRelationship rk:income-tax ;
     ont:cycle "P1Y"^^xsd:duration ;
     ont:duration "P7M"^^xsd:duration ;
@@ -92,8 +92,8 @@ tk:dental-checkup
     skos:prefLabel "Dental check-up"@en , "Zahnvorsorge"@de ;
     skos:definition "The yearly dental check-up recorded in the bonus booklet."@en ,
         "Die jährliche Zahnvorsorge, eingetragen im Bonusheft."@de ;
-    skos:scopeNote "Yearly from the last check-up; keeps the bonus for dentures. Lies below the statutory health insurance."@en ,
-        "Jährlich ab der letzten Untersuchung; sichert den Bonus beim Zahnersatz. Liegt unter der gesetzlichen Krankenversicherung."@de ;
+    skos:scopeNote "Yearly from the last check-up; keeps the bonus for dentures. Belongs to the statutory health insurance."@en ,
+        "Jährlich ab der letzten Untersuchung; sichert den Bonus beim Zahnersatz. Gehört zur gesetzlichen Krankenversicherung."@de ;
     ont:appliesToRelationship rk:statutory-health-insurance ;
     ont:cycle "P1Y"^^xsd:duration ;
     ont:startEvent se:last-performance .

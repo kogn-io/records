@@ -22,7 +22,7 @@ rec:retention-category
     dcterms:title "Retention Category"@en , "Aufbewahrungskategorie"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionInfo "0.3.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
         rc:books-and-statements , rc:booking-receipt , rc:business-letter , rc:other-tax-document , rc:contract-document ,

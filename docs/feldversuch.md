@@ -5,6 +5,11 @@ Vokabulare einordnen (Stand `0.2.0`) und dabei das Feedback-Protokoll aus
 [`docs/feedback.md`](feedback.md) schreiben. Der Prompt ist allgemein und steht im öffentlichen
 Repository; **Lauf, Unterlagen und Protokolle bleiben privat beim Anwender.**
 
+> **Gilt nur für den Stand `v0.2.0`.** Seit `0.3.0` beschreibt records keine Ordner mehr (E39):
+> `ont:hasOwnFolder` und `ont:folderNameFeature` gibt es dort nicht mehr, `ont:folderArea` heißt
+> `ont:area`. Schritt 3 (Ordner ableiten) arbeitet deshalb nur mit `v0.2.0`; ein Prompt für einen
+> späteren Stand braucht eine neue Fassung.
+
 ## Vorbereitung (für den Menschen)
 
 1. **Vokabulare bereitlegen:** das Repository im Stand des Tags `v0.2.0` klonen

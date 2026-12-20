@@ -9,18 +9,18 @@
 # Gliederungsprinzip: Funktion bzw. Lebensbereich. Dokumenttyp, Gegenpartei,
 # Steuerbezug und Status sind eigene Facetten, keine Äste dieses Baums.
 # Die Arten der Dinge stehen in eigenen Vokabularen (item-kind, relationship-kind, proceeding-kind,
-# term-kind) und nennen ihren Bereich selbst (ont:folderArea, E23). Stand: Entwurf.
+# term-kind) und nennen ihren Bereich selbst (ont:area). Stand: Entwurf.
 
 rec:private
     a skos:ConceptScheme ;
     skos:prefLabel "Private Household"@en , "Privathaushalt"@de ;
     skos:definition
-        "Areas of life by which the documents of a private household are filed. Usable by any household, with or without self-employment."@en ,
-        "Lebensbereiche, nach denen die Dokumente eines Privathaushalts abgelegt werden. Nutzbar für jeden Haushalt, mit oder ohne Selbstständigkeit."@de ;
+        "Areas of life to which the documents of a private household are assigned. Usable by any household, with or without self-employment."@en ,
+        "Lebensbereiche, denen die Dokumente eines Privathaushalts zugeordnet werden. Nutzbar für jeden Haushalt, mit oder ohne Selbstständigkeit."@de ;
     dcterms:title "Private Household"@en , "Privathaushalt"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
-    owl:versionInfo "0.2.0" ;
+    owl:versionInfo "0.3.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
         prv:identity , prv:family , prv:housing , prv:work-income , prv:finance ,
@@ -60,8 +60,8 @@ prv:housing
         "Documents about the home one lives in and about real estate one owns, whether lived in, let or used for business, with their running costs."@en ,
         "Dokumente zur bewohnten Wohnung und zu eigenen Immobilien, ob selbst bewohnt, vermietet oder betrieblich genutzt, mit ihren laufenden Kosten."@de ;
     skos:scopeNote
-        "E.g. tenancy agreement (as tenant or landlord), handover protocol, rent adjustments, service charge statements, electricity and heating, removals, tradespeople, purchase contract, land register, property tax, buildings insurance. Rooms rented for a business (studio, workshop) also lie here (E34). A property stays here when its use changes; the use is a facet. Mortgage loans go under Finances & Assets."@en ,
-        "Z. B. Mietvertrag (als Mieter oder Vermieter), Übergabeprotokoll, Mietanpassungen, Nebenkostenabrechnung, Strom und Heizung, Umzug, Handwerker, Kaufvertrag, Grundbuch, Grundsteuer, Wohngebäudeversicherung. Auch für eine Geschäftstätigkeit gemietete Räume (Atelier, Werkstatt) liegen hier (E34). Eine Immobilie bleibt hier, wenn sich ihre Verwendung ändert; die Verwendung ist eine Facette. Baudarlehen gehören zu Finanzen & Vermögen."@de .
+        "E.g. tenancy agreement (as tenant or landlord), handover protocol, rent adjustments, service charge statements, electricity and heating, removals, tradespeople, purchase contract, land register, property tax, buildings insurance. Rooms rented for a business (studio, workshop) also belong here (E34). A property stays here when its use changes; the use is a facet. Mortgage loans go under Finances & Assets."@en ,
+        "Z. B. Mietvertrag (als Mieter oder Vermieter), Übergabeprotokoll, Mietanpassungen, Nebenkostenabrechnung, Strom und Heizung, Umzug, Handwerker, Kaufvertrag, Grundbuch, Grundsteuer, Wohngebäudeversicherung. Auch für eine Geschäftstätigkeit gemietete Räume (Atelier, Werkstatt) gehören hierher (E34). Eine Immobilie bleibt hier, wenn sich ihre Verwendung ändert; die Verwendung ist eine Facette. Baudarlehen gehören zu Finanzen & Vermögen."@de .
 
 prv:work-income
     a skos:Concept ;
@@ -85,7 +85,7 @@ prv:finance
         "Dokumente zu Konten, Krediten und Geldanlagen."@de ;
     skos:scopeNote
         "E.g. current account, credit card, loans, securities account, savings plans, credit report (SCHUFA). Tangible assets stay with the area of their kind: real estate under Housing & Property, vehicles under Mobility, other durable goods under Possessions & Purchases. This also applies to tangible assets held as an investment: gold as a bar or coin goes under Possessions & Purchases, gold as a security or claim (ETC, certificate, gold account) here."@en ,
-        "Z. B. Girokonto, Kreditkarte, Kredite, Depot, Sparpläne, SCHUFA-Auskunft. Sachwerte bleiben im Bereich ihrer Art: Immobilien unter Wohnen & Immobilien, Fahrzeuge unter Mobilität, andere langlebige Güter unter Besitz & Anschaffungen. Das gilt auch für Sachwerte als Geldanlage: Gold als Barren oder Münze liegt unter Besitz & Anschaffungen, Gold als Wertpapier oder Forderung (ETC, Zertifikat, Goldkonto) hier."@de .
+        "Z. B. Girokonto, Kreditkarte, Kredite, Depot, Sparpläne, SCHUFA-Auskunft. Sachwerte bleiben im Bereich ihrer Art: Immobilien unter Wohnen & Immobilien, Fahrzeuge unter Mobilität, andere langlebige Güter unter Besitz & Anschaffungen. Das gilt auch für Sachwerte als Geldanlage: Gold als Barren oder Münze gehört zu Besitz & Anschaffungen, Gold als Wertpapier oder Forderung (ETC, Zertifikat, Goldkonto) hier."@de .
 
 prv:insurance
     a skos:Concept ;
