@@ -238,10 +238,19 @@ Die Einordnung folgt aus den Eigenschaften der Arten im Vokabular, nie aus deine
   E24 bestimmt ihn, wer den Kauf-, Leasing- oder Mietvertrag geschlossen hat, sonst der Eigentümer.
   Bei einem Verhältnis zwischen zwei Stämmen (etwa die Gesellschafterin und ihre GmbH) hält jeder
   sein eigenes Exemplar (E18, E20); ist nicht erkennbar, wessen Exemplar die Unterlage ist: null,
-  Frage an den Menschen. Ohne Ding: Nennen die bekannten Einzelfälle nur einen Stamm, ist er es;
-  sonst der Stamm des Empfängers, den das Dokument nennt (Anschrift, Rechnungsempfänger), denn er hält
-  dieses Exemplar: ein Unternehmen für sich, eine natürliche Person über ihren Haushalt. Nennt das
-  Dokument keinen Empfänger oder passt er zu keinem bekannten Stamm: null, Frage an den Menschen.
+  Frage an den Menschen.
+  Ohne Ding: Nennen die bekannten Einzelfälle nur einen Stamm, ist er es.
+  Sonst zählt, wessen Exemplar die Unterlage ist (E39). Bei einer eingegangenen Unterlage ist es der
+  Stamm des Empfängers, den das Dokument nennt (Anschrift, Rechnungsempfänger): ein Unternehmen für
+  sich, eine natürliche Person über ihren Haushalt; mehrere Empfänger aus demselben Haushalt ergeben
+  den Haushalt (E32). Bei einer selbst ausgestellten Unterlage (der Aussteller ist ein bekannter
+  Stamm, etwa bei einer Ausgangsrechnung) ist es der Stamm des Ausstellers, denn er hält die eigene
+  Ausfertigung. null und Frage an den Menschen, wenn das Dokument keinen Empfänger nennt (etwa ein
+  Kassenbon), wenn weder Empfänger noch Aussteller zu einem bekannten Stamm passen, wenn Aussteller
+  und Empfänger beide bekannte Stämme sind, wenn die Empfänger zu verschiedenen Stämmen gehören oder
+  wenn der Inhalt auf einen anderen bekannten Stamm weist als der Empfänger (Lieferanschrift,
+  Betreff oder Leistung für ein bekanntes Unternehmen, etwa eine Rechnung an die Gesellschafterin
+  persönlich für eine Ausgabe ihrer GmbH).
   Form: {"known": Kennung aus den bekannten Einzelfällen oder null, "because": ein Satz mit E-Nummer}.
 - area (Bereich): IRI eines Bereichs aus vocab/private.ttl oder vocab/business.ttl. Er folgt aus der
   Art des Dings (ont:area, E24, E39): bei einem Gegenstand ont:area seiner Art; bei einem Verhältnis
