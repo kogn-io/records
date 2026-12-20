@@ -42,7 +42,7 @@ Monat ab Bekanntgabe angefochten werden. Die Startereignisse „Ende der Periode
 oder Zugang“ gibt es inzwischen; die Leistungsart Voranmeldung und Gestaltungsfristen (Einspruch,
 Widerruf, Kündigung) sind noch nicht angelegt; sie folgen im Feldversuch.
 
-- Bis dahin: Voranmeldungen im Ordner Umsatzsteuer, keine Termine.
+- Bis dahin: Voranmeldungen hängen am Verhältnis Umsatzsteuer, keine Termine.
 
 ## 6. Haustier unter „Besitz & Anschaffungen“
 

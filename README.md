@@ -57,8 +57,8 @@ folgt aus der Art des Dings, nicht aus Eigentum oder Verwendung; ein vermietetes
 „Wohnen & Immobilien“ (E24). Einen Ablageort leiten Platzierungsregeln daraus ab (E39). Aufbewahrungsfristen nennen Dauer und Startereignis (E6,
 E25). Die Taxonomie liefert dafür nur die Arten; die Dinge selbst legt ein Ablagesystem an.
 
-- Skizze: [`docs/entwurf/skizze.html`](docs/entwurf/skizze.html)
-- Test an drei erfundenen Beispielfiguren: [`docs/entwurf/simulation.html`](docs/entwurf/simulation.html)
+- Skizze (Stand vor 0.3.0, mit Ordnerpfaden): [`docs/entwurf/skizze.html`](docs/entwurf/skizze.html)
+- Test an drei erfundenen Beispielfiguren (Stand vor 0.3.0, mit Ordnerpfaden): [`docs/entwurf/simulation.html`](docs/entwurf/simulation.html)
 - Beide Seiten erzeugt `docs/entwurf/build.sh` (benötigt Graphviz).
 - Geprüfte Vorbilder (xdomea, MoReq2010, RiC-O, PROV-O, DCTERMS, schema.org, E-Rechnung): [`docs/entwurf/vorbilder.md`](docs/entwurf/vorbilder.md)
 
