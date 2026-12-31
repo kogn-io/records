@@ -46,7 +46,8 @@ und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
   aus der Art des Dings, nie aus Eigentum oder Verwendung (E24). Ein Record je Exemplar in der
   Wirklichkeit; jeder weitere Fundort ist ein Verweis (`ont:refersTo`).
 - **Record (E42):** Es gilt die Beschreibung von `rico:Record` (RiC-O 1.1), auf Deutsch heißt es ebenfalls „Record“,
-  nicht „Beleg“. Zusammensetzungen mit eigener Bedeutung (Buchungsbeleg, Zahlungsbeleg, Belegdatum) bleiben.
+  nicht „Beleg“. Zusammensetzungen mit eigener Bedeutung (Buchungsbeleg, Zahlungsbeleg;
+  [Annahme] ebenso Kaufbeleg und Belegdatum) bleiben.
 - **Zweite Schicht:** `vocab/ontology.ttl` hält nur Klassen und Eigenschaften, nie Instanzen.
   Arten (Gegenstands-, Verhältnis-, Termin-, Vorgangsarten, Aufbewahrungskategorien) sind
   SKOS-Konzepte mit einer Klasse der Ontologie als zweitem Typ, in einem Schema je Artklasse

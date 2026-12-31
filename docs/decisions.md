@@ -669,8 +669,8 @@ Exemplar in der Wirklichkeit“ gilt weiter.
   Die deutsche Fassung ist eine eigene Übersetzung. Sie ersetzt „Nachweis für etwas“ (E7). Nach der Erläuterung
   in RiC-O dokumentiert oder belegt ein Record immer eine Aktivität.
 - **Bezeichnung.** „Beleg“ entfällt als Fachbegriff; `ont:Record` heißt auch auf Deutsch „Record“. Wörter mit
-  eigener Bedeutung bleiben: Buchungsbeleg (Aufbewahrungskategorie), Zahlungsbeleg (Dokumenttyp), Kaufbeleg,
-  Belegdatum. Wo ältere Entscheidungen „Beleg“ für `ont:Record` sagen, ist Record gemeint.
+  eigener Bedeutung bleiben: Buchungsbeleg (Aufbewahrungskategorie), Zahlungsbeleg (Dokumenttyp);
+  [Annahme] ebenso Kaufbeleg und Belegdatum. Wo ältere Entscheidungen „Beleg“ für `ont:Record` sagen, ist Record gemeint.
 - **Records in Records.** Ein Record kann Records enthalten. Ein Newsletter kann ein Record sein und weitere
   Records enthalten.
 - **Original.** Das Original wird in jedem Eingangskanal ganz aufgehoben; ein einzelner Record kann
