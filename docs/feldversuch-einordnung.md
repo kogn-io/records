@@ -1,21 +1,23 @@
-# Feldversuch ab 0.3.0: simulierte Belege einordnen
+# Feldversuch ab 0.3.0: simulierte Unterlagen einordnen
 
-Dieser Feldversuch prüft die Vokabulare ab Stand `0.3.0` an Belegen, die ein Agent erfindet. Ein
+Dieser Feldversuch prüft die Vokabulare ab Stand `0.3.0` an Unterlagen, die ein Agent erfindet. Ein
 zweiter Agent ordnet sie ein: Stamm, Bereich, Ding (Gegenstand, Verhältnis, Vorgang), Verweise und
 die Facetten Dokumenttyp, Verwendung und Aufbewahrungskategorie. Dabei schreibt er das
 Feedback-Protokoll aus [`docs/feedback.md`](feedback.md). Die Prompts sind allgemein und stehen im
-öffentlichen Repository; **Lauf, Belege und Protokolle bleiben beim Anwender.**
+öffentlichen Repository; **Lauf, Unterlagen und Protokolle bleiben beim Anwender.**
 
-Seit `0.3.0` beschreibt records, was ein Beleg ist, nicht wo er liegt (E39). **Ordner und Pfade
+Seit `0.3.0` beschreibt records, was ein Record ist, nicht wo er liegt (E39). **Ordner und Pfade
 prüft dieser Versuch nicht**; sie kommen dazu, sobald es die Platzierungsregeln gibt. Der Prompt
 mit Ordnerregeln für echte Unterlagen gilt nur für `v0.2.0`: [`docs/feldversuch.md`](feldversuch.md).
 
+Im Tag `v0.3.0` heißt der Record auf Deutsch noch „Beleg“; gemeint ist dasselbe (E42).
+
 Der Versuch hat zwei Rollen in getrennten Sitzungen:
 
-- **Erzeuger** (Prompt A): erfindet Belege aus dem Alltag und schreibt zu jedem auf, was in
+- **Erzeuger** (Prompt A): erfindet Unterlagen aus dem Alltag und schreibt zu jeder auf, was in
   Wirklichkeit geschehen ist. Er liest die Vokabulare nicht, damit die Fälle aus dem Leben kommen
   und nicht aus dem Vokabular.
-- **Einordner** (Prompt B): ordnet jeden Beleg gegen die Vokabulare ein. Er kennt die Belege und die
+- **Einordner** (Prompt B): ordnet jede Unterlage gegen die Vokabulare ein. Er kennt die Unterlagen und die
   Liste der bekannten Dinge, nie die Szenarien des Erzeugers.
 
 Ausgewertet wird danach durch Vergleich: Passt die Einordnung zu dem, was geschehen ist? Wo nicht,
@@ -27,23 +29,23 @@ liegt es am Vokabular oder am Einordner?
    (`git clone --branch v0.3.0 https://github.com/kogn-io/records.git`). Der Einordner liest
    `vocab/*.ttl` und `docs/decisions.md`, er ändert sie nie.
 2. **Arbeitsordner außerhalb des Klons anlegen**, zum Beispiel `~/feldversuch-sim/` mit
-   `unterlagen/` (leer; hier legt der Erzeuger die Belege und `bekannte-dinge.md` ab) und
+   `unterlagen/` (leer; hier legt der Erzeuger die Unterlagen und `bekannte-dinge.md` ab) und
    `protokoll/` (leer; hier landen die Ausgaben des Einordners). **Den Szenario-Ordner getrennt
    davon anlegen**, zum Beispiel `~/feldversuch-szenario/` (leer; hier schreibt der Erzeuger auf, was
    geschehen ist), nicht unterhalb des Arbeitsordners, damit der Einordner ihn beim Auflisten nicht
    findet. Nichts davon im Klon ablegen.
 3. **Erzeuger starten:** Prompt A kopieren, die Platzhalter `<UNTERLAGEN_ORDNER>`,
-   `<SZENARIO_ORDNER>` und `<ANZAHL>` ersetzen (Empfehlung: 20 Belege). Der Erzeuger darf nur in
+   `<SZENARIO_ORDNER>` und `<ANZAHL>` ersetzen (Empfehlung: 20 Unterlagen). Der Erzeuger darf nur in
    diese beiden Ordner schreiben und liest nichts aus dem Klon.
-4. **Ergebnis des Erzeugers durchsehen:** Sind die Belege glaubwürdig, ist nichts Echtes darunter
+4. **Ergebnis des Erzeugers durchsehen:** Sind die Unterlagen glaubwürdig, ist nichts Echtes darunter
    (keine echten Firmen, Personen, IBAN, Steuernummern)? Unplausibles löschen oder neu erzeugen
    lassen. In `bekannte-dinge.md` den Stamm jeder Zeile prüfen, denn der Einordner übernimmt ihn
    ungeprüft: Ein Unternehmen ist sein eigener Stamm, natürliche Personen gehören zu ihrem Haushalt
    (E14, E32); bei einem Gegenstand entscheidet, wer den Kauf-, Leasing- oder Mietvertrag geschlossen
    hat, sonst der Eigentümer (E24); ein Verhältnis zwischen zwei Stämmen nennt beide (E18, E20).
 5. **Einordner starten,** in einer neuen Sitzung: Prompt B kopieren, die Platzhalter
-   `<VOKABULAR_ORDNER>`, `<UNTERLAGE>`, `<BEKANNTE_DINGE>` und `<PROTOKOLL_ORDNER>` ersetzen, ein
-   Beleg je Lauf, in der Reihenfolge der Nummern NN. Lesen darf er den Klon (`vocab/` und `docs/`)
+   `<VOKABULAR_ORDNER>`, `<UNTERLAGE>`, `<BEKANNTE_DINGE>` und `<PROTOKOLL_ORDNER>` ersetzen, eine
+   Unterlage je Lauf, in der Reihenfolge der Nummern NN. Lesen darf er den Klon (`vocab/` und `docs/`)
    und `unterlagen/`, schreiben nur in `protokoll/`. **Den Szenario-Ordner liest er nie**; sonst prüft
    der Versuch nichts. Das nicht nur anweisen, sondern technisch sperren: die Sitzung so starten, dass
    sie nur Klon, `unterlagen/` und `protokoll/` erreicht (Arbeitsverzeichnis und Leserechte des
@@ -52,8 +54,8 @@ liegt es am Vokabular oder am Einordner?
    Szenario-Ordner nehmen, wie es ein echter Mensch aus seinem Wissen täte, oder ein Agent unter seiner
    Aufsicht, der die Szenarien liest, aber die Einordnung nicht ändert. Bestätigt der Mensch ein neues
    Ding („neu anlegen“), trägt er es vor dem nächsten Lauf als Zeile in `bekannte-dinge.md` ein
-   (Kennung, Art, Kennzeichen, Stamm, wie die übrigen Zeilen), damit spätere Belege es kennen.
-7. **Auswerten:** je Beleg Einordnung (`protokoll/einordnung-*.json`) und Szenario nebeneinander
+   (Kennung, Art, Kennzeichen, Stamm, wie die übrigen Zeilen), damit spätere Unterlagen es kennen.
+7. **Auswerten:** je Unterlage Einordnung (`protokoll/einordnung-*.json`) und Szenario nebeneinander
    legen und je Bestandteil diese Felder beurteilen: `isRecord`, `documentType`, `attachedTo`,
    `refersTo`, `effect`, `stem`, `area`, `usage`.
 
@@ -69,27 +71,27 @@ liegt es am Vokabular oder am Einordner?
    zeigt; dann ist der Lauf ungültig. Die Triage (Bündeln, Anonymität prüfen, Issues anlegen) macht
    ein Mensch (oder ein Agent unter seiner Aufsicht) nach [`docs/feedback.md`](feedback.md); die
    Agenten der Läufe legen nie Issues an.
-8. **Datenschutz:** Die Belege sind erfunden; trotzdem gehen Prompts, Belege und Antworten an den
+8. **Datenschutz:** Die Unterlagen sind erfunden; trotzdem gehen Prompts, Unterlagen und Antworten an den
    Anbieter des Modells. Keine echten Unterlagen untermischen. Wer echte Unterlagen einordnen will,
    wartet auf den Prompt mit Platzierungsregeln oder nutzt `v0.2.0`.
 
 ## Prompt A: Erzeuger
 
 ````text
-Du erfindest Belege, wie sie in Privathaushalten und bei Selbstständigen in Deutschland ankommen:
+Du erfindest Unterlagen, wie sie in Privathaushalten und bei Selbstständigen in Deutschland ankommen:
 Briefe, Rechnungen, Bescheide, Verträge, Kassenbons, E-Mails mit Anhängen. Ein anderer Agent wird
 sie später einordnen. Du ordnest nichts ein und liest keine Taxonomie.
 
 AUSGABE
 - <UNTERLAGEN_ORDNER>/bekannte-dinge.md: die Menschen, Haushalte, Unternehmen und die Dinge, die es
-  vor den Belegen schon gibt (siehe BEKANNTE DINGE).
-- <UNTERLAGEN_ORDNER>/<NN>-<kurz>.txt oder .eml: <ANZAHL> Belege, NN fortlaufend ab 01, "kurz" ein
+  vor den Unterlagen schon gibt (siehe BEKANNTE DINGE).
+- <UNTERLAGEN_ORDNER>/<NN>-<kurz>.txt oder .eml: <ANZAHL> Unterlagen, NN fortlaufend ab 01, "kurz" ein
   neutrales Wort ohne Einordnung (nicht "kfz-versicherung-rechnung", sondern "brief" oder "mail").
-- <SZENARIO_ORDNER>/<NN>-<kurz>.md: je Beleg, was in Wirklichkeit geschehen ist.
+- <SZENARIO_ORDNER>/<NN>-<kurz>.md: je Unterlage, was in Wirklichkeit geschehen ist.
 Du schreibst nur in diese beiden Ordner.
 
 WELT
-Erfinde eine kleine, zusammenhängende Welt, damit Belege sich aufeinander beziehen:
+Erfinde eine kleine, zusammenhängende Welt, damit Unterlagen sich aufeinander beziehen:
 - ein Haushalt aus zwei nicht verheirateten Erwachsenen, eine Person davon freiberuflich tätig, mit
   Wechsel von der Kleinunternehmerregelung zur Regelbesteuerung im Lauf des Jahres;
 - eine GmbH, an der eine Person des Haushalts beteiligt ist und deren Geschäftsführerin sie ist;
@@ -99,7 +101,7 @@ Muster, Firmen mit "Beispiel" im Namen, IBAN mit DE00, Steuernummern mit 0000, K
 Keine echten Unternehmen, Behörden mit echtem Ortsnamen, Personen oder Nummern.
 
 VIELFALT
-Decke über die Belege hinweg mindestens ab:
+Decke über die Unterlagen hinweg mindestens ab:
 - Alltag des Haushalts: Miete, Strom, Kfz-Versicherung, Arztrechnung, Steuerbescheid, Kündigung,
   Vertragsänderung, Kassenbon;
 - Selbstständigkeit: Ausgangs- und Eingangsrechnung, Erklärung zum Wechsel der Besteuerung,
@@ -109,11 +111,11 @@ Decke über die Belege hinweg mindestens ab:
 - Mehrfachrollen: ein Ding, das privat und betrieblich genutzt wird; ein Vertrag beider Erwachsener;
 - Medien: E-Mail mit mehreren Anhängen, davon einer ohne Belegwert (Werbung, AGB ohne Bezug); ein
   weitergeleiteter Anhang; ein Makler, der für einen Versicherer schreibt;
-- Grenzfälle: ein Brief, der zwei Dinge betrifft; ein Beleg ohne Datum; ein Dokument, bei dem
+- Grenzfälle: ein Brief, der zwei Dinge betrifft; eine Unterlage ohne Datum; ein Dokument, bei dem
   unklar ist, ob es überhaupt etwas belegt.
-Nicht jedes Ding muss in bekannte-dinge.md stehen: Einige Belege dürfen ein neues Ding betreffen.
+Nicht jedes Ding muss in bekannte-dinge.md stehen: Einige Unterlagen dürfen ein neues Ding betreffen.
 
-FORM DER BELEGE
+FORM DER UNTERLAGEN
 - Brief, Bescheid, Rechnung, Vertrag, Bon: .txt mit dem Text, wie er auf dem Papier stünde
   (Briefkopf, Empfänger, Datum, Betreff, Text, Fußzeile). Keine Hinweise auf die Einordnung, keine
   Kommentare an den Leser.
@@ -123,14 +125,14 @@ FORM DER BELEGE
   wo das im Leben so ist.
 
 SZENARIO
-Je Beleg eine kurze Datei in einfachen Worten: was geschehen ist, wer beteiligt ist, wer dieses
+Je Unterlage eine kurze Datei in einfachen Worten: was geschehen ist, wer beteiligt ist, wer dieses
 Exemplar erhalten hat und behält (welche Person, welcher Haushalt, welches Unternehmen), wem das Ding
-gehört und wer es nutzt (privat, betrieblich, anteilig), was der Beleg im Leben bewirkt (etwa
+gehört und wer es nutzt (privat, betrieblich, anteilig), was die Unterlage im Leben bewirkt (etwa
 "beendet den Stromvertrag") und, bei Grenzfällen, was daran schwierig ist. Keine Fachbegriffe einer
 Taxonomie, keine IRIs.
 
 BEKANNTE DINGE
-Eine Zeile je Haushalt, Unternehmen und Ding, das schon vor den Belegen bekannt ist: Kennung, Art in
+Eine Zeile je Haushalt, Unternehmen und Ding, das schon vor den Unterlagen bekannt ist: Kennung, Art in
 Alltagssprache, Kennzeichen zum Wiedererkennen (Nummer, Kennzeichen, Modell), Eigentümer bzw.
 Vertragspartner, Stamm und, wenn bekannt, die Verwendung. Stamm: Ein Unternehmen ist sein eigener
 Stamm, Menschen gehören zu ihrem Haushalt; bei einem Gegenstand zählt, wer ihn gekauft, geleast oder
@@ -141,15 +143,15 @@ GmbH) nennt beide. Beispiel:
   police-vertrag: Verhältnis, Kfz-Versicherung, Beispiel-Versicherung AG, Police VS-0000-000, am Gegenstand fiesta, Stamm haushalt
 
 ABSCHLUSS
-Gib eine Tabelle aus: je Beleg Datei, Medium, ein Satz Inhalt. Mehr nicht.
+Gib eine Tabelle aus: je Unterlage Datei, Medium, ein Satz Inhalt. Mehr nicht.
 ````
 
 ## Prompt B: Einordner
 
 ````text
-Du ordnest einen Beleg nach einer Taxonomie und Ontologie für die Belege von Privathaushalten und
+Du ordnest eine Unterlage nach einer Taxonomie und Ontologie für die Records von Privathaushalten und
 Selbstständigen in Deutschland ein. Du bestimmst Fakten und leitest daraus die Einordnung nach den
-Eigenschaften im Vokabular ab. Du erfindest nichts. Wo ein Beleg liegt (Ordner, Pfad), ist nicht Teil
+Eigenschaften im Vokabular ab. Du erfindest nichts. Wo ein Record liegt (Ordner, Pfad), ist nicht Teil
 dieser Aufgabe.
 
 EINGABE
@@ -168,7 +170,8 @@ VORARBEIT
    vocab/relationship-kind.ttl, vocab/proceeding-kind.ttl, vocab/retention-category.ttl,
    vocab/usage.ttl, vocab/actor-category.ttl und die Bereiche in vocab/private.ttl und
    vocab/business.ttl. Lies bei jedem Konzept, das du verwenden willst, die skos:scopeNote
-   ("Z. B.", "Nicht: …").
+   ("Z. B.", "Nicht: …"). In Version 0.3.0 heißt ont:Record auf Deutsch noch "Beleg"; gemeint ist
+   der Record.
 3. IRIs: Du nennst nur IRIs, die du in vocab/ gefunden hast, wörtlich und vollständig
    (https://w3id.org/kognio/records/…). Passt keines, schreibst du null und eine
    Feedback-Zeile "missing". Eine IRI zu bilden, zu kürzen oder zu raten ist verboten.
@@ -215,7 +218,7 @@ Die Einordnung folgt aus den Eigenschaften der Arten im Vokabular, nie aus deine
   nach ont:appliesTo der Verhältnisart, Vorgang am Verhältnis oder Gegenstand nach
   ont:appliesToRelationship bzw. ont:appliesTo der Vorgangsart). Die Art muss in der Art-Datei
   stehen; gibt es eine engere Art (skos:broader auf die allgemeinere), wähle die engste passende.
-  Ein Einzelgeschäft ohne Laufzeit (Tanken, Kassenbon, Werkstattbeleg) ist kein Verhältnis (E17):
+  Ein Einzelgeschäft ohne Laufzeit (Tanken, Kassenbon, Werkstattrechnung) ist kein Verhältnis (E17):
   Es hängt am Ding, das es betrifft, ohne Ebene relationship; ohne Ding sind alle drei Ebenen von
   attachedTo null.
   Ein laufendes Lieferverhältnis ist dagegen ein Verhältnis.
@@ -443,7 +446,7 @@ einen Vertrag noch eine bekannte Nummer nennen. Erwartet:
 - Mailtext: `isRecord` false (Begleittext).
 - Anhang 1: Record, Dokumenttyp Rechnung, Belegdatum 2026-11-28, Absender „Autohaus Beispiel GmbH“
   (Kategorie Unternehmen), `attachedTo.item` Fahrzeug `fiesta` ohne Verhältnis (Einzelgeschäft ohne
-  Laufzeit, E17; die scopeNote der Art Fahrzeug nennt Werkstattbelege), `effect` null, Stamm `haushalt`, Bereich Mobilität,
+  Laufzeit, E17; die scopeNote der Art Fahrzeug nennt die Werkstatt), `effect` null, Stamm `haushalt`, Bereich Mobilität,
   `usage` leer, Aufbewahrung wie beim Brief (darf zusätzlich `warranty` tragen), keine Frage.
 - Anhang 2: `isRecord` false (AGB ohne Bezug zu einem abgeschlossenen Vertrag).
 - Keine Feedback-Zeile: Seit `0.3.0` gibt es keine Frage nach der Gliederung eines Belegstapels.

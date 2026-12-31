@@ -361,8 +361,8 @@ ont:fulfils
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "fulfils"@en , "erfüllt"@de ;
     rdfs:comment
-        "The record evidences fulfilment of the performance. A collective receipt fulfils several (E15)."@en ,
-        "Der Record belegt die Erfüllung der Leistung. Ein Sammelbeleg erfüllt mehrere (E15)."@de ;
+        "The record evidences fulfilment of the performance. A record may fulfil several performances (E15)."@en ,
+        "Der Record belegt die Erfüllung der Leistung. Ein Record kann mehrere Leistungen erfüllen (E15)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range ont:Performance .
 

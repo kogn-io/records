@@ -183,7 +183,12 @@ async function init() {
     state.lang = b.dataset.lang; localStorage.setItem("lang", state.lang); render();
   }));
   $("#search").addEventListener("input", (e) => { state.query = e.target.value; renderTree(); });
-  const fromHash = () => { const iri = decodeURIComponent(location.hash.slice(1)); if (state.data.concepts[iri]) select(iri); else render(); };
+  const fromHash = () => {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    // w3id sends <base>ontology#Term here and the browser keeps the fragment: go on to the ontology page.
+    if (Object.hasOwn(state.data.terms, hash)) { location.replace("ontology/#" + hash); return; }
+    if (state.data.concepts[hash]) select(hash); else render();
+  };
   window.addEventListener("hashchange", fromHash);
   fromHash();
 }
