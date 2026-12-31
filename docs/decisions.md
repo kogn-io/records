@@ -1,5 +1,7 @@
 # Entscheidungen
 
+Ältere Einträge benutzen alte Wörter, etwa „Beleg“ für Record; es gilt E42.
+
 ## E1 Facetten statt eines einzigen Baums
 
 Der erste Entwurf mischte Lebensbereich, Dokumenttyp, Gegenpartei, Steuerzweck und Lebenszyklus

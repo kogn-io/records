@@ -57,7 +57,7 @@ selbst stehen in je einem Vokabular je Artklasse (E31): `vocab/item-kind.ttl` (G
 Pflichten und Ansprüche, Gestaltungsfristen, Vorgänge), an denen Records hängen.
 Ein Record hängt an höchstens einem Ding (`ont:attachedTo`), alles Weitere ist Verweis (E15). Der Bereich
 folgt aus der Art des Dings, nicht aus Eigentum oder Verwendung; ein vermietetes Haus bleibt in
-„Wohnen & Immobilien“ (E24). Den Container leiten Platzierungsregeln daraus ab (E39). Aufbewahrungsfristen nennen Dauer und Startereignis (E6,
+„Wohnen & Immobilien“ (E24). Den Ziel-Container berechnet ein System daraus und aus den Platzierungsregeln (E39). Aufbewahrungsfristen nennen Dauer und Startereignis (E6,
 E25). Die Taxonomie liefert dafür nur die Arten; die Dinge selbst legt ein Ablagesystem an.
 
 - Skizze (Stand vor 0.3.0, mit Ordnerpfaden): [`docs/entwurf/skizze.html`](docs/entwurf/skizze.html)

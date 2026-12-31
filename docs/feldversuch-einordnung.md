@@ -10,7 +10,10 @@ Seit `0.3.0` beschreibt records, was ein Record ist, nicht wo er liegt (E39). **
 prüft dieser Versuch nicht**; sie kommen dazu, sobald es die Platzierungsregeln gibt. Der Prompt
 mit Ordnerregeln für echte Unterlagen gilt nur für `v0.2.0`: [`docs/feldversuch.md`](feldversuch.md).
 
-Im Tag `v0.3.0` heißt der Record auf Deutsch noch „Beleg“; gemeint ist dasselbe (E42).
+Gearbeitet wird mit dem Commit `c0a640f`, nicht mit dem Tag `v0.3.0`: Erst danach steht in
+`vocab/ontology.ttl` die Beschreibung von `ont:Record` nach E42, auf die Prompt B verweist. Die Vokabulare
+tragen dort weiter die Version `0.3.0`. Das ist eine Ausnahme von der
+Regel „getaggter Stand“ in [`docs/feedback.md`](feedback.md); sobald ein neuerer Tag erscheint, gilt dieser.
 
 Der Versuch hat zwei Rollen in getrennten Sitzungen:
 
@@ -25,8 +28,8 @@ liegt es am Vokabular oder am Einordner?
 
 ## Vorbereitung (für den Menschen)
 
-1. **Vokabulare bereitlegen:** das Repository im Stand des Tags `v0.3.0` klonen
-   (`git clone --branch v0.3.0 https://github.com/kogn-io/records.git`). Der Einordner liest
+1. **Vokabulare bereitlegen:** das Repository klonen und den Commit `c0a640f` auschecken
+   (`git clone https://github.com/kogn-io/records.git`, dann im Klon `git checkout c0a640f`). Der Einordner liest
    `vocab/*.ttl` und `docs/decisions.md`, er ändert sie nie.
 2. **Arbeitsordner außerhalb des Klons anlegen**, zum Beispiel `~/feldversuch-sim/` mit
    `unterlagen/` (leer; hier legt der Erzeuger die Unterlagen und `bekannte-dinge.md` ab) und
@@ -170,8 +173,7 @@ VORARBEIT
    vocab/relationship-kind.ttl, vocab/proceeding-kind.ttl, vocab/retention-category.ttl,
    vocab/usage.ttl, vocab/actor-category.ttl und die Bereiche in vocab/private.ttl und
    vocab/business.ttl. Lies bei jedem Konzept, das du verwenden willst, die skos:scopeNote
-   ("Z. B.", "Nicht: …"). In Version 0.3.0 heißt ont:Record auf Deutsch noch "Beleg"; gemeint ist
-   der Record.
+   ("Z. B.", "Nicht: …").
 3. IRIs: Du nennst nur IRIs, die du in vocab/ gefunden hast, wörtlich und vollständig
    (https://w3id.org/kognio/records/…). Passt keines, schreibst du null und eine
    Feedback-Zeile "missing". Eine IRI zu bilden, zu kürzen oder zu raten ist verboten.
@@ -180,14 +182,14 @@ SCHRITT 1: BESTANDTEILE UND RECORD-FRAGE
 Zerlege die Unterlage in Bestandteile: bei einem Brief der Brief selbst (bei mehreren Dokumenten in
 einer Datei je Dokument), bei einer E-Mail der Mailtext und jeder Anhang einzeln. Entscheide je
 Bestandteil, ob er ein Record ist.
-- Record = der Nachweis: Was belegt das Dokument? Dokument, E-Mail, Scan, PDF sind nur das
-  Medium. Dieselbe Datei kann Medium eines Records sein oder nichts belegen.
+- Was ein Record ist, steht bei ont:Record in vocab/ontology.ttl (Begründung: E42). Dokument, E-Mail,
+  Scan, PDF sind nur das Medium.
 - Ein Anhang KANN ein eigener Record sein, muss es nicht. Nicht Record: Werbung, Logo, Signatur,
   allgemeine AGB ohne Bezug zu einem abgeschlossenen Vertrag, Datenschutzhinweise.
   Gehören die AGB erkennbar zu einem Vertrag (sie nennen ihn oder eine Nummer, die du einordnest oder
   in den bekannten Einzelfällen findest; dann passt dt:general-terms), frag den Menschen.
-- Ein Mailtext ist nur dann Record, wenn er selbst etwas belegt (etwa eine Kündigungsbestätigung
-  im Text). Ein Begleittext ("Anbei die Rechnung") belegt nichts.
+- Ein Mailtext kann selbst ein Record sein (etwa eine Kündigungsbestätigung im Text). Ein bloßer
+  Begleittext ("Anbei die Rechnung") zählt in diesem Versuch nicht als Record.
 - Ein Bestandteil ohne Record bekommt "isRecord": false, einen Satz Begründung und "needsHuman"
   (leer, wenn es keine Frage gibt); alle weiteren Felder entfallen.
 - Zweifelst du, ist das eine Frage an den Menschen (siehe FRAGEN), keine Entscheidung von dir.
@@ -315,7 +317,7 @@ Eine vorhandene Datei überschreibst du nie, sondern fragst. So sieht sie aus:
   "parts": [
     {"part": "<Kennung>", "label": "<kurz>", "isRecord": false, "reason": "<ein Satz>",
      "needsHuman": []},
-    {"part": "<Kennung>", "label": "<kurz>", "isRecord": true, "reason": "<ein Satz: was wird belegt>",
+    {"part": "<Kennung>", "label": "<kurz>", "isRecord": true, "reason": "<ein Satz: welche Aktivität er dokumentiert oder belegt>",
      "documentType": "<IRI|null>", "documentDate": "<YYYY-MM-DD|null>",
      "sender": {"name": "<Text|null>", "actorCategories": ["<IRI>"]},
      "identifiers": {"contractNumber": null, "customerNumber": null, "taxNumber": null,
