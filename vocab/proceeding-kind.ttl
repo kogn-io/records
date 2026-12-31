@@ -9,7 +9,7 @@
 @prefix rk:      <https://w3id.org/kognio/records/relationship-kind/> .
 @prefix pk:      <https://w3id.org/kognio/records/proceeding-kind/> .
 
-# Vokabular "Vorgangsart" (E9, E16, E31): Verfahren mit Frist oder mehreren Belegen, die zu einem
+# Vokabular "Vorgangsart" (E9, E16, E31): Verfahren mit Frist oder mehreren Records, die zu einem
 # Verhältnis oder Gegenstand gehören und ihren Zeitraum oder Anlass selbst tragen. Wozu ein Vorgang
 # gehört, sagen ont:appliesToRelationship (Verhältnisart) oder ont:appliesTo (Gegenstandsart) (E35).
 # Stand: Entwurf für den Feldversuch.
@@ -19,7 +19,7 @@ rec:proceeding-kind
     skos:prefLabel "Proceeding Kind"@en , "Vorgangsart"@de ;
     skos:definition
         "Kinds of proceedings with a deadline or several records, below a relationship or item: claim, tax assessment …"@en ,
-        "Arten von Vorgängen mit Frist oder mehreren Belegen, unter einem Verhältnis oder Gegenstand: Schadensfall, Veranlagung …"@de ;
+        "Arten von Vorgängen mit Frist oder mehreren Records, unter einem Verhältnis oder Gegenstand: Schadensfall, Veranlagung …"@de ;
     dcterms:title "Proceeding Kind"@en , "Vorgangsart"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-18"^^xsd:date ;
@@ -55,7 +55,7 @@ pk:treatment-case
     ont:module mod:private ;
     skos:prefLabel "Treatment case"@en , "Behandlungsfall"@de ;
     skos:definition "A course of treatment with several records."@en ,
-        "Ein Behandlungsverlauf mit mehreren Belegen."@de ;
+        "Ein Behandlungsverlauf mit mehreren Records."@de ;
     skos:scopeNote "E.g. referral, findings, reimbursement claim for an operation. Belongs to the treatment relationship."@en ,
         "Z. B. Überweisung, Befunde, Erstattungsantrag zu einer Operation. Gehört zum Behandlungsverhältnis."@de ;
     ont:appliesToRelationship rk:treatment .

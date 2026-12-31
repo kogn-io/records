@@ -16,7 +16,7 @@ rec:business
     skos:prefLabel "Business Core"@en , "Geschäft-Kern"@de ;
     skos:definition
         "Functions to which the records of any business activity are assigned, in addition to the areas of the private household."@en ,
-        "Funktionen, denen die Belege jeder Geschäftstätigkeit zugeordnet werden, zusätzlich zu den Bereichen des Privathaushalts."@de ;
+        "Funktionen, denen die Records jeder Geschäftstätigkeit zugeordnet werden, zusätzlich zu den Bereichen des Privathaushalts."@de ;
     dcterms:title "Business Core"@en , "Geschäft-Kern"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-18"^^xsd:date ;
@@ -31,7 +31,7 @@ biz:customers
     skos:prefLabel "Customers"@en , "Kunden"@de ;
     skos:definition
         "Records of lasting relationships with customers."@en ,
-        "Belege laufender Beziehungen zu Kunden."@de ;
+        "Records laufender Beziehungen zu Kunden."@de ;
     skos:scopeNote
         "E.g. framework agreement, quotes, order confirmations, invoices, reminders, orders of a regular client. A one-off sale to a walk-in customer is not a customer relationship. What counts is the relationship, not the actor: the same company as customer and supplier has two relationships."@en ,
         "Z. B. Rahmenvertrag, Angebote, Auftragsbestätigungen, Rechnungen, Mahnungen, Aufträge eines Stammkunden. Ein Einzelverkauf an einen Einmalkunden ist keine Kundenbeziehung. Maßgeblich ist die Beziehung, nicht der Akteur: Dieselbe Firma als Kunde und als Lieferant hat zwei Verhältnisse."@de .
@@ -43,7 +43,7 @@ biz:suppliers
     skos:prefLabel "Suppliers"@en , "Lieferanten"@de ;
     skos:definition
         "Records of lasting supply relationships for the business."@en ,
-        "Belege laufender Lieferverhältnisse für die Geschäftstätigkeit."@de ;
+        "Records laufender Lieferverhältnisse für die Geschäftstätigkeit."@de ;
     skos:scopeNote
         "E.g. supply contract, price lists, invoices of a timber merchant who delivers monthly, a regular subcontractor: only material and outsourced work. Software and online subscriptions belong to Communication & Media. Single purchases without a lasting relationship are not covered here. Utilities, rent and insurance belong to the thing they concern (E21)."@en ,
         "Z. B. Liefervertrag, Preislisten, Rechnungen eines Holzhandels, der monatlich liefert, eines festen Subunternehmers: nur Material und Fremdleistungen. Software- und Online-Abos gehören zu Kommunikation & Medien. Einzelkäufe ohne laufende Beziehung gehören nicht hierher. Versorgung, Miete und Versicherungen gehören zu dem Ding, das sie betreffen (E21)."@de .
@@ -55,7 +55,7 @@ biz:business-equipment
     skos:prefLabel "Business Equipment"@en , "Betriebsausstattung"@de ;
     skos:definition
         "Records of commercial machines and installations, by their design, not by their use."@en ,
-        "Belege zu gewerblichen Maschinen und Anlagen, bestimmt nach ihrer Bauart, nicht nach ihrer Nutzung."@de ;
+        "Records zu gewerblichen Maschinen und Anlagen, bestimmt nach ihrer Bauart, nicht nach ihrer Nutzung."@de ;
     skos:scopeNote
         "E.g. industrial kiln, printing press, CNC machine with purchase, maintenance and inspection reports. Not: vehicles (Mobility), premises (Housing & Property, also a rented studio), laptops and phones (Possessions & Purchases); mixed or business use is the usage facet (E13, E24)."@en ,
         "Z. B. Industrie-Brennofen, Druckmaschine, CNC-Fräse mit Kauf, Wartung und Prüfprotokollen. Nicht: Fahrzeuge (Mobilität), Räume (Wohnen & Immobilien, auch ein gemietetes Atelier), Laptop und Handy (Besitz & Anschaffungen); gemischte oder betriebliche Nutzung ist die Facette Verwendung (E13, E24)."@de .

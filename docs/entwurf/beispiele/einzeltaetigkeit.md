@@ -20,11 +20,11 @@ Die Tätigkeiten sind Verhältnisse der Art Selbstständige Tätigkeit, keine ne
 zur Regelbesteuerung ist eine zweite Zuordnung mit „gilt ab“ 2027-01-01; die erste behält ihr „gilt bis“
 2026-12-31. Die Prüfregeln verlangen, dass sich beide am selben Träger nicht überlappen.
 
-## Woran die Belege hängen
+## Woran die Records hängen
 
 - Haushalt Mustermann (Erika)
   - Verhältnis „Keramikshop“ (Bereich Arbeit & Einkommen): Gewerbeanmeldung, Fragebogen zur steuerlichen Erfassung
-  - Verhältnis „Töpferkurse“ (Bereich Arbeit & Einkommen): Anmeldung der freiberuflichen Tätigkeit; im Beispiel kein Beleg
+  - Verhältnis „Töpferkurse“ (Bereich Arbeit & Einkommen): Anmeldung der freiberuflichen Tätigkeit; im Beispiel kein Record
   - Kundenbeziehung „Töpferschule Musterstadt GmbH“ (Bereich Kunden): Kursvertrag; betriebliche Verwendung für die Töpferkurse
   - Verhältnis „Umsatzsteuer“ (Bereich Steuern): Verzichtserklärung zum Wechsel
   - Verhältnis „Gewerbesteuer: Stadt Musterstadt“ (Bereich Steuern): Messbescheid

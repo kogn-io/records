@@ -73,6 +73,8 @@ von ISO 15489 und RiC ist der medienunabhängige Nachweis, unabhängig davon, ob
 Mail oder Bild vorliegt, und passt zum Alignment mit RiC-O. Der Name des Repositorys ist davon
 unabhängig.
 
+Seit E42: Was ein Record ist, sagt die Beschreibung aus RiC-O 1.1, nicht mehr „Nachweis“; Name und IRIs bleiben.
+
 ## E8 Turtle ist die Quelle, die Page wird erzeugt
 
 `vocab/*.ttl` ist maßgeblich. `tools/build.py` prüft die Dateien und erzeugt den Viewer; GitHub
@@ -627,6 +629,9 @@ die Abhängigkeit läuft in eine Richtung: Platzierungsregeln nutzen records, ni
 die Ordnerregeln in records behalten, weil records dann an eine Form der Aufstellung gebunden bliebe; der
 Name „shelving“, weil er an Regal und Papier gebunden ist.
 
+Seit E42: Statt „Beleg“ heißt es „Record“, und das Original wird immer ganz aufgehoben; die Regel „ein Record je
+Exemplar in der Wirklichkeit“ gilt weiter.
+
 ## E40 Akteure: Kennungen nach Standards, Kategorien ziehen um, Rollen bleiben
 
 - `ont:wikidata` und `ont:lei` entfallen. Kein Abnehmer nutzt sie, und es gibt Standards (etwa
@@ -654,6 +659,36 @@ Name „shelving“, weil er an Regal und Papier gebunden ist.
 - `ont:Proceeding` ist im Alignment nur noch `rico:Activity`, nicht mehr `prov:Activity`. Ein Vorgang ist ein
   Verfahren mit Bezugszeitraum (Veranlagung 2025), kein Arbeitsschritt eines Systems; als `prov:Activity`
   würde er mit den Aktivitäten verwechselt, mit denen ein System Werte erzeugt oder ändert.
+
+## E42 Record nach RiC-O, „Beleg“ entfällt als Fachbegriff
+
+- **Beschreibung.** `ont:Record` übernimmt die Beschreibung von `rico:Record` aus
+  [RiC-O 1.1](https://www.ica.org/standards/RiC/ontology#Record) (International Council on Archives, Expert Group
+  on Archival Description, CC BY 4.0): „Discrete information content formed and inscribed, at least once, by any
+  method on any carrier in any persistent, recoverable form by an Agent in the course of life or work activity.“
+  Die deutsche Fassung ist eine eigene Übersetzung. Sie ersetzt „Nachweis für etwas“ (E7). Nach der Erläuterung
+  in RiC-O dokumentiert oder belegt ein Record immer eine Aktivität.
+- **Bezeichnung.** „Beleg“ entfällt als Fachbegriff; `ont:Record` heißt auch auf Deutsch „Record“. Wörter mit
+  eigener Bedeutung bleiben: Buchungsbeleg (Aufbewahrungskategorie), Zahlungsbeleg (Dokumenttyp);
+  [Annahme] ebenso Kaufbeleg und Belegdatum. Wo ältere Entscheidungen „Beleg“ für `ont:Record` sagen, ist Record gemeint.
+- **Records in Records.** Ein Record kann Records enthalten. Ein Newsletter kann ein Record sein und weitere
+  Records enthalten.
+- **Original.** Das Original wird in jedem Eingangskanal ganz aufgehoben; ein einzelner Record kann
+  herausgelöst werden.
+- **Unverändert:** ein Record je Exemplar in der Wirklichkeit (E18, E39).
+
+Offen, hier nicht entschieden:
+
+- RiC-O lässt für einen Record mehrere Instantiations zu; eine abgeleitete Instantiation gilt je nach
+  Zusammenhang als Instantiation desselben oder eines neuen Records. Wie sich das zu „ein Record je Exemplar“
+  verhält und wie enthaltene Records gezählt werden, ist zu klären.
+- E39 teilt ein Medium mit Records für verschiedene Orte immer; hier heißt es, ein Record kann herausgelöst
+  werden. Ob das Teilen in diesem Fall Pflicht bleibt, ist zu klären.
+- Welche Frist (E6) für das ganz aufgehobene Original gilt, wenn seine Records verschiedene Fristen haben.
+
+Grund: Eine veröffentlichte Beschreibung muss niemand neu erklären, und sie passt zum Alignment
+(`ont:Record` ist Unterklasse von `rico:Record`, E30). „Beleg“ und „Record“ nebeneinander waren zwei Wörter für
+dasselbe.
 
 ## Offene Fragen
 

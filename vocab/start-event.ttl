@@ -29,8 +29,8 @@ se:document-date
     skos:inScheme rec:start-event ; skos:topConceptOf rec:start-event ;
     skos:prefLabel "Document date"@en , "Belegdatum"@de ;
     skos:definition
-        "The date printed on the record."@en ,
-        "Das Ausstellungsdatum auf dem Beleg."@de ;
+        "The issue date stated in the record."@en ,
+        "Das im Record genannte Ausstellungsdatum."@de ;
     skos:scopeNote
         "E.g. invoice date, date of a letter. If it is missing there is no substitute value (E12)."@en ,
         "Z. B. Rechnungsdatum, Briefdatum. Fehlt es, gibt es keinen Ersatzwert (E12)."@de .
@@ -43,8 +43,8 @@ se:calendar-year-end
         "The end of the calendar year in which the triggering event (arising, issue, receipt) falls."@en ,
         "Das Ende des Kalenderjahres, in das das auslösende Ereignis (Entstehen, Ausstellen, Empfangen) fällt."@de ;
     skos:scopeNote
-        "E.g. a receipt of 15 June 2026 starts its eight-year retention period on 31 December 2026 (E25). Not an event of its own but the triggering event rounded up to the year end: the start date is 31 December, not the day of the event. Used for most statutory retention periods."@en ,
-        "Z. B. beginnt für einen Beleg vom 15.06.2026 die achtjährige Aufbewahrungsfrist mit Ablauf des 31.12.2026 (E25). Kein eigenes Ereignis, sondern das auslösende Ereignis aufgerundet aufs Jahresende: Das Startdatum ist der 31.12., nicht der Tag des Ereignisses. Gilt für die meisten gesetzlichen Aufbewahrungsfristen."@de .
+        "E.g. a booking receipt of 15 June 2026 starts its eight-year retention period on 31 December 2026 (E25). Not an event of its own but the triggering event rounded up to the year end: the start date is 31 December, not the day of the event. Used for most statutory retention periods."@en ,
+        "Z. B. beginnt für einen Buchungsbeleg vom 15.06.2026 die achtjährige Aufbewahrungsfrist mit Ablauf des 31.12.2026 (E25). Kein eigenes Ereignis, sondern das auslösende Ereignis aufgerundet aufs Jahresende: Das Startdatum ist der 31.12., nicht der Tag des Ereignisses. Gilt für die meisten gesetzlichen Aufbewahrungsfristen."@de .
 
 se:period-end
     a skos:Concept ;
@@ -55,7 +55,7 @@ se:period-end
         "Das Ende des Zeitraums (Monat, Quartal, Jahr), auf den sich eine wiederkehrende Leistung bezieht."@de ;
     skos:scopeNote
         "E.g. VAT pre-return: quarterly as a rule, monthly above 9,000 euros of tax in the previous year and, from 2027, for someone who starts a business, in the year of the start and the following year, due ten days after the end of the period (§ 18 Abs. 1, 2 UStG); the deadline of each due date counts from the end of its own period (E31). Not the end of the calendar year of a document (end of the calendar year)."@en ,
-        "Z. B. Umsatzsteuer-Voranmeldung: in der Regel vierteljährlich, bei mehr als 9.000 € Steuer im Vorjahr und ab 2027 bei Aufnahme der Tätigkeit im laufenden und folgenden Kalenderjahr monatlich, fällig zehn Tage nach Ende des Zeitraums (§ 18 Abs. 1, 2 UStG); die Frist jeder Fälligkeit zählt ab dem Ende ihrer eigenen Periode (E31). Nicht das Jahresende eines Belegs (Ende des Kalenderjahres)."@de .
+        "Z. B. Umsatzsteuer-Voranmeldung: in der Regel vierteljährlich, bei mehr als 9.000 € Steuer im Vorjahr und ab 2027 bei Aufnahme der Tätigkeit im laufenden und folgenden Kalenderjahr monatlich, fällig zehn Tage nach Ende des Zeitraums (§ 18 Abs. 1, 2 UStG); die Frist jeder Fälligkeit zählt ab dem Ende ihrer eigenen Periode (E31). Nicht das Jahresende eines Records (Ende des Kalenderjahres)."@de .
 
 se:notification
     a skos:Concept ;
@@ -96,7 +96,7 @@ se:relationship-end
     skos:prefLabel "End of the relationship"@en , "Ende des Verhältnisses"@de ;
     skos:definition
         "The end of the relationship to which the record or duty belongs."@en ,
-        "Das Ende des Verhältnisses, zu dem der Beleg oder die Pflicht gehört."@de ;
+        "Das Ende des Verhältnisses, zu dem der Record oder die Pflicht gehört."@de ;
     skos:scopeNote
         "E.g. end of a contract or of ownership (E6, E25)."@en ,
         "Z. B. Vertragsende oder Ende des Eigentums (E6, E25)."@de .
@@ -107,7 +107,7 @@ se:relationship-end-year
     skos:prefLabel "End of the calendar year in which the relationship ends"@en , "Ende des Kalenderjahres, in dem das Verhältnis endet"@de ;
     skos:definition
         "The end of the calendar year in which the relationship to which the record belongs ends."@en ,
-        "Das Ende des Kalenderjahres, in dem das Verhältnis endet, zu dem der Beleg gehört."@de ;
+        "Das Ende des Kalenderjahres, in dem das Verhältnis endet, zu dem der Record gehört."@de ;
     skos:scopeNote
         "E.g. a car insurance ending on 31 March 2026 starts the three-year period of its contract documents on 31 December 2026, so they may be deleted from 1 January 2030. Follows the regular limitation period, which starts at the end of the year in which a claim arises (§ 199 Abs. 1 BGB); most claims from a contract arise until its end, claims of the winding-up (deposit) can arise later. For a contract about an item (purchase contract) the end of ownership counts as the end, as with relationship end. Not: the end of the relationship itself (relationship end)."@en ,
         "Z. B. beginnt für eine Kfz-Versicherung, die am 31.03.2026 endet, die dreijährige Frist ihrer Vertragsunterlagen mit Ablauf des 31.12.2026; ab 01.01.2030 dürfen sie gelöscht werden. Folgt der regelmäßigen Verjährung, die mit dem Schluss des Jahres beginnt, in dem ein Anspruch entsteht (§ 199 Abs. 1 BGB); die meisten Ansprüche aus einem Vertrag entstehen bis zu seinem Ende, Ansprüche aus der Abwicklung (Kaution) auch später. Bei einem Vertrag über einen Gegenstand (Kaufvertrag) gilt das Ende des Eigentums als Ende, wie bei Ende des Verhältnisses. Nicht: das Ende des Verhältnisses selbst (Ende des Verhältnisses)."@de .

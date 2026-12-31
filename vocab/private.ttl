@@ -132,8 +132,8 @@ prv:taxes
         "Documents of the exchange with the tax office itself."@en ,
         "Dokumente des Austauschs mit dem Finanzamt selbst."@de ;
     skos:scopeNote
-        "E.g. tax returns, tax assessments, objections, tax ID. Receipts that are only relevant to taxes stay in their area of life and are marked with the tax facet."@en ,
-        "Z. B. Steuererklärungen, Steuerbescheide, Einsprüche, Steuer-ID. Belege, die nur steuerlich relevant sind, bleiben in ihrem Lebensbereich und bekommen die Steuer-Markierung."@de .
+        "E.g. tax returns, tax assessments, objections, tax ID. Records that are only relevant to taxes stay in their area of life and are marked with the tax facet."@en ,
+        "Z. B. Steuererklärungen, Steuerbescheide, Einsprüche, Steuer-ID. Records, die nur steuerlich relevant sind, bleiben in ihrem Lebensbereich und bekommen die Steuer-Markierung."@de .
 
 prv:education
     a skos:Concept ;

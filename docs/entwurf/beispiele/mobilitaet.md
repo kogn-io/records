@@ -44,7 +44,7 @@ Haushalt Mustermann/Muster (Erika, Max)
 ## Abgeleitete Werte (werden nicht gespeichert)
 
 - **Nächste Hauptuntersuchung:** je Fälligkeit eine Leistung; `hu-2025` ist erfüllt, `hu-2027` offen mit Startdatum 2025-03-14 (letzte Erfüllung) + 2 Jahre = fällig 2027-03-14. Die tatsächliche Fälligkeit nach StVZO gilt bis Monatsende; das Beispiel rechnet tagesgenau [Annahme].
-- **Aufbewahrung der Beitragsrechnung** (Beleg vom 2026-01-05): Kategorie Buchungsbeleg, 8 Jahre ab
+- **Aufbewahrung der Beitragsrechnung** (Record vom 2026-01-05): Kategorie Buchungsbeleg, 8 Jahre ab
   Ende des Kalenderjahres, also bis 2034-12-31. Weil das Fahrzeug zu 60 % betrieblich
   verwendet wird (Tätigkeit: das Verhältnis „Keramikshop“ der Art Selbstständige Tätigkeit, E36; notwendiges Betriebsvermögen), ist die Rechnung eindeutig
   Buchungsbeleg und die Frist gilt für das ganze Dokument (E13, E29); bei rein privater Verwendung
