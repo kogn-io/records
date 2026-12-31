@@ -8,7 +8,7 @@ Repository; **Lauf, Unterlagen und Protokolle bleiben privat beim Anwender.**
 > **Gilt nur für den Stand `v0.2.0`.** Seit `0.3.0` beschreibt records keine Ordner mehr (E39):
 > `ont:hasOwnFolder` und `ont:folderNameFeature` gibt es dort nicht mehr, `ont:folderArea` heißt
 > `ont:area`. Schritt 3 (Ordner ableiten) arbeitet deshalb nur mit `v0.2.0`. Ab `0.3.0` gilt
-> [`docs/feldversuch-einordnung.md`](feldversuch-einordnung.md): nur Einordnung, simulierte Belege.
+> [`docs/feldversuch-einordnung.md`](feldversuch-einordnung.md): nur Einordnung, simulierte Unterlagen.
 
 ## Vorbereitung (für den Menschen)
 

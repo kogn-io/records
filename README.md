@@ -5,7 +5,7 @@ Deutschland. Die Taxonomie ist zweisprachig (Deutsch, Englisch) und unabhängig 
 bestimmten Dokumentenmanagementsystem.
 
 **Viewer:** https://kogn-io.github.io/records/
-**Basis-IRI:** `https://w3id.org/kognio/records/` (Weiterleitung bei w3id noch nicht beantragt)
+**Basis-IRI:** `https://w3id.org/kognio/records/` (leitet im Browser auf den Viewer weiter, für Programme auf die Turtle-Dateien)
 
 > Status: Entwurf im Feldversuch. Bis Version 1.0 können sich IRIs, Notationen und Struktur
 > ohne Übergang ändern; erst ab 1.0 werden Konzepte nur noch stillgelegt, nicht entfernt.
@@ -15,6 +15,8 @@ bestimmten Dokumentenmanagementsystem.
 Die Records werden nicht in einem einzigen Baum gegliedert, sondern über **Facetten**. Der Bereich
 ordnet nur nach Lebensbereich bzw. Funktion; alles andere ist eine eigene Achse. records beschreibt,
 was ein Record ist, nicht wo er liegt: Ordner und Pfade regeln eigene Platzierungsregeln (E39).
+Was ein digitales Objekt, ein System und ein Container ist, erklärt
+[digital-objects](https://github.com/kogn-io/digital-objects).
 
 | Facette | Frage | Datei |
 |---|---|---|
@@ -54,7 +56,7 @@ selbst stehen in je einem Vokabular je Artklasse (E31): `vocab/item-kind.ttl` (G
 Pflichten und Ansprüche, Gestaltungsfristen, Vorgänge), an denen Records hängen.
 Ein Record hängt an höchstens einem Ding (`ont:attachedTo`), alles Weitere ist Verweis (E15). Der Bereich
 folgt aus der Art des Dings, nicht aus Eigentum oder Verwendung; ein vermietetes Haus bleibt in
-„Wohnen & Immobilien“ (E24). Einen Ablageort leiten Platzierungsregeln daraus ab (E39). Aufbewahrungsfristen nennen Dauer und Startereignis (E6,
+„Wohnen & Immobilien“ (E24). Den Container leiten Platzierungsregeln daraus ab (E39). Aufbewahrungsfristen nennen Dauer und Startereignis (E6,
 E25). Die Taxonomie liefert dafür nur die Arten; die Dinge selbst legt ein Ablagesystem an.
 
 - Skizze (Stand vor 0.3.0, mit Ordnerpfaden): [`docs/entwurf/skizze.html`](docs/entwurf/skizze.html)
@@ -95,7 +97,7 @@ Version als `owl:versionInfo` (im Viewer sichtbar).
 
 ## Feldversuch
 
-Ab `0.3.0`: zwei kopierfertige Prompts, einer lässt einen Agenten Records erfinden, der andere ordnet
+Ab `0.3.0`: zwei kopierfertige Prompts, einer lässt einen Agenten Unterlagen erfinden, der andere ordnet
 sie gegen die Vokabulare ein (ohne Ordner) und schreibt dabei das Feedback-Protokoll, dazu eine
 Anleitung für den Menschen und ein Durchspiel: [`docs/feldversuch-einordnung.md`](docs/feldversuch-einordnung.md).
 Der Prompt für echte Unterlagen mit Ordnerregeln gilt nur für `v0.2.0`:

@@ -21,7 +21,7 @@ Rechtsgrund (E21).
 ## Einordnung der Dokumente
 
 Die Einordnung folgt aus dem Ding, an dem das Dokument hängt (`ont:attachedTo`), in der Reihenfolge
-Stamm › Bereich › Ding › Verhältnis (E14). Wie daraus ein Ablageort wird, regelt künftig das Vokabular
+Stamm › Bereich › Ding › Verhältnis (E14). Wie daraus der Container folgt, regelt künftig das Vokabular
 placement, nicht records. Der Stamm ist der Haushalt der Person, die den
 Kauf-, Leasing- oder Mietvertrag geschlossen hat; das Beispiel führt keinen Kaufvertrag, deshalb
 entscheidet die Eigentümerin Erika (E24). Ihr Haushalt (`ont:memberOfHousehold`, E32) umfasst

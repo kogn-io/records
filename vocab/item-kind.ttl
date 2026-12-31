@@ -59,7 +59,7 @@ ik:vehicle
     skos:definition "A motor vehicle."@en , "Ein Kraftfahrzeug."@de ;
     skos:scopeNote
         "E.g. car, motorcycle, camper van, bought or leased, private or company car (E24). Records: registration certificate, purchase contract, inspection reports; workshop and fuel receipts. Not: bicycles and e-bikes (Appliance)."@en ,
-        "Z. B. Auto, Motorrad, Wohnmobil, gekauft oder geleast, privat oder Firmenwagen (E24). Records: Zulassungsbescheinigung, Kaufvertrag, Prüfberichte; Werkstatt- und Tankbelege. Nicht: Fahrrad und E-Bike (Gerät)."@de ;
+        "Z. B. Auto, Motorrad, Wohnmobil, gekauft oder geleast, privat oder Firmenwagen (E24). Records: Zulassungsbescheinigung, Kaufvertrag, Prüfberichte; Werkstattrechnungen und Tankquittungen. Nicht: Fahrrad und E-Bike (Gerät)."@de ;
     ont:area prv:mobility .
 
 ik:appliance
