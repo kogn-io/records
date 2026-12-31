@@ -5,7 +5,8 @@ Deutschland. Die Taxonomie ist zweisprachig (Deutsch, Englisch) und unabhängig 
 bestimmten Dokumentenmanagementsystem.
 
 **Viewer:** https://kogn-io.github.io/records/
-**Basis-IRI:** `https://w3id.org/kognio/records/` (leitet im Browser auf den Viewer weiter, für Programme auf die Turtle-Dateien)
+**Basis-IRI:** `https://w3id.org/kognio/records/` (leitet auf den Viewer; die IRIs der Vokabulare, Konzepte
+und der Ontologie liefern Programmen mit `Accept: text/turtle` die Turtle-Datei)
 
 > Status: Entwurf im Feldversuch. Bis Version 1.0 können sich IRIs, Notationen und Struktur
 > ohne Übergang ändern; erst ab 1.0 werden Konzepte nur noch stillgelegt, nicht entfernt.

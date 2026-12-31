@@ -170,7 +170,8 @@ VORARBEIT
    vocab/relationship-kind.ttl, vocab/proceeding-kind.ttl, vocab/retention-category.ttl,
    vocab/usage.ttl, vocab/actor-category.ttl und die Bereiche in vocab/private.ttl und
    vocab/business.ttl. Lies bei jedem Konzept, das du verwenden willst, die skos:scopeNote
-   ("Z. B.", "Nicht: …").
+   ("Z. B.", "Nicht: …"). In Version 0.3.0 heißt ont:Record auf Deutsch noch "Beleg"; gemeint ist
+   der Record.
 3. IRIs: Du nennst nur IRIs, die du in vocab/ gefunden hast, wörtlich und vollständig
    (https://w3id.org/kognio/records/…). Passt keines, schreibst du null und eine
    Feedback-Zeile "missing". Eine IRI zu bilden, zu kürzen oder zu raten ist verboten.
