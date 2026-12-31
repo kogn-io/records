@@ -1,6 +1,6 @@
 # Entscheidungen
 
-Ältere Einträge benutzen alte Wörter, etwa „Beleg“ für Record; es gilt E42.
+Ältere Einträge benutzen alte Wörter, etwa „Beleg“ für Record (es gilt E42) oder Ordner und Ablageort (es gilt E39).
 
 ## E1 Facetten statt eines einzigen Baums
 

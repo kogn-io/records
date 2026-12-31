@@ -31,6 +31,7 @@ liegt es am Vokabular oder am Einordner?
 1. **Vokabulare bereitlegen:** das Repository klonen und den Commit `c0a640f` auschecken
    (`git clone https://github.com/kogn-io/records.git`, dann im Klon `git checkout c0a640f`). Der Einordner liest
    `vocab/*.ttl` und `docs/decisions.md`, er ändert sie nie.
+   Die Prompts aus der aktuellen Fassung dieser Seite auf `main` kopieren, nicht aus dem Klon.
 2. **Arbeitsordner außerhalb des Klons anlegen**, zum Beispiel `~/feldversuch-sim/` mit
    `unterlagen/` (leer; hier legt der Erzeuger die Unterlagen und `bekannte-dinge.md` ab) und
    `protokoll/` (leer; hier landen die Ausgaben des Einordners). **Den Szenario-Ordner getrennt
@@ -112,10 +113,10 @@ Decke über die Unterlagen hinweg mindestens ab:
 - die GmbH: Gehaltsabrechnung der Gesellschafterin, ein Vertrag zwischen ihr und der GmbH, ein
   Schreiben an die GmbH;
 - Mehrfachrollen: ein Ding, das privat und betrieblich genutzt wird; ein Vertrag beider Erwachsener;
-- Medien: E-Mail mit mehreren Anhängen, davon einer ohne Belegwert (Werbung, AGB ohne Bezug); ein
+- Medien: E-Mail mit mehreren Anhängen, davon einer nur Beiwerk (Werbung, AGB ohne Bezug); ein
   weitergeleiteter Anhang; ein Makler, der für einen Versicherer schreibt;
 - Grenzfälle: ein Brief, der zwei Dinge betrifft; eine Unterlage ohne Datum; ein Dokument, bei dem
-  unklar ist, ob es überhaupt etwas belegt.
+  unklar ist, ob es mehr als Beiwerk ist.
 Nicht jedes Ding muss in bekannte-dinge.md stehen: Einige Unterlagen dürfen ein neues Ding betreffen.
 
 FORM DER UNTERLAGEN
@@ -184,8 +185,8 @@ einer Datei je Dokument), bei einer E-Mail der Mailtext und jeder Anhang einzeln
 Bestandteil, ob er ein Record ist.
 - Was ein Record ist, steht bei ont:Record in vocab/ontology.ttl (Begründung: E42). Dokument, E-Mail,
   Scan, PDF sind nur das Medium.
-- Ein Anhang KANN ein eigener Record sein, muss es nicht. Nicht Record: Werbung, Logo, Signatur,
-  allgemeine AGB ohne Bezug zu einem abgeschlossenen Vertrag, Datenschutzhinweise.
+- Ein Anhang KANN ein eigener Record sein, muss es nicht. In diesem Versuch zählen nicht als Record:
+  Werbung, Logo, Signatur, allgemeine AGB ohne Bezug zu einem abgeschlossenen Vertrag, Datenschutzhinweise.
   Gehören die AGB erkennbar zu einem Vertrag (sie nennen ihn oder eine Nummer, die du einordnest oder
   in den bekannten Einzelfällen findest; dann passt dt:general-terms), frag den Menschen.
 - Ein Mailtext kann selbst ein Record sein (etwa eine Kündigungsbestätigung im Text). Ein bloßer
