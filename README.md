@@ -123,7 +123,7 @@ zurückgeschrieben.
 
 - Vokabulare in `vocab/`: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
   (`vocab/LICENSE`); jedes Schema nennt das als `dcterms:license`. Die Beschreibung von `ont:Record`
-  stammt aus [RiC-O 1.1](https://www.ica.org/standards/RiC/ontology) (International Council on
-  Archives, Expert Group on Archival Description, CC BY 4.0), deutsch in eigener Übersetzung (E42).
+  stammt aus [RiC-O 1.1](https://www.ica.org/standards/RiC/ontology) (Copyright 2019-, International Council on
+  Archives (ICA), Expert Group on Archival Description, CC BY 4.0), deutsch in eigener Übersetzung (E42).
 - Code in `tools/` und `site/`: [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)
   (`LICENSE`).

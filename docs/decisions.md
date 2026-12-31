@@ -674,12 +674,17 @@ Exemplar in der Wirklichkeit“ gilt weiter.
 - **Records in Records.** Ein Record kann Records enthalten. Ein Newsletter kann ein Record sein und weitere
   Records enthalten.
 - **Original.** Das Original wird in jedem Eingangskanal ganz aufgehoben; ein einzelner Record kann
-  herausgelöst werden. Das schreibt E39 fort (Medium mit Records für verschiedene Orte).
+  herausgelöst werden.
 - **Unverändert:** ein Record je Exemplar in der Wirklichkeit (E18, E39).
 
-Offen: RiC-O lässt für einen Record mehrere Instantiations zu, und je nach Zusammenhang gilt eine abgeleitete
-Instantiation als dieselbe oder als neuer Record. Wie sich das zu „ein Record je Exemplar“ verhält, ist nicht
-entschieden.
+Offen, hier nicht entschieden:
+
+- RiC-O lässt für einen Record mehrere Instantiations zu; eine abgeleitete Instantiation gilt je nach
+  Zusammenhang als Instantiation desselben oder eines neuen Records. Wie sich das zu „ein Record je Exemplar“
+  verhält und wie enthaltene Records gezählt werden, ist zu klären.
+- E39 teilt ein Medium mit Records für verschiedene Orte immer; hier heißt es, ein Record kann herausgelöst
+  werden. Ob das Teilen in diesem Fall Pflicht bleibt, ist zu klären.
+- Welche Frist (E6) für das ganz aufgehobene Original gilt, wenn seine Records verschiedene Fristen haben.
 
 Grund: Eine veröffentlichte Beschreibung muss niemand neu erklären, und sie passt zum Alignment
 (`ont:Record` ist Unterklasse von `rico:Record`, E30). „Beleg“ und „Record“ nebeneinander waren zwei Wörter für
