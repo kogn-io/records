@@ -35,7 +35,7 @@ zur Regelbesteuerung ist eine zweite Zuordnung mit „gilt ab“ 2027-01-01; die
   Kleinunternehmerstatus; sie hängt an der Umsatzsteuer, die es nur einmal gibt.
 - Der Gewerbesteuer-Messbescheid hängt an der Gewerbesteuer und verweist auf den Keramikshop
   (`ont:refersTo`); die Töpferkurse sind freiberuflich und tragen keine Gewerbesteuer.
-- Wie daraus der Container folgt, regelt künftig das Vokabular placement, nicht records.
+- Wie daraus der Ziel-Container folgt, regelt künftig das Vokabular placement, nicht records.
 
 ## Was das Vokabular nicht tut
 
