@@ -12,9 +12,9 @@ bestimmten Dokumentenmanagementsystem.
 
 ## Aufbau
 
-Die Belege werden nicht in einem einzigen Baum gegliedert, sondern über **Facetten**. Der Bereich
+Die Records werden nicht in einem einzigen Baum gegliedert, sondern über **Facetten**. Der Bereich
 ordnet nur nach Lebensbereich bzw. Funktion; alles andere ist eine eigene Achse. records beschreibt,
-was ein Beleg ist, nicht wo er liegt: Ordner und Pfade regeln eigene Platzierungsregeln (E39).
+was ein Record ist, nicht wo er liegt: Ordner und Pfade regeln eigene Platzierungsregeln (E39).
 
 | Facette | Frage | Datei |
 |---|---|---|
@@ -27,7 +27,7 @@ was ein Beleg ist, nicht wo er liegt: Ordner und Pfade regeln eigene Platzierung
 | Status | Aktiv, abgeschlossen? | Sicht aus Ende des Verhältnisses und Fristende, nicht gepflegt (E6) |
 
 Wem ein Dokument gehört (Person, Haushalt, Unternehmen), ist keine Kategorie der Taxonomie. Jeder
-Beleg hat einen Stamm, der sein Exemplar hält (E14, E32, E39): Privatperson, Freiberufler und
+Record hat einen Stamm, der sein Exemplar hält (E14, E32, E39): Privatperson, Freiberufler und
 Einzelunternehmer teilen den Stamm Haushalt, jede juristische Person und jede rechtsfähige
 Personengesellschaft hat einen eigenen; ein System kann mehrere Stämme halten. Privat oder
 geschäftlich ist kein Bereich, sondern die Facette Verwendung.
@@ -51,8 +51,8 @@ selbst stehen in je einem Vokabular je Artklasse (E31): `vocab/item-kind.ttl` (G
 ## Zielmodell (Entwurf)
 
 Über den Facetten entsteht eine zweite Schicht: die Dinge im Leben (Gegenstände, Verhältnisse,
-Pflichten und Ansprüche, Gestaltungsfristen, Vorgänge), an denen Dokumente als Belege hängen.
-Ein Beleg hängt an höchstens einem Ding (`ont:attachedTo`), alles Weitere ist Verweis (E15). Der Bereich
+Pflichten und Ansprüche, Gestaltungsfristen, Vorgänge), an denen Records hängen.
+Ein Record hängt an höchstens einem Ding (`ont:attachedTo`), alles Weitere ist Verweis (E15). Der Bereich
 folgt aus der Art des Dings, nicht aus Eigentum oder Verwendung; ein vermietetes Haus bleibt in
 „Wohnen & Immobilien“ (E24). Einen Ablageort leiten Platzierungsregeln daraus ab (E39). Aufbewahrungsfristen nennen Dauer und Startereignis (E6,
 E25). Die Taxonomie liefert dafür nur die Arten; die Dinge selbst legt ein Ablagesystem an.
@@ -65,7 +65,7 @@ E25). Die Taxonomie liefert dafür nur die Arten; die Dinge selbst legt ein Abla
 Als Turtle umgesetzt (Entwurf):
 
 - [`vocab/ontology.ttl`](vocab/ontology.ttl): Klassen und Eigenschaften (Rechtsträger, Haushalt,
-  Akteur, Gegenstand, Verhältnis, Termin mit Leistung, Gestaltungsfrist und Stichtag, Vorgang, Dokument);
+  Akteur, Gegenstand, Verhältnis, Termin mit Leistung, Gestaltungsfrist und Stichtag, Vorgang, Record);
   HTML-Darstellung mit Ankern unter `ontology/` im Viewer.
 - [`vocab/alignment.ttl`](vocab/alignment.ttl): Verknüpfung zu RiC-O, PROV-O und DCTERMS.
 - Vokabulare `usage`, `start-event`, `legal-ground`, `retention-category`, `module`, `actor-category`
@@ -95,7 +95,7 @@ Version als `owl:versionInfo` (im Viewer sichtbar).
 
 ## Feldversuch
 
-Ab `0.3.0`: zwei kopierfertige Prompts, einer lässt einen Agenten Belege erfinden, der andere ordnet
+Ab `0.3.0`: zwei kopierfertige Prompts, einer lässt einen Agenten Records erfinden, der andere ordnet
 sie gegen die Vokabulare ein (ohne Ordner) und schreibt dabei das Feedback-Protokoll, dazu eine
 Anleitung für den Menschen und ein Durchspiel: [`docs/feldversuch-einordnung.md`](docs/feldversuch-einordnung.md).
 Der Prompt für echte Unterlagen mit Ordnerregeln gilt nur für `v0.2.0`:
@@ -122,6 +122,8 @@ zurückgeschrieben.
 ## Lizenz
 
 - Vokabulare in `vocab/`: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-  (`vocab/LICENSE`); jedes Schema nennt das als `dcterms:license`.
+  (`vocab/LICENSE`); jedes Schema nennt das als `dcterms:license`. Die Beschreibung von `ont:Record`
+  stammt aus [RiC-O 1.1](https://www.ica.org/standards/RiC/ontology) (International Council on
+  Archives, Expert Group on Archival Description, CC BY 4.0), deutsch in eigener Übersetzung (E42).
 - Code in `tools/` und `site/`: [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)
   (`LICENSE`).

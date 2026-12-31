@@ -15,7 +15,7 @@ rec:usage
     skos:prefLabel "Usage"@en , "Verwendung"@de ;
     skos:definition
         "What an item, relationship or record is used for: private, business, letting. Replaces a “private/business” split (E13, E19)."@en ,
-        "Wofür ein Gegenstand, ein Verhältnis oder ein Beleg genutzt wird: privat, betrieblich, Vermietung. Statt einer Aufteilung in „privat/geschäftlich“ (E13, E19)."@de ;
+        "Wofür ein Gegenstand, ein Verhältnis oder ein Record genutzt wird: privat, betrieblich, Vermietung. Statt einer Aufteilung in „privat/geschäftlich“ (E13, E19)."@de ;
     dcterms:title "Usage"@en , "Verwendung"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
@@ -44,7 +44,7 @@ use:business
         "Nutzung in einer selbstständigen oder gewerblichen Tätigkeit, für eine benannte Tätigkeit."@de ;
     skos:scopeNote
         "E.g. a car partly used for the ceramics shop, a home office room. The usage assignment names the activity by pointing to its self-employment relationship (ont:forActivity, E19, E36); several activities are kept apart by it. The records of this usage form the view for an auditor (E14)."@en ,
-        "Z. B. ein Auto, das anteilig für den Keramikshop genutzt wird, ein Arbeitszimmer. Die Verwendungszuordnung nennt die Tätigkeit, indem sie auf deren Verhältnis „Selbstständige Tätigkeit“ verweist (ont:forActivity, E19, E36); mehrere Tätigkeiten bleiben dadurch getrennt. Die Belege dieser Verwendung bilden die Sicht für eine Prüferin oder einen Prüfer (E14)."@de .
+        "Z. B. ein Auto, das anteilig für den Keramikshop genutzt wird, ein Arbeitszimmer. Die Verwendungszuordnung nennt die Tätigkeit, indem sie auf deren Verhältnis „Selbstständige Tätigkeit“ verweist (ont:forActivity, E19, E36); mehrere Tätigkeiten bleiben dadurch getrennt. Die Records dieser Verwendung bilden die Sicht für eine Prüferin oder einen Prüfer (E14)."@de .
 
 use:letting
     a skos:Concept ;

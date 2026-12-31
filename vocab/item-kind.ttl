@@ -9,7 +9,7 @@
 @prefix biz:     <https://w3id.org/kognio/records/business/> .
 @prefix ik:      <https://w3id.org/kognio/records/item-kind/> .
 
-# Vokabular "Gegenstandsart" (E9, E31): Arten von Gegenständen, an denen Belege, Verhältnisse und
+# Vokabular "Gegenstandsart" (E9, E31): Arten von Gegenständen, an denen Records, Verhältnisse und
 # Termine hängen. Jede Art sagt, zu welchem Bereich sie gehört (ont:area).
 # Nur Arten, keine konkreten Dinge (E10).
 # Stand: Entwurf für den Feldversuch (Privathaushalt und Einzeltätigkeit).
@@ -19,7 +19,7 @@ rec:item-kind
     skos:prefLabel "Item Kind"@en , "Gegenstandsart"@de ;
     skos:definition
         "Kinds of items to which records, relationships and terms attach: real estate, vehicles, appliances …"@en ,
-        "Arten von Gegenständen, an denen Belege, Verhältnisse und Termine hängen: Immobilie, Fahrzeug, Gerät …"@de ;
+        "Arten von Gegenständen, an denen Records, Verhältnisse und Termine hängen: Immobilie, Fahrzeug, Gerät …"@de ;
     dcterms:title "Item Kind"@en , "Gegenstandsart"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-18"^^xsd:date ;
@@ -49,7 +49,7 @@ ik:property
         "Eine Wohnung, ein Haus, ein Grundstück oder Räume, die ein Rechtsträger besitzt, mietet oder nutzt."@de ;
     skos:scopeNote
         "E.g. rented flat, owner-occupied house, let multi-family house, rented studio or workshop for the business. Belongs to the area Housing & Property regardless of ownership and use (E24, E34); a home office is part of the flat. One kind for flats, houses and plots; a split may follow. Records: purchase contract, land register extract, energy certificate, declaration of division."@en ,
-        "Z. B. Mietwohnung, selbst bewohntes Haus, vermietetes Mehrfamilienhaus, gemietetes Atelier oder gemietete Werkstatt für die Geschäftstätigkeit. Gehört in den Bereich Wohnen & Immobilien, gleich wem sie gehört und wie sie genutzt wird (E24, E34); ein Arbeitszimmer ist Teil der Wohnung. Eine Art für Wohnung, Haus und Grundstück; eine Trennung kann folgen. Belege: Kaufvertrag, Grundbuchauszug, Energieausweis, Teilungserklärung."@de ;
+        "Z. B. Mietwohnung, selbst bewohntes Haus, vermietetes Mehrfamilienhaus, gemietetes Atelier oder gemietete Werkstatt für die Geschäftstätigkeit. Gehört in den Bereich Wohnen & Immobilien, gleich wem sie gehört und wie sie genutzt wird (E24, E34); ein Arbeitszimmer ist Teil der Wohnung. Eine Art für Wohnung, Haus und Grundstück; eine Trennung kann folgen. Records: Kaufvertrag, Grundbuchauszug, Energieausweis, Teilungserklärung."@de ;
     ont:area prv:housing .
 
 ik:vehicle
@@ -59,7 +59,7 @@ ik:vehicle
     skos:definition "A motor vehicle."@en , "Ein Kraftfahrzeug."@de ;
     skos:scopeNote
         "E.g. car, motorcycle, camper van, bought or leased, private or company car (E24). Records: registration certificate, purchase contract, inspection reports; workshop and fuel receipts. Not: bicycles and e-bikes (Appliance)."@en ,
-        "Z. B. Auto, Motorrad, Wohnmobil, gekauft oder geleast, privat oder Firmenwagen (E24). Belege: Zulassungsbescheinigung, Kaufvertrag, Prüfberichte; Werkstatt- und Tankbelege. Nicht: Fahrrad und E-Bike (Gerät)."@de ;
+        "Z. B. Auto, Motorrad, Wohnmobil, gekauft oder geleast, privat oder Firmenwagen (E24). Records: Zulassungsbescheinigung, Kaufvertrag, Prüfberichte; Werkstatt- und Tankbelege. Nicht: Fahrrad und E-Bike (Gerät)."@de ;
     ont:area prv:mobility .
 
 ik:appliance
@@ -71,7 +71,7 @@ ik:appliance
         "Ein langlebiges Gut des täglichen Gebrauchs."@de ;
     skos:scopeNote
         "E.g. washing machine, furniture, laptop, smartphone, bicycle. The records (purchase receipt, warranty card, manual, repair invoice) belong to the area Possessions & Purchases. The end of the statutory warranty is not a term kind; the purchase receipt carries the date. Also a hobby kiln, even when used for a business; machines built for commercial use are business machines. Not: valuables held as an investment (Valuable)."@en ,
-        "Z. B. Waschmaschine, Möbel, Laptop, Smartphone, Fahrrad. Die Belege (Kaufbeleg, Garantieschein, Anleitung, Reparaturrechnung) gehören in den Bereich Besitz & Anschaffungen. Das Ende der gesetzlichen Gewährleistung ist keine Terminart; der Kaufbeleg trägt das Datum. Auch ein Hobby-Brennofen, selbst bei betrieblicher Nutzung; Maschinen gewerblicher Bauart sind Betriebsmaschinen. Nicht: Wertgegenstände als Geldanlage (Wertgegenstand)."@de ;
+        "Z. B. Waschmaschine, Möbel, Laptop, Smartphone, Fahrrad. Die Records (Kaufbeleg, Garantieschein, Anleitung, Reparaturrechnung) gehören in den Bereich Besitz & Anschaffungen. Das Ende der gesetzlichen Gewährleistung ist keine Terminart; der Kaufbeleg trägt das Datum. Auch ein Hobby-Brennofen, selbst bei betrieblicher Nutzung; Maschinen gewerblicher Bauart sind Betriebsmaschinen. Nicht: Wertgegenstände als Geldanlage (Wertgegenstand)."@de ;
     ont:area prv:possessions .
 
 ik:valuable
@@ -83,7 +83,7 @@ ik:valuable
         "Ein Sachwert von bleibendem Wert, oft als Geldanlage gehalten."@de ;
     skos:scopeNote
         "E.g. gold bars or coins, works of art, watches, jewellery, collector coins (E24). Records: purchase receipt, certificate of authenticity, appraisal, sale. Not: gold as a security or claim (Finances & Assets)."@en ,
-        "Z. B. Goldbarren oder -münzen, Kunstwerke, Uhren, Schmuck, Sammlermünzen (E24). Belege: Kaufbeleg, Echtheitsnachweis, Gutachten, Verkauf. Nicht: Gold als Wertpapier oder Forderung (Finanzen & Vermögen)."@de ;
+        "Z. B. Goldbarren oder -münzen, Kunstwerke, Uhren, Schmuck, Sammlermünzen (E24). Records: Kaufbeleg, Echtheitsnachweis, Gutachten, Verkauf. Nicht: Gold als Wertpapier oder Forderung (Finanzen & Vermögen)."@de ;
     ont:area prv:possessions .
 
 ik:pet
@@ -93,7 +93,7 @@ ik:pet
     skos:definition "An animal kept in the household."@en , "Ein Tier, das im Haushalt gehalten wird."@de ;
     skos:scopeNote
         "E.g. dog, cat, horse. Records: vaccination record, purchase or adoption contract, microchip registration; vet invoices belong to the animal too. Legally an animal is not a thing (§ 90a BGB); it is assigned to the area Possessions & Purchases for lack of a better one."@en ,
-        "Z. B. Hund, Katze, Pferd. Belege: Impfpass, Kauf- oder Schutzvertrag, Chip-Registrierung; Tierarztrechnungen gehören ebenfalls zum Tier. Rechtlich ist ein Tier keine Sache (§ 90a BGB); es gehört mangels passenderen Bereichs in den Bereich Besitz & Anschaffungen."@de ;
+        "Z. B. Hund, Katze, Pferd. Records: Impfpass, Kauf- oder Schutzvertrag, Chip-Registrierung; Tierarztrechnungen gehören ebenfalls zum Tier. Rechtlich ist ein Tier keine Sache (§ 90a BGB); es gehört mangels passenderen Bereichs in den Bereich Besitz & Anschaffungen."@de ;
     ont:area prv:possessions .
 
 ik:business-machine
@@ -105,5 +105,5 @@ ik:business-machine
         "Eine Maschine oder Anlage gewerblicher Bauart, gleich wer sie wofür nutzt."@de ;
     skos:scopeNote
         "E.g. industrial kiln, printing press, CNC machine. Records: purchase receipt, maintenance contract, inspection reports. The kind follows the design, not the use (E24): a hobby kiln stays an appliance (area Possessions & Purchases), also after a trade registration. Not: vehicles, premises, laptops (they have kinds of their own)."@en ,
-        "Z. B. Industrie-Brennofen, Druckmaschine, CNC-Fräse. Belege: Kaufbeleg, Wartungsvertrag, Prüfprotokolle. Die Art folgt der Bauart, nicht der Nutzung (E24): Ein Hobby-Brennofen bleibt ein Gerät (Bereich Besitz & Anschaffungen), auch nach einer Gewerbeanmeldung. Nicht: Fahrzeuge, Räume, Laptops (sie haben eigene Arten)."@de ;
+        "Z. B. Industrie-Brennofen, Druckmaschine, CNC-Fräse. Records: Kaufbeleg, Wartungsvertrag, Prüfprotokolle. Die Art folgt der Bauart, nicht der Nutzung (E24): Ein Hobby-Brennofen bleibt ein Gerät (Bereich Besitz & Anschaffungen), auch nach einer Gewerbeanmeldung. Nicht: Fahrzeuge, Räume, Laptops (sie haben eigene Arten)."@de ;
     ont:area biz:business-equipment .

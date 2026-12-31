@@ -24,7 +24,7 @@ rec:relationship-kind
     skos:prefLabel "Relationship Kind"@en , "Verhältnisart"@de ;
     skos:definition
         "Kinds of lasting relationships (contracts, memberships, statutory relationships, administrative acts, unilateral declarations) to which records attach."@en ,
-        "Arten von Verhältnissen mit Laufzeit (Verträge, Mitgliedschaften, gesetzliche Verhältnisse, Verwaltungsakte, einseitige Erklärungen), an denen Belege hängen."@de ;
+        "Arten von Verhältnissen mit Laufzeit (Verträge, Mitgliedschaften, gesetzliche Verhältnisse, Verwaltungsakte, einseitige Erklärungen), an denen Records hängen."@de ;
     dcterms:title "Relationship Kind"@en , "Verhältnisart"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-18"^^xsd:date ;
@@ -102,7 +102,7 @@ rk:partnership-agreement
     skos:definition "A contract that governs property and maintenance between partners."@en ,
         "Ein Vertrag, der Vermögen und Unterhalt zwischen Partnern regelt."@de ;
     skos:scopeNote "E.g. prenuptial agreement, cohabitation agreement, separation agreement. Area Family & Relationships; the records are suggested for permanent retention."@en ,
-        "Z. B. Ehevertrag, Partnerschaftsvertrag, Trennungsvereinbarung. Bereich Familie & Beziehungen; die Belege werden zur dauerhaften Aufbewahrung vorgeschlagen."@de ;
+        "Z. B. Ehevertrag, Partnerschaftsvertrag, Trennungsvereinbarung. Bereich Familie & Beziehungen; die Records werden zur dauerhaften Aufbewahrung vorgeschlagen."@de ;
     ont:ground lg:contract ; ont:area prv:family ;
     ont:suggestedRetentionCategory rc:permanent .
 
@@ -390,7 +390,7 @@ rk:advance-directive
     skos:prefLabel "Advance directive"@en , "Vorsorgeverfügung"@de ;
     skos:definition "A disposition for incapacity or death."@en , "Eine Verfügung für Handlungsunfähigkeit oder Tod."@de ;
     skos:scopeNote "E.g. lasting power of attorney, living will, will. Area Retirement Provision & Estate; the records are suggested for permanent retention."@en ,
-        "Z. B. Vorsorgevollmacht, Patientenverfügung, Testament. Bereich Vorsorge & Nachlass; die Belege werden zur dauerhaften Aufbewahrung vorgeschlagen."@de ;
+        "Z. B. Vorsorgevollmacht, Patientenverfügung, Testament. Bereich Vorsorge & Nachlass; die Records werden zur dauerhaften Aufbewahrung vorgeschlagen."@de ;
     ont:ground lg:unilateral-declaration ; ont:area prv:provision-estate ;
     ont:suggestedRetentionCategory rc:permanent .
 
@@ -613,7 +613,7 @@ rk:client-relationship
     skos:definition "A lasting business relationship with a customer."@en ,
         "Eine laufende Geschäftsbeziehung zu einem Kunden."@de ;
     skos:scopeNote "E.g. framework agreement, quote, order confirmation, invoice, reminder. Single orders with several records are proceedings below it. A one-off sale without a term is not a relationship of this kind."@en ,
-        "Z. B. Rahmenvertrag, Angebot, Auftragsbestätigung, Rechnung, Mahnung. Einzelne Aufträge mit mehreren Belegen sind Vorgänge darunter. Ein Einzelverkauf ohne Laufzeit ist kein Verhältnis dieser Art."@de ;
+        "Z. B. Rahmenvertrag, Angebot, Auftragsbestätigung, Rechnung, Mahnung. Einzelne Aufträge mit mehreren Records sind Vorgänge darunter. Ein Einzelverkauf ohne Laufzeit ist kein Verhältnis dieser Art."@de ;
     ont:ground lg:contract ; ont:area biz:customers .
 
 rk:supply-relationship
@@ -663,7 +663,7 @@ rk:vat
     skos:definition "The VAT liability of an entrepreneur; one per person, covering all their activities."@en ,
         "Die Umsatzsteuerpflicht eines Unternehmers; eine je Person für alle ihre Tätigkeiten."@de ;
     skos:scopeNote "E.g. advance VAT returns, permanent extension, annual return, small business status. Annual assessments are proceedings below it (E16). The records are suggested as other tax-relevant documents (six years), because every entrepreneur must keep records (§ 22 UStG) and so falls under § 147 AO, also as a small business; the VAT records themselves are books and financial statements (ten years)."@en ,
-        "Z. B. Umsatzsteuer-Voranmeldungen, Dauerfristverlängerung, Jahreserklärung, Kleinunternehmerstatus. Jahresveranlagungen sind Vorgänge darunter (E16). Die Belege werden als sonstige steuerlich bedeutsame Unterlage vorgeschlagen (sechs Jahre), weil jeder Unternehmer Aufzeichnungen führen muss (§ 22 UStG) und damit unter § 147 AO fällt, auch als Kleinunternehmer; die Umsatzsteuer-Aufzeichnungen selbst sind Bücher und Abschlüsse (zehn Jahre)."@de ;
+        "Z. B. Umsatzsteuer-Voranmeldungen, Dauerfristverlängerung, Jahreserklärung, Kleinunternehmerstatus. Jahresveranlagungen sind Vorgänge darunter (E16). Die Records werden als sonstige steuerlich bedeutsame Unterlage vorgeschlagen (sechs Jahre), weil jeder Unternehmer Aufzeichnungen führen muss (§ 22 UStG) und damit unter § 147 AO fällt, auch als Kleinunternehmer; die Umsatzsteuer-Aufzeichnungen selbst sind Bücher und Abschlüsse (zehn Jahre)."@de ;
     ont:ground lg:statute ; ont:area prv:taxes ;
     ont:suggestedRetentionCategory rc:other-tax-document .
 

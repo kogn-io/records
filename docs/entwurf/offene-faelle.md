@@ -2,7 +2,7 @@
 
 Fälle, die das Modell beim Anlegen der Arten für Privathaushalt und Einzeltätigkeit nicht
 abbildet. Sie sind Material für den Feldversuch: Wer auf einen solchen Fall trifft, ordnet die
-Belege vorerst wie unter „Bis dahin“ ein und notiert, was gefehlt hat.
+Records vorerst wie unter „Bis dahin“ ein und notiert, was gefehlt hat.
 
 ## 1. Ablaufdatum eines Ausweises
 
@@ -25,7 +25,7 @@ Gegenstandsart (`ont:appliesTo`), und das Arbeitsverhältnis ist ein Verhältnis
 Eine Bewerbung mit Anschreiben, Einladung, Absage und Frist für Unterlagen ist ein Vorgang, aber
 es gibt noch kein Verhältnis (kein Arbeitsvertrag), zu dem er gehören könnte.
 
-- Bis dahin: Belege ohne Verhältnis, Bereich „Arbeit & Einkommen“.
+- Bis dahin: Records ohne Verhältnis, Bereich „Arbeit & Einkommen“.
 
 ## 4. Erbfall und Umzug
 
@@ -33,7 +33,7 @@ Ein Umzug berührt zwei Immobilien (Kündigung der alten Wohnung, Mietvertrag de
 Ummeldung); ein Erbfall viele Dinge (Konten, Haus, Auto). Ein Vorgang gehört aber zu genau einem
 Verhältnis oder Gegenstand.
 
-- Bis dahin: Belege beim jeweils betroffenen Ding, Erbschein im Bereich „Vorsorge & Nachlass“.
+- Bis dahin: Records beim jeweils betroffenen Ding, Erbschein im Bereich „Vorsorge & Nachlass“.
 
 ## 5. Umsatzsteuer-Voranmeldung und Gestaltungsfristen
 

@@ -51,7 +51,7 @@ ex:toepferkurse
     ont:validFrom "2025-09-01"^^xsd:date ;
     ont:hasTrait [ a ont:TraitAssignment ; ont:trait at:freelance ; ont:validFrom "2025-09-01"^^xsd:date ] .
 
-# Umsatzsteuer: eine je Person, nicht je Tätigkeit. Der Statuswechsel hängt als Beleg hier.
+# Umsatzsteuer: eine je Person, nicht je Tätigkeit. Der Record zum Statuswechsel hängt hier.
 ex:umsatzsteuer
     a ont:Relationship ; ont:kind rk:vat ;
     rdfs:label "Umsatzsteuer" ;
